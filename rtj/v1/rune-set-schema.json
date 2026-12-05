@@ -122,6 +122,7 @@
             "obj-num",
             "date",
             "uuid",
+            "uuid-v7",
             "vec2",
             "timestamp-ms",
             "int32",
