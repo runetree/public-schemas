@@ -1,13 +1,13 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema",
-  "$id": "https://runetree.dev/schema/rune-set-schema.json",
+  "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
   "title": "RuneSet Schema",
   "type": "object",
   "description": "Archetype and RuneSet description for RuneTree data",
   "properties": {
     "$id": {
       "type": "string",
-      "const": "https://runetree.dev/schema/rune-set-schema.json"
+      "const": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json"
     },
     "rtInfo": {
       "type": "object",
@@ -36,7 +36,8 @@
       "type": "integer",
       "minimum": 1,
       "default": 1,
-      "title": "Schema version of the RuneSet"
+      "title": "Author version number of RuneSet",
+      "description": "Author-assigned revision of this RuneSet. Independent of the RTJ format, JSON Schema specification, and library package versions."
     },
     "lang": {
       "type": "string",
@@ -474,5 +475,5 @@
       ]
     }
   },
-  "$comment": "Initial release contract, version 1. Version metadata belongs to this schema resource, not document instances."
+  "$comment": "Initial release contract, version 1. The RTJ format version belongs to this schema resource. The RuneSet version property is an independent author-assigned revision."
 }

@@ -1,38 +1,37 @@
 name: Publish schemas
-
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
   group: pages
   cancel-in-progress: false
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Verify RTJ schema checksums and JSON
+      - name: Verify schema checksums, JSON, and canonical references
         run: |
-          cd rtj/v1
-          sha256sum --check SHA256SUMS
-          python3 -m json.tool runetree-schema.json > /dev/null
-          python3 -m json.tool rune-set-schema.json > /dev/null
+          for family in rtj delta; do
+            (cd "$family/v1" && sha256sum --check SHA256SUMS)
+          done
+          python3 scripts/check-public.py
       - name: Assemble public files
         run: |
-          mkdir -p _site/rtj/v1
+          mkdir -p _site/rtj/v1 _site/delta/v1
           cp index.html LICENSE _site/
           cp rtj/v1/runetree-schema.json rtj/v1/rune-set-schema.json rtj/v1/SHA256SUMS _site/rtj/v1/
+          for name in action block effect history replay sync; do
+            cp "delta/v1/$name.schema.json" _site/delta/v1/
+          done
+          cp delta/v1/SHA256SUMS _site/delta/v1/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
-
   deploy:
     needs: build
     runs-on: ubuntu-latest
