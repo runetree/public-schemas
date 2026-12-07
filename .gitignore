@@ -70,3 +70,12 @@ Thumbs.db
 # TypeScript build metadata and package archives
 *.tsbuildinfo
 *.tgz
+__pycache__/
+*.pyc
+/_site/
+
+# Local credentials and editor metadata
+.env
+.env.*
+!.env.example
+*.iml

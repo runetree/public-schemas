@@ -1,7 +1,5 @@
 name: Publish schemas
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,10 +17,7 @@ jobs:
           python3 scripts/check-public.py
       - name: Assemble public files
         run: |
-          mkdir -p _site/rtj/v1
-          cp index.html LICENSE _site/
-          cp rtj/v1/runetree-schema.json rtj/v1/rune-set-schema.json rtj/v1/SHA256SUMS _site/rtj/v1/
-          python3 scripts/check-public.py --site _site
+          python3 scripts/assemble-public.py --out _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

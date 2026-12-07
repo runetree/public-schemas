@@ -1,0 +1,67 @@
+{
+  "freezeVersion": 1,
+  "format": "RTJ",
+  "formatVersion": 1,
+  "revision": "rtj-v1-2026-12-07",
+  "status": "frozen-locally",
+  "frozenOn": "2026-12-07",
+  "adoptedCandidate": {
+    "revision": "rtj-v1-candidate-2026-12-07-phase2",
+    "manifestSha256": "0c465c13329abe4390f3ed5f76baa35817178761c477a595a697196dc45fd524",
+    "files": {
+      "rtj/v1/runetree-schema.json": "26f5d0ef54db1b80a55312bf4e0ff6a25dc9d3c77c1232ac973b8b6658bebc57",
+      "rtj/v1/rune-set-schema.json": "b1adac5117461751520d78abe2fd1a2074bf8a23db4e63507a802954737d072c",
+      "spec/rtj/v1/candidate.md": "07dcbab109f748bfdce8bc361056f70145ffe48abde59f37806a4a94b92a5068",
+      "spec/rtj/v1/conformance.md": "840ed278d86bcfcafad7f6d7161cce5132f4e3ea0c239596cca15813da0d5008"
+    }
+  },
+  "frozenFiles": {
+    "rtj/v1/runetree-schema.json": "26f5d0ef54db1b80a55312bf4e0ff6a25dc9d3c77c1232ac973b8b6658bebc57",
+    "rtj/v1/rune-set-schema.json": "b1adac5117461751520d78abe2fd1a2074bf8a23db4e63507a802954737d072c",
+    "spec/rtj/v1/candidate.md": "07dcbab109f748bfdce8bc361056f70145ffe48abde59f37806a4a94b92a5068",
+    "spec/rtj/v1/conformance.md": "840ed278d86bcfcafad7f6d7161cce5132f4e3ea0c239596cca15813da0d5008",
+    "spec/rtj/v1/specification.md": "5baa3b7960aecd630a260d6cd801ce12e3f3e5a93564cb46d42d06af94da0528",
+    "spec/rtj/v1/maintenance.md": "a70517cd11be1c6aa1c425df664f4ea1bb2141f70eb24ff95b29577cdff1cf2d"
+  },
+  "assessment": {
+    "kind": "scoped TypeScript artifact self-assessment",
+    "artifact": {
+      "name": "runetree",
+      "version": "0.9.4-alpha.1",
+      "sha256": "a8fa1b626879811c8d88e80d0dcfd5e1cc68f01e5f777a60b3824119bcc1168b",
+      "sourceState": "working-tree snapshot, not a committed package release"
+    },
+    "nonCorpus": {
+      "checks": 14,
+      "reportSha256": "1422ecb389fd40370c50500e4703a8b191bce4a24c535a249df36de90c9a1d50"
+    },
+    "corpus": {
+      "baselineCases": 280,
+      "baselineFailures": 0,
+      "caseSet": "rtj-portable-baseline-2026-12-05-core092",
+      "exampleDocuments": 51,
+      "exampleAssertions": 1064,
+      "passedActions": 980,
+      "excludedActions": 193,
+      "exclusionsCountAsPassed": false,
+      "reportSha256": "945f6831bbf8d42407a60286e2477a4efe7563cd2555c678e90878955897d0a0"
+    },
+    "environment": {
+      "node": "v24.16.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "limitations": [
+      "Existing baseline cases mapped without promoting a new complete baseline",
+      "No independent-language exchange",
+      "No real-browser or minimum-runtime/platform matrix"
+    ]
+  },
+  "publication": {
+    "localOnly": true,
+    "gitTagCreated": false,
+    "pushed": false,
+    "hosted": false,
+    "npmPublished": false
+  }
+}
