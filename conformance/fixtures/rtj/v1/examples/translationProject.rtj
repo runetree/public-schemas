@@ -1,0 +1,498 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "translationProject.rtj",
+    "uniqId": "881707bc-7a8d-4d91-a603-8a6c690f4530",
+    "created": 1793453521534,
+    "modified": 1793453521534
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "translationProject_desc",
+      "uniqId": "bbea2961-24db-40e8-9a3b-9a56f6bac1f2",
+      "created": 1793453521534,
+      "modified": 1793453521534
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "projectId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "sourceLanguage",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "targetLanguage",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "source",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "translation",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "approved",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "screen",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "maximumCharacters",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 10,
+        "key": "sourceTerm",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 11,
+        "key": "targetTerm",
+        "type": "str",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "translationProject",
+        "fields": [
+          2,
+          3,
+          4
+        ],
+        "childIds": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": 2,
+        "name": "segments",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          5,
+          6,
+          7
+        ],
+        "childIds": [
+          3
+        ]
+      },
+      {
+        "id": 3,
+        "name": "context",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          8,
+          9
+        ]
+      },
+      {
+        "id": 4,
+        "name": "glossary",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          10,
+          11
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "storefront_copy",
+      "rune": 1,
+      "projectId": "LOCALIZE-01-001",
+      "sourceLanguage": "en",
+      "targetLanguage": "fr",
+      "branches": [
+        {
+          "stave": "welcome_heading",
+          "rune": 2,
+          "source": "Welcome to our store",
+          "translation": "Bienvenue dans notre boutique",
+          "approved": true,
+          "branches": [
+            {
+              "stave": "desktop_context",
+              "rune": 3,
+              "screen": "Desktop Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "mobile_context",
+              "rune": 3,
+              "screen": "Mobile Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "tablet_context",
+              "rune": 3,
+              "screen": "Tablet Context",
+              "maximumCharacters": 200
+            }
+          ]
+        },
+        {
+          "stave": "continue_button",
+          "rune": 2,
+          "source": "Continue",
+          "translation": "Continuer",
+          "approved": true,
+          "branches": [
+            {
+              "stave": "desktop_context",
+              "rune": 3,
+              "screen": "Desktop Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "mobile_context",
+              "rune": 3,
+              "screen": "Mobile Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "tablet_context",
+              "rune": 3,
+              "screen": "Tablet Context",
+              "maximumCharacters": 200
+            }
+          ]
+        },
+        {
+          "stave": "help_message",
+          "rune": 2,
+          "source": "How can we help?",
+          "translation": "Comment pouvons-nous vous aider ?",
+          "approved": true,
+          "branches": [
+            {
+              "stave": "desktop_context",
+              "rune": 3,
+              "screen": "Desktop Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "mobile_context",
+              "rune": 3,
+              "screen": "Mobile Context",
+              "maximumCharacters": 200
+            }
+          ]
+        },
+        {
+          "stave": "account_term",
+          "rune": 4,
+          "sourceTerm": "account",
+          "targetTerm": "compte"
+        },
+        {
+          "stave": "payment_term",
+          "rune": 4,
+          "sourceTerm": "payment",
+          "targetTerm": "paiement"
+        },
+        {
+          "stave": "delivery_term",
+          "rune": 4,
+          "sourceTerm": "delivery",
+          "targetTerm": "livraison"
+        }
+      ]
+    },
+    {
+      "stave": "support_copy",
+      "rune": 1,
+      "projectId": "LOCALIZE-02-016",
+      "sourceLanguage": "en",
+      "targetLanguage": "de",
+      "branches": [
+        {
+          "stave": "welcome_heading",
+          "rune": 2,
+          "source": "Welcome to our store",
+          "translation": "Willkommen in unserem Shop",
+          "approved": true,
+          "branches": [
+            {
+              "stave": "desktop_context",
+              "rune": 3,
+              "screen": "Desktop Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "mobile_context",
+              "rune": 3,
+              "screen": "Mobile Context",
+              "maximumCharacters": 200
+            }
+          ]
+        },
+        {
+          "stave": "continue_button",
+          "rune": 2,
+          "source": "Continue",
+          "translation": "Weiter",
+          "approved": true,
+          "branches": [
+            {
+              "stave": "desktop_context",
+              "rune": 3,
+              "screen": "Desktop Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "mobile_context",
+              "rune": 3,
+              "screen": "Mobile Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "tablet_context",
+              "rune": 3,
+              "screen": "Tablet Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "dialog_context",
+              "rune": 3,
+              "screen": "Dialog Context",
+              "maximumCharacters": 200
+            }
+          ]
+        },
+        {
+          "stave": "help_message",
+          "rune": 2,
+          "source": "How can we help?",
+          "translation": "Wie können wir helfen?",
+          "approved": true,
+          "branches": [
+            {
+              "stave": "desktop_context",
+              "rune": 3,
+              "screen": "Desktop Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "mobile_context",
+              "rune": 3,
+              "screen": "Mobile Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "tablet_context",
+              "rune": 3,
+              "screen": "Tablet Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "dialog_context",
+              "rune": 3,
+              "screen": "Dialog Context",
+              "maximumCharacters": 200
+            }
+          ]
+        },
+        {
+          "stave": "confirmation_notice",
+          "rune": 2,
+          "source": "Your request is confirmed",
+          "translation": "Ihre Anfrage ist bestätigt",
+          "approved": true,
+          "branches": [
+            {
+              "stave": "desktop_context",
+              "rune": 3,
+              "screen": "Desktop Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "mobile_context",
+              "rune": 3,
+              "screen": "Mobile Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "tablet_context",
+              "rune": 3,
+              "screen": "Tablet Context",
+              "maximumCharacters": 200
+            }
+          ]
+        },
+        {
+          "stave": "account_term",
+          "rune": 4,
+          "sourceTerm": "account",
+          "targetTerm": "Konto"
+        },
+        {
+          "stave": "payment_term",
+          "rune": 4,
+          "sourceTerm": "payment",
+          "targetTerm": "Zahlung"
+        }
+      ]
+    },
+    {
+      "stave": "checkout_copy",
+      "rune": 1,
+      "projectId": "LOCALIZE-03-036",
+      "sourceLanguage": "en",
+      "targetLanguage": "es",
+      "branches": [
+        {
+          "stave": "welcome_heading",
+          "rune": 2,
+          "source": "Welcome to our store",
+          "translation": "Bienvenido a nuestra tienda",
+          "approved": true,
+          "branches": [
+            {
+              "stave": "desktop_context",
+              "rune": 3,
+              "screen": "Desktop Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "mobile_context",
+              "rune": 3,
+              "screen": "Mobile Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "tablet_context",
+              "rune": 3,
+              "screen": "Tablet Context",
+              "maximumCharacters": 200
+            }
+          ]
+        },
+        {
+          "stave": "continue_button",
+          "rune": 2,
+          "source": "Continue",
+          "translation": "Continuar",
+          "approved": true,
+          "branches": [
+            {
+              "stave": "desktop_context",
+              "rune": 3,
+              "screen": "Desktop Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "mobile_context",
+              "rune": 3,
+              "screen": "Mobile Context",
+              "maximumCharacters": 200
+            }
+          ]
+        },
+        {
+          "stave": "help_message",
+          "rune": 2,
+          "source": "How can we help?",
+          "translation": "¿Cómo podemos ayudarte?",
+          "approved": true,
+          "branches": [
+            {
+              "stave": "desktop_context",
+              "rune": 3,
+              "screen": "Desktop Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "mobile_context",
+              "rune": 3,
+              "screen": "Mobile Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "tablet_context",
+              "rune": 3,
+              "screen": "Tablet Context",
+              "maximumCharacters": 200
+            }
+          ]
+        },
+        {
+          "stave": "confirmation_notice",
+          "rune": 2,
+          "source": "Your request is confirmed",
+          "translation": "Tu solicitud está confirmada",
+          "approved": true,
+          "branches": [
+            {
+              "stave": "desktop_context",
+              "rune": 3,
+              "screen": "Desktop Context",
+              "maximumCharacters": 200
+            },
+            {
+              "stave": "mobile_context",
+              "rune": 3,
+              "screen": "Mobile Context",
+              "maximumCharacters": 200
+            }
+          ]
+        },
+        {
+          "stave": "account_term",
+          "rune": 4,
+          "sourceTerm": "account",
+          "targetTerm": "cuenta"
+        },
+        {
+          "stave": "payment_term",
+          "rune": 4,
+          "sourceTerm": "payment",
+          "targetTerm": "pago"
+        },
+        {
+          "stave": "delivery_term",
+          "rune": 4,
+          "sourceTerm": "delivery",
+          "targetTerm": "entrega"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,443 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "fireInspection.rtj",
+    "uniqId": "b2230917-abf3-46e7-8c9a-4fce2c4d49ef",
+    "created": 1793453521538,
+    "modified": 1793453521538
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "fireInspection_desc",
+      "uniqId": "5e0a1abd-f79d-4c96-8e51-804b9442f0e5",
+      "created": 1793453521537,
+      "modified": 1793453521537
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "inspectionId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "floorCount",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 6,
+        "key": "item",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "location",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "passed",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "notes",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "type",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 11,
+        "key": "serviceDue",
+        "type": "str",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "fireInspection",
+        "fields": [
+          2
+        ],
+        "childIds": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "id": 2,
+        "name": "building",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "id": 3,
+        "name": "checks",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "id": 4,
+        "name": "equipment",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          3,
+          10,
+          11
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "routine_inspection",
+      "rune": 1,
+      "inspectionId": "FIRE-01-001",
+      "branches": [
+        {
+          "stave": "main_building",
+          "rune": 2,
+          "id": "ASSET-01-002",
+          "name": "Main Building",
+          "floorCount": 2
+        },
+        {
+          "stave": "annex_building",
+          "rune": 2,
+          "id": "ASSET-01-003",
+          "name": "Annex Building",
+          "floorCount": 3
+        },
+        {
+          "stave": "storage_building",
+          "rune": 2,
+          "id": "ASSET-01-004",
+          "name": "Storage Building",
+          "floorCount": 4
+        },
+        {
+          "stave": "service_building",
+          "rune": 2,
+          "id": "ASSET-01-005",
+          "name": "Service Building",
+          "floorCount": 5
+        },
+        {
+          "stave": "entry_check",
+          "rune": 3,
+          "item": "Entry Check",
+          "location": "Routine Inspection ground floor",
+          "passed": true,
+          "notes": "Checked during the scheduled inspection; no defect observed."
+        },
+        {
+          "stave": "alarm_check",
+          "rune": 3,
+          "item": "Alarm Check",
+          "location": "Routine Inspection ground floor",
+          "passed": true,
+          "notes": "Checked during the scheduled inspection; no defect observed."
+        },
+        {
+          "stave": "signage_check",
+          "rune": 3,
+          "item": "Signage Check",
+          "location": "Routine Inspection ground floor",
+          "passed": true,
+          "notes": "Checked during the scheduled inspection; no defect observed."
+        },
+        {
+          "stave": "exit_check",
+          "rune": 3,
+          "item": "Exit Check",
+          "location": "Routine Inspection ground floor",
+          "passed": true,
+          "notes": "Checked during the scheduled inspection; no defect observed."
+        },
+        {
+          "stave": "primary_equipment",
+          "rune": 4,
+          "id": "ASSET-01-010",
+          "type": "Primary Equipment",
+          "serviceDue": "2027-04-15"
+        },
+        {
+          "stave": "reserve_equipment",
+          "rune": 4,
+          "id": "ASSET-01-011",
+          "type": "Reserve Equipment",
+          "serviceDue": "2027-04-15"
+        }
+      ]
+    },
+    {
+      "stave": "followup_inspection",
+      "rune": 1,
+      "inspectionId": "FIRE-02-012",
+      "branches": [
+        {
+          "stave": "main_building",
+          "rune": 2,
+          "id": "ASSET-02-013",
+          "name": "Main Building",
+          "floorCount": 2
+        },
+        {
+          "stave": "annex_building",
+          "rune": 2,
+          "id": "ASSET-02-014",
+          "name": "Annex Building",
+          "floorCount": 3
+        },
+        {
+          "stave": "storage_building",
+          "rune": 2,
+          "id": "ASSET-02-015",
+          "name": "Storage Building",
+          "floorCount": 4
+        },
+        {
+          "stave": "service_building",
+          "rune": 2,
+          "id": "ASSET-02-016",
+          "name": "Service Building",
+          "floorCount": 5
+        },
+        {
+          "stave": "entry_check",
+          "rune": 3,
+          "item": "Entry Check",
+          "location": "Followup Inspection ground floor",
+          "passed": true,
+          "notes": "Checked during the scheduled inspection; no defect observed."
+        },
+        {
+          "stave": "alarm_check",
+          "rune": 3,
+          "item": "Alarm Check",
+          "location": "Followup Inspection ground floor",
+          "passed": true,
+          "notes": "Checked during the scheduled inspection; no defect observed."
+        },
+        {
+          "stave": "primary_equipment",
+          "rune": 4,
+          "id": "ASSET-02-019",
+          "type": "Primary Equipment",
+          "serviceDue": "2027-04-15"
+        },
+        {
+          "stave": "reserve_equipment",
+          "rune": 4,
+          "id": "ASSET-02-020",
+          "type": "Reserve Equipment",
+          "serviceDue": "2027-04-15"
+        },
+        {
+          "stave": "auxiliary_equipment",
+          "rune": 4,
+          "id": "ASSET-02-021",
+          "type": "Auxiliary Equipment",
+          "serviceDue": "2027-04-15"
+        }
+      ]
+    },
+    {
+      "stave": "annual_inspection",
+      "rune": 1,
+      "inspectionId": "FIRE-03-022",
+      "branches": [
+        {
+          "stave": "main_building",
+          "rune": 2,
+          "id": "ASSET-03-023",
+          "name": "Main Building",
+          "floorCount": 2
+        },
+        {
+          "stave": "annex_building",
+          "rune": 2,
+          "id": "ASSET-03-024",
+          "name": "Annex Building",
+          "floorCount": 3
+        },
+        {
+          "stave": "storage_building",
+          "rune": 2,
+          "id": "ASSET-03-025",
+          "name": "Storage Building",
+          "floorCount": 4
+        },
+        {
+          "stave": "entry_check",
+          "rune": 3,
+          "item": "Entry Check",
+          "location": "Annual Inspection ground floor",
+          "passed": true,
+          "notes": "Checked during the scheduled inspection; no defect observed."
+        },
+        {
+          "stave": "alarm_check",
+          "rune": 3,
+          "item": "Alarm Check",
+          "location": "Annual Inspection ground floor",
+          "passed": true,
+          "notes": "Checked during the scheduled inspection; no defect observed."
+        },
+        {
+          "stave": "primary_equipment",
+          "rune": 4,
+          "id": "ASSET-03-028",
+          "type": "Primary Equipment",
+          "serviceDue": "2027-04-15"
+        },
+        {
+          "stave": "reserve_equipment",
+          "rune": 4,
+          "id": "ASSET-03-029",
+          "type": "Reserve Equipment",
+          "serviceDue": "2027-04-15"
+        },
+        {
+          "stave": "auxiliary_equipment",
+          "rune": 4,
+          "id": "ASSET-03-030",
+          "type": "Auxiliary Equipment",
+          "serviceDue": "2027-04-15"
+        }
+      ]
+    },
+    {
+      "stave": "handover_inspection",
+      "rune": 1,
+      "inspectionId": "FIRE-04-031",
+      "branches": [
+        {
+          "stave": "main_building",
+          "rune": 2,
+          "id": "ASSET-04-032",
+          "name": "Main Building",
+          "floorCount": 2
+        },
+        {
+          "stave": "annex_building",
+          "rune": 2,
+          "id": "ASSET-04-033",
+          "name": "Annex Building",
+          "floorCount": 3
+        },
+        {
+          "stave": "storage_building",
+          "rune": 2,
+          "id": "ASSET-04-034",
+          "name": "Storage Building",
+          "floorCount": 4
+        },
+        {
+          "stave": "service_building",
+          "rune": 2,
+          "id": "ASSET-04-035",
+          "name": "Service Building",
+          "floorCount": 5
+        },
+        {
+          "stave": "entry_check",
+          "rune": 3,
+          "item": "Entry Check",
+          "location": "Handover Inspection ground floor",
+          "passed": true,
+          "notes": "Checked during the scheduled inspection; no defect observed."
+        },
+        {
+          "stave": "alarm_check",
+          "rune": 3,
+          "item": "Alarm Check",
+          "location": "Handover Inspection ground floor",
+          "passed": true,
+          "notes": "Checked during the scheduled inspection; no defect observed."
+        },
+        {
+          "stave": "signage_check",
+          "rune": 3,
+          "item": "Signage Check",
+          "location": "Handover Inspection ground floor",
+          "passed": true,
+          "notes": "Checked during the scheduled inspection; no defect observed."
+        },
+        {
+          "stave": "exit_check",
+          "rune": 3,
+          "item": "Exit Check",
+          "location": "Handover Inspection ground floor",
+          "passed": true,
+          "notes": "Checked during the scheduled inspection; no defect observed."
+        },
+        {
+          "stave": "primary_equipment",
+          "rune": 4,
+          "id": "ASSET-04-040",
+          "type": "Primary Equipment",
+          "serviceDue": "2027-04-15"
+        },
+        {
+          "stave": "reserve_equipment",
+          "rune": 4,
+          "id": "ASSET-04-041",
+          "type": "Reserve Equipment",
+          "serviceDue": "2027-04-15"
+        },
+        {
+          "stave": "auxiliary_equipment",
+          "rune": 4,
+          "id": "ASSET-04-042",
+          "type": "Auxiliary Equipment",
+          "serviceDue": "2027-04-15"
+        }
+      ]
+    }
+  ]
+}

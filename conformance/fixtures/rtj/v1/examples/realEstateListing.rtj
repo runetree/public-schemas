@@ -1,0 +1,267 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "realEstateListing.rtj",
+    "uniqId": "9a146139-9c16-4f36-a2ef-f78a4640100b",
+    "created": 1793453521506,
+    "modified": 1793453521506
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "realEstateListing_desc",
+      "uniqId": "9bc9c7ae-5b2c-44eb-8a52-a46d5c77e464",
+      "created": 1793453521506,
+      "modified": 1793453521506
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "listingId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "address",
+        "type": "obj-str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "price",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 5,
+        "key": "bedrooms",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 6,
+        "key": "bathrooms",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 7,
+        "key": "areaSquareMeters",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 8,
+        "key": "hasGarage",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "agent",
+        "type": "obj-str",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "photos",
+        "type": "ary-str",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "realEstateListing",
+        "fields": [
+          2,
+          3,
+          4,
+          9,
+          10
+        ],
+        "childIds": [
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "name": "features",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "garden_listing",
+      "rune": 1,
+      "listingId": "LISTING-01-001",
+      "address": {
+        "street": "10 Example Lane",
+        "city": "Portland",
+        "region": "ME",
+        "postalCode": "04101",
+        "country": "US"
+      },
+      "price": 420000,
+      "agent": {
+        "name": "Quinn Patel",
+        "email": "quinn@homes.example"
+      },
+      "photos": [
+        "https://homes.example/images/front.webp",
+        "https://homes.example/images/kitchen.webp"
+      ],
+      "branches": [
+        {
+          "stave": "primary_features",
+          "rune": 2,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "areaSquareMeters": 145,
+          "hasGarage": true
+        },
+        {
+          "stave": "interior_features",
+          "rune": 2,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "areaSquareMeters": 145,
+          "hasGarage": true
+        },
+        {
+          "stave": "exterior_features",
+          "rune": 2,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "areaSquareMeters": 145,
+          "hasGarage": true
+        }
+      ]
+    },
+    {
+      "stave": "riverside_listing",
+      "rune": 1,
+      "listingId": "LISTING-02-005",
+      "address": {
+        "street": "20 Example Lane",
+        "city": "Portland",
+        "region": "ME",
+        "postalCode": "04101",
+        "country": "US"
+      },
+      "price": 450000,
+      "agent": {
+        "name": "Quinn Patel",
+        "email": "quinn@homes.example"
+      },
+      "photos": [
+        "https://homes.example/images/front.webp",
+        "https://homes.example/images/kitchen.webp"
+      ],
+      "branches": [
+        {
+          "stave": "primary_features",
+          "rune": 2,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "areaSquareMeters": 145,
+          "hasGarage": true
+        },
+        {
+          "stave": "interior_features",
+          "rune": 2,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "areaSquareMeters": 145,
+          "hasGarage": true
+        },
+        {
+          "stave": "exterior_features",
+          "rune": 2,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "areaSquareMeters": 145,
+          "hasGarage": true
+        },
+        {
+          "stave": "additional_features",
+          "rune": 2,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "areaSquareMeters": 145,
+          "hasGarage": true
+        }
+      ]
+    },
+    {
+      "stave": "courtyard_listing",
+      "rune": 1,
+      "listingId": "LISTING-03-010",
+      "address": {
+        "street": "30 Example Lane",
+        "city": "Portland",
+        "region": "ME",
+        "postalCode": "04101",
+        "country": "US"
+      },
+      "price": 480000,
+      "agent": {
+        "name": "Quinn Patel",
+        "email": "quinn@homes.example"
+      },
+      "photos": [
+        "https://homes.example/images/front.webp",
+        "https://homes.example/images/kitchen.webp"
+      ],
+      "branches": [
+        {
+          "stave": "primary_features",
+          "rune": 2,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "areaSquareMeters": 145,
+          "hasGarage": true
+        },
+        {
+          "stave": "interior_features",
+          "rune": 2,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "areaSquareMeters": 145,
+          "hasGarage": true
+        },
+        {
+          "stave": "exterior_features",
+          "rune": 2,
+          "bedrooms": 3,
+          "bathrooms": 2,
+          "areaSquareMeters": 145,
+          "hasGarage": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "renewableEnergyInstallation.rtj",
+    "uniqId": "24abf510-5d35-4a67-8834-4d3c00bb5be8",
+    "created": 1793453088754,
+    "modified": 1793453088754
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "renewableEnergyInstallat_desc",
+      "uniqId": "89dac1f1-cfd4-48bc-86ff-7ac0066d152e",
+      "created": 1793453088754,
+      "modified": 1793453088754
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "installationId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "type",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "ratedCapacityKw",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 5,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "panelCount",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 7,
+        "key": "orientation",
+        "type": "obj-num",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "operational",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "date",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "energyKwh",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "renewableEnergyInstallation",
+        "fields": [
+          2,
+          3,
+          4
+        ],
+        "childIds": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": 2,
+        "name": "arrays",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "id": 3,
+        "name": "production",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          9,
+          10
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "north_installation",
+      "rune": 1,
+      "installationId": "SOLAR-01-001",
+      "type": "solar",
+      "ratedCapacityKw": 240,
+      "branches": [
+        {
+          "stave": "main_array",
+          "rune": 2,
+          "id": "ARRAY-01-002",
+          "panelCount": 200,
+          "orientation": {
+            "azimuthDegrees": 180,
+            "tiltDegrees": 30
+          },
+          "operational": true
+        },
+        {
+          "stave": "reserve_array",
+          "rune": 2,
+          "id": "ARRAY-01-003",
+          "panelCount": 200,
+          "orientation": {
+            "azimuthDegrees": 180,
+            "tiltDegrees": 30
+          },
+          "operational": true
+        },
+        {
+          "stave": "extension_array",
+          "rune": 2,
+          "id": "ARRAY-01-004",
+          "panelCount": 200,
+          "orientation": {
+            "azimuthDegrees": 180,
+            "tiltDegrees": 30
+          },
+          "operational": true
+        },
+        {
+          "stave": "opening_production",
+          "rune": 3,
+          "date": "2026-10-05",
+          "energyKwh": 420
+        },
+        {
+          "stave": "current_production",
+          "rune": 3,
+          "date": "2026-10-06",
+          "energyKwh": 440
+        },
+        {
+          "stave": "closing_production",
+          "rune": 3,
+          "date": "2026-10-07",
+          "energyKwh": 460
+        }
+      ]
+    },
+    {
+      "stave": "south_installation",
+      "rune": 1,
+      "installationId": "SOLAR-02-008",
+      "type": "solar",
+      "ratedCapacityKw": 240,
+      "branches": [
+        {
+          "stave": "main_array",
+          "rune": 2,
+          "id": "ARRAY-02-009",
+          "panelCount": 200,
+          "orientation": {
+            "azimuthDegrees": 180,
+            "tiltDegrees": 30
+          },
+          "operational": true
+        },
+        {
+          "stave": "reserve_array",
+          "rune": 2,
+          "id": "ARRAY-02-010",
+          "panelCount": 200,
+          "orientation": {
+            "azimuthDegrees": 180,
+            "tiltDegrees": 30
+          },
+          "operational": true
+        },
+        {
+          "stave": "extension_array",
+          "rune": 2,
+          "id": "ARRAY-02-011",
+          "panelCount": 200,
+          "orientation": {
+            "azimuthDegrees": 180,
+            "tiltDegrees": 30
+          },
+          "operational": true
+        },
+        {
+          "stave": "opening_production",
+          "rune": 3,
+          "date": "2026-10-05",
+          "energyKwh": 420
+        },
+        {
+          "stave": "current_production",
+          "rune": 3,
+          "date": "2026-10-06",
+          "energyKwh": 440
+        }
+      ]
+    },
+    {
+      "stave": "east_installation",
+      "rune": 1,
+      "installationId": "SOLAR-03-014",
+      "type": "solar",
+      "ratedCapacityKw": 240,
+      "branches": [
+        {
+          "stave": "main_array",
+          "rune": 2,
+          "id": "ARRAY-03-015",
+          "panelCount": 200,
+          "orientation": {
+            "azimuthDegrees": 180,
+            "tiltDegrees": 30
+          },
+          "operational": true
+        },
+        {
+          "stave": "reserve_array",
+          "rune": 2,
+          "id": "ARRAY-03-016",
+          "panelCount": 200,
+          "orientation": {
+            "azimuthDegrees": 180,
+            "tiltDegrees": 30
+          },
+          "operational": true
+        },
+        {
+          "stave": "extension_array",
+          "rune": 2,
+          "id": "ARRAY-03-017",
+          "panelCount": 200,
+          "orientation": {
+            "azimuthDegrees": 180,
+            "tiltDegrees": 30
+          },
+          "operational": true
+        },
+        {
+          "stave": "opening_production",
+          "rune": 3,
+          "date": "2026-10-05",
+          "energyKwh": 420
+        },
+        {
+          "stave": "current_production",
+          "rune": 3,
+          "date": "2026-10-06",
+          "energyKwh": 440
+        }
+      ]
+    },
+    {
+      "stave": "west_installation",
+      "rune": 1,
+      "installationId": "SOLAR-04-020",
+      "type": "solar",
+      "ratedCapacityKw": 240,
+      "branches": [
+        {
+          "stave": "main_array",
+          "rune": 2,
+          "id": "ARRAY-04-021",
+          "panelCount": 300,
+          "orientation": {
+            "azimuthDegrees": 180,
+            "tiltDegrees": 30
+          },
+          "operational": true
+        },
+        {
+          "stave": "reserve_array",
+          "rune": 2,
+          "id": "ARRAY-04-022",
+          "panelCount": 300,
+          "orientation": {
+            "azimuthDegrees": 180,
+            "tiltDegrees": 30
+          },
+          "operational": true
+        },
+        {
+          "stave": "opening_production",
+          "rune": 3,
+          "date": "2026-10-05",
+          "energyKwh": 420
+        },
+        {
+          "stave": "current_production",
+          "rune": 3,
+          "date": "2026-10-06",
+          "energyKwh": 440
+        },
+        {
+          "stave": "closing_production",
+          "rune": 3,
+          "date": "2026-10-07",
+          "energyKwh": 460
+        }
+      ]
+    }
+  ]
+}

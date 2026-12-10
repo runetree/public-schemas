@@ -1,0 +1,448 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "auctionLot.rtj",
+    "uniqId": "2c718b2c-cdbc-4ac0-9d8c-f58802f3ffb8",
+    "created": 1793453088744,
+    "modified": 1793453088744
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "auctionLot_desc",
+      "uniqId": "d060d545-0ae1-4d09-b9b1-8c828bead36e",
+      "created": 1793453088744,
+      "modified": 1793453088744
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "lotId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "title",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "description",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "working",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "low",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 7,
+        "key": "high",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 8,
+        "key": "currency",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "bidderId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "amount",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 11,
+        "key": "timestamp",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 12,
+        "key": "sold",
+        "type": "bool",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "auctionLot",
+        "fields": [
+          2,
+          3,
+          12
+        ],
+        "childIds": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "id": 2,
+        "name": "condition",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          4,
+          5
+        ]
+      },
+      {
+        "id": 3,
+        "name": "estimate",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "id": 4,
+        "name": "bids",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          9,
+          10,
+          11
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "ceramics_collection",
+      "rune": 1,
+      "lotId": "LOT-01-001",
+      "title": "Ceramics Collection",
+      "sold": false,
+      "branches": [
+        {
+          "stave": "surface_review",
+          "rune": 2,
+          "description": "Glazed ceramic set; light surface wear and no visible chips.",
+          "working": false
+        },
+        {
+          "stave": "finish_review",
+          "rune": 2,
+          "description": "Glazed ceramic set; light surface wear and no visible chips.",
+          "working": false
+        },
+        {
+          "stave": "opening_estimate",
+          "rune": 3,
+          "low": 400,
+          "high": 700,
+          "currency": "USD"
+        },
+        {
+          "stave": "reserve_estimate",
+          "rune": 3,
+          "low": 500,
+          "high": 800,
+          "currency": "USD"
+        },
+        {
+          "stave": "insurance_estimate",
+          "rune": 3,
+          "low": 600,
+          "high": 900,
+          "currency": "USD"
+        },
+        {
+          "stave": "opening_bid",
+          "rune": 4,
+          "bidderId": "BIDDER-01-007",
+          "amount": 450,
+          "timestamp": "2026-10-05T10:00:00Z"
+        },
+        {
+          "stave": "counter_bid",
+          "rune": 4,
+          "bidderId": "BIDDER-01-008",
+          "amount": 500,
+          "timestamp": "2026-10-06T10:10:00Z"
+        },
+        {
+          "stave": "advance_bid",
+          "rune": 4,
+          "bidderId": "BIDDER-01-009",
+          "amount": 550,
+          "timestamp": "2026-10-07T10:20:00Z"
+        },
+        {
+          "stave": "closing_bid",
+          "rune": 4,
+          "bidderId": "BIDDER-01-010",
+          "amount": 600,
+          "timestamp": "2026-10-08T10:30:00Z"
+        }
+      ]
+    },
+    {
+      "stave": "landscape_painting",
+      "rune": 1,
+      "lotId": "LOT-02-011",
+      "title": "Landscape Painting",
+      "sold": false,
+      "branches": [
+        {
+          "stave": "surface_review",
+          "rune": 2,
+          "description": "Framed landscape; canvas intact with light frame wear.",
+          "working": false
+        },
+        {
+          "stave": "finish_review",
+          "rune": 2,
+          "description": "Framed landscape; canvas intact with light frame wear.",
+          "working": false
+        },
+        {
+          "stave": "opening_estimate",
+          "rune": 3,
+          "low": 400,
+          "high": 700,
+          "currency": "USD"
+        },
+        {
+          "stave": "reserve_estimate",
+          "rune": 3,
+          "low": 500,
+          "high": 800,
+          "currency": "USD"
+        },
+        {
+          "stave": "insurance_estimate",
+          "rune": 3,
+          "low": 600,
+          "high": 900,
+          "currency": "USD"
+        },
+        {
+          "stave": "closing_estimate",
+          "rune": 3,
+          "low": 700,
+          "high": 1000,
+          "currency": "USD"
+        },
+        {
+          "stave": "opening_bid",
+          "rune": 4,
+          "bidderId": "BIDDER-02-018",
+          "amount": 450,
+          "timestamp": "2026-10-05T10:00:00Z"
+        },
+        {
+          "stave": "counter_bid",
+          "rune": 4,
+          "bidderId": "BIDDER-02-019",
+          "amount": 500,
+          "timestamp": "2026-10-06T10:10:00Z"
+        },
+        {
+          "stave": "advance_bid",
+          "rune": 4,
+          "bidderId": "BIDDER-02-020",
+          "amount": 550,
+          "timestamp": "2026-10-07T10:20:00Z"
+        },
+        {
+          "stave": "closing_bid",
+          "rune": 4,
+          "bidderId": "BIDDER-02-021",
+          "amount": 600,
+          "timestamp": "2026-10-08T10:30:00Z"
+        }
+      ]
+    },
+    {
+      "stave": "silver_service",
+      "rune": 1,
+      "lotId": "LOT-03-022",
+      "title": "Silver Service",
+      "sold": false,
+      "branches": [
+        {
+          "stave": "surface_review",
+          "rune": 2,
+          "description": "Complete service set with minor surface tarnish.",
+          "working": false
+        },
+        {
+          "stave": "finish_review",
+          "rune": 2,
+          "description": "Complete service set with minor surface tarnish.",
+          "working": false
+        },
+        {
+          "stave": "mechanism_review",
+          "rune": 2,
+          "description": "Complete service set with minor surface tarnish.",
+          "working": false
+        },
+        {
+          "stave": "restoration_review",
+          "rune": 2,
+          "description": "Complete service set with minor surface tarnish.",
+          "working": false
+        },
+        {
+          "stave": "opening_estimate",
+          "rune": 3,
+          "low": 400,
+          "high": 700,
+          "currency": "USD"
+        },
+        {
+          "stave": "reserve_estimate",
+          "rune": 3,
+          "low": 500,
+          "high": 800,
+          "currency": "USD"
+        },
+        {
+          "stave": "insurance_estimate",
+          "rune": 3,
+          "low": 600,
+          "high": 900,
+          "currency": "USD"
+        },
+        {
+          "stave": "opening_bid",
+          "rune": 4,
+          "bidderId": "BIDDER-03-030",
+          "amount": 450,
+          "timestamp": "2026-10-05T10:00:00Z"
+        },
+        {
+          "stave": "counter_bid",
+          "rune": 4,
+          "bidderId": "BIDDER-03-031",
+          "amount": 500,
+          "timestamp": "2026-10-06T10:10:00Z"
+        },
+        {
+          "stave": "advance_bid",
+          "rune": 4,
+          "bidderId": "BIDDER-03-032",
+          "amount": 550,
+          "timestamp": "2026-10-07T10:20:00Z"
+        },
+        {
+          "stave": "closing_bid",
+          "rune": 4,
+          "bidderId": "BIDDER-03-033",
+          "amount": 600,
+          "timestamp": "2026-10-08T10:30:00Z"
+        }
+      ]
+    },
+    {
+      "stave": "vintage_camera",
+      "rune": 1,
+      "lotId": "LOT-04-034",
+      "title": "Vintage Camera",
+      "sold": false,
+      "branches": [
+        {
+          "stave": "surface_review",
+          "rune": 2,
+          "description": "Shutter and film advance operate; light wear to the case.",
+          "working": true
+        },
+        {
+          "stave": "finish_review",
+          "rune": 2,
+          "description": "Shutter and film advance operate; light wear to the case.",
+          "working": true
+        },
+        {
+          "stave": "opening_estimate",
+          "rune": 3,
+          "low": 400,
+          "high": 700,
+          "currency": "USD"
+        },
+        {
+          "stave": "reserve_estimate",
+          "rune": 3,
+          "low": 500,
+          "high": 800,
+          "currency": "USD"
+        },
+        {
+          "stave": "insurance_estimate",
+          "rune": 3,
+          "low": 600,
+          "high": 900,
+          "currency": "USD"
+        },
+        {
+          "stave": "opening_bid",
+          "rune": 4,
+          "bidderId": "BIDDER-04-040",
+          "amount": 450,
+          "timestamp": "2026-10-05T10:00:00Z"
+        },
+        {
+          "stave": "counter_bid",
+          "rune": 4,
+          "bidderId": "BIDDER-04-041",
+          "amount": 500,
+          "timestamp": "2026-10-06T10:10:00Z"
+        },
+        {
+          "stave": "advance_bid",
+          "rune": 4,
+          "bidderId": "BIDDER-04-042",
+          "amount": 550,
+          "timestamp": "2026-10-07T10:20:00Z"
+        },
+        {
+          "stave": "closing_bid",
+          "rune": 4,
+          "bidderId": "BIDDER-04-043",
+          "amount": 600,
+          "timestamp": "2026-10-08T10:30:00Z"
+        }
+      ]
+    }
+  ]
+}

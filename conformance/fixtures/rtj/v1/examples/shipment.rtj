@@ -1,0 +1,271 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "shipment.rtj",
+    "uniqId": "fc9e0c08-73ad-4a10-a666-0041379bba21",
+    "created": 1793453521514,
+    "modified": 1793453521514
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "shipment_desc",
+      "uniqId": "e1c43c0e-459b-4aec-a35c-109d4b34f48a",
+      "created": 1793453521514,
+      "modified": 1793453521514
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "shipmentId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "trackingNumber",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "origin",
+        "type": "obj-str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "destination",
+        "type": "obj-str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "weightKg",
+        "type": "numb",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "fragile",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "dimensionsCm",
+        "type": "obj-num",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "status",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 11,
+        "key": "timestamp",
+        "type": "str",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "shipment",
+        "fields": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "childIds": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": 2,
+        "name": "packages",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "id": 3,
+        "name": "events",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          10,
+          11
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "outbound_shipment",
+      "rune": 1,
+      "shipmentId": "SHIPMENT-01-001",
+      "trackingNumber": "DEMO-TRACK-01-001",
+      "origin": {
+        "street": "10 Example Way",
+        "city": "Boston",
+        "region": "MA",
+        "country": "US"
+      },
+      "destination": {
+        "street": "120 Example Lane",
+        "city": "Portland",
+        "region": "ME",
+        "country": "US"
+      },
+      "branches": [
+        {
+          "stave": "main_package",
+          "rune": 2,
+          "id": "PACKAGE-01-002",
+          "weightKg": 2.5,
+          "fragile": true,
+          "dimensionsCm": {
+            "lengthCm": 40,
+            "widthCm": 30,
+            "heightCm": 20
+          }
+        },
+        {
+          "stave": "accessory_package",
+          "rune": 2,
+          "id": "PACKAGE-01-003",
+          "weightKg": 3.5,
+          "fragile": true,
+          "dimensionsCm": {
+            "lengthCm": 40,
+            "widthCm": 30,
+            "heightCm": 20
+          }
+        },
+        {
+          "stave": "spare_package",
+          "rune": 2,
+          "id": "PACKAGE-01-004",
+          "weightKg": 4.5,
+          "fragile": true,
+          "dimensionsCm": {
+            "lengthCm": 40,
+            "widthCm": 30,
+            "heightCm": 20
+          }
+        },
+        {
+          "stave": "document_package",
+          "rune": 2,
+          "id": "PACKAGE-01-005",
+          "weightKg": 5.5,
+          "fragile": true,
+          "dimensionsCm": {
+            "lengthCm": 40,
+            "widthCm": 30,
+            "heightCm": 20
+          }
+        },
+        {
+          "stave": "initial_event",
+          "rune": 3,
+          "status": "Accepted",
+          "timestamp": "2026-10-05T10:00:00Z"
+        },
+        {
+          "stave": "handling_event",
+          "rune": 3,
+          "status": "Sorted",
+          "timestamp": "2026-10-06T10:10:00Z"
+        }
+      ]
+    },
+    {
+      "stave": "return_shipment",
+      "rune": 1,
+      "shipmentId": "SHIPMENT-02-008",
+      "trackingNumber": "DEMO-TRACK-02-008",
+      "origin": {
+        "street": "10 Example Way",
+        "city": "Boston",
+        "region": "MA",
+        "country": "US"
+      },
+      "destination": {
+        "street": "120 Example Lane",
+        "city": "Portland",
+        "region": "ME",
+        "country": "US"
+      },
+      "branches": [
+        {
+          "stave": "main_package",
+          "rune": 2,
+          "id": "PACKAGE-02-009",
+          "weightKg": 2.5,
+          "fragile": true,
+          "dimensionsCm": {
+            "lengthCm": 40,
+            "widthCm": 30,
+            "heightCm": 20
+          }
+        },
+        {
+          "stave": "accessory_package",
+          "rune": 2,
+          "id": "PACKAGE-02-010",
+          "weightKg": 3.5,
+          "fragile": true,
+          "dimensionsCm": {
+            "lengthCm": 40,
+            "widthCm": 30,
+            "heightCm": 20
+          }
+        },
+        {
+          "stave": "initial_event",
+          "rune": 3,
+          "status": "Accepted",
+          "timestamp": "2026-10-05T10:00:00Z"
+        },
+        {
+          "stave": "handling_event",
+          "rune": 3,
+          "status": "Sorted",
+          "timestamp": "2026-10-06T10:10:00Z"
+        },
+        {
+          "stave": "transit_event",
+          "rune": 3,
+          "status": "In transit",
+          "timestamp": "2026-10-07T10:20:00Z"
+        },
+        {
+          "stave": "final_event",
+          "rune": 3,
+          "status": "Delivered",
+          "timestamp": "2026-10-08T10:30:00Z"
+        }
+      ]
+    }
+  ]
+}

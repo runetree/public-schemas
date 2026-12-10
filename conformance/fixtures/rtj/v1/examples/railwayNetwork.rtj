@@ -1,0 +1,339 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "railwayNetwork.rtj",
+    "uniqId": "3e601880-9847-4346-9d40-9d0de1e7b360",
+    "created": 1793452749771,
+    "modified": 1793452749771
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "railwayNetwork_desc",
+      "uniqId": "3baa0e53-5a87-4357-86e2-f5af9bc62058",
+      "created": 1793452749771,
+      "modified": 1793452749771
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "networkId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "accessible",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "platformCount",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 7,
+        "key": "from",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "to",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "distanceKm",
+        "type": "numb",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "electrified",
+        "type": "bool",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "railwayNetwork",
+        "fields": [
+          2
+        ],
+        "childIds": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": 2,
+        "name": "stations",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "id": 3,
+        "name": "connections",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "north_network",
+      "rune": 1,
+      "networkId": "RAIL-01-001",
+      "branches": [
+        {
+          "stave": "central_station",
+          "rune": 2,
+          "id": "STATION-01-002",
+          "name": "Central Station",
+          "accessible": true,
+          "platformCount": 2
+        },
+        {
+          "stave": "junction_station",
+          "rune": 2,
+          "id": "STATION-01-003",
+          "name": "Junction Station",
+          "accessible": true,
+          "platformCount": 3
+        },
+        {
+          "stave": "main_connection",
+          "rune": 3,
+          "from": "STATION-01-002",
+          "to": "STATION-01-003",
+          "distanceKm": 12.5,
+          "electrified": true
+        },
+        {
+          "stave": "branch_connection",
+          "rune": 3,
+          "from": "STATION-01-003",
+          "to": "STATION-01-002",
+          "distanceKm": 16.5,
+          "electrified": true
+        },
+        {
+          "stave": "interchange_connection",
+          "rune": 3,
+          "from": "STATION-01-002",
+          "to": "STATION-01-003",
+          "distanceKm": 20.5,
+          "electrified": true
+        }
+      ]
+    },
+    {
+      "stave": "south_network",
+      "rune": 1,
+      "networkId": "RAIL-02-007",
+      "branches": [
+        {
+          "stave": "central_station",
+          "rune": 2,
+          "id": "STATION-02-008",
+          "name": "Central Station",
+          "accessible": true,
+          "platformCount": 2
+        },
+        {
+          "stave": "junction_station",
+          "rune": 2,
+          "id": "STATION-02-009",
+          "name": "Junction Station",
+          "accessible": true,
+          "platformCount": 3
+        },
+        {
+          "stave": "terminal_station",
+          "rune": 2,
+          "id": "STATION-02-010",
+          "name": "Terminal Station",
+          "accessible": true,
+          "platformCount": 4
+        },
+        {
+          "stave": "suburban_station",
+          "rune": 2,
+          "id": "STATION-02-011",
+          "name": "Suburban Station",
+          "accessible": true,
+          "platformCount": 5
+        },
+        {
+          "stave": "main_connection",
+          "rune": 3,
+          "from": "STATION-02-008",
+          "to": "STATION-02-009",
+          "distanceKm": 12.5,
+          "electrified": true
+        },
+        {
+          "stave": "branch_connection",
+          "rune": 3,
+          "from": "STATION-02-009",
+          "to": "STATION-02-010",
+          "distanceKm": 16.5,
+          "electrified": true
+        },
+        {
+          "stave": "interchange_connection",
+          "rune": 3,
+          "from": "STATION-02-010",
+          "to": "STATION-02-011",
+          "distanceKm": 20.5,
+          "electrified": true
+        }
+      ]
+    },
+    {
+      "stave": "coastal_network",
+      "rune": 1,
+      "networkId": "RAIL-03-015",
+      "branches": [
+        {
+          "stave": "central_station",
+          "rune": 2,
+          "id": "STATION-03-016",
+          "name": "Central Station",
+          "accessible": true,
+          "platformCount": 2
+        },
+        {
+          "stave": "junction_station",
+          "rune": 2,
+          "id": "STATION-03-017",
+          "name": "Junction Station",
+          "accessible": true,
+          "platformCount": 3
+        },
+        {
+          "stave": "main_connection",
+          "rune": 3,
+          "from": "STATION-03-016",
+          "to": "STATION-03-017",
+          "distanceKm": 12.5,
+          "electrified": true
+        },
+        {
+          "stave": "branch_connection",
+          "rune": 3,
+          "from": "STATION-03-017",
+          "to": "STATION-03-016",
+          "distanceKm": 16.5,
+          "electrified": true
+        },
+        {
+          "stave": "interchange_connection",
+          "rune": 3,
+          "from": "STATION-03-016",
+          "to": "STATION-03-017",
+          "distanceKm": 20.5,
+          "electrified": true
+        },
+        {
+          "stave": "return_connection",
+          "rune": 3,
+          "from": "STATION-03-017",
+          "to": "STATION-03-016",
+          "distanceKm": 24.5,
+          "electrified": true
+        }
+      ]
+    },
+    {
+      "stave": "regional_network",
+      "rune": 1,
+      "networkId": "RAIL-04-022",
+      "branches": [
+        {
+          "stave": "central_station",
+          "rune": 2,
+          "id": "STATION-04-023",
+          "name": "Central Station",
+          "accessible": true,
+          "platformCount": 2
+        },
+        {
+          "stave": "junction_station",
+          "rune": 2,
+          "id": "STATION-04-024",
+          "name": "Junction Station",
+          "accessible": true,
+          "platformCount": 3
+        },
+        {
+          "stave": "terminal_station",
+          "rune": 2,
+          "id": "STATION-04-025",
+          "name": "Terminal Station",
+          "accessible": true,
+          "platformCount": 4
+        },
+        {
+          "stave": "main_connection",
+          "rune": 3,
+          "from": "STATION-04-023",
+          "to": "STATION-04-024",
+          "distanceKm": 12.5,
+          "electrified": true
+        },
+        {
+          "stave": "branch_connection",
+          "rune": 3,
+          "from": "STATION-04-024",
+          "to": "STATION-04-025",
+          "distanceKm": 16.5,
+          "electrified": true
+        },
+        {
+          "stave": "interchange_connection",
+          "rune": 3,
+          "from": "STATION-04-025",
+          "to": "STATION-04-023",
+          "distanceKm": 20.5,
+          "electrified": true
+        }
+      ]
+    }
+  ]
+}

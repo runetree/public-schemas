@@ -1,0 +1,401 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "advertisingCampaign.rtj",
+    "uniqId": "07991266-30bf-4c0d-b81f-e7da8c597859",
+    "created": 1793453521530,
+    "modified": 1793453521530
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "advertisingCampaign_desc",
+      "uniqId": "798de69b-8156-4b11-83c1-fd8207a66a2f",
+      "created": 1793453521530,
+      "modified": 1793453521530
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "campaignId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "amount",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 5,
+        "key": "currency",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "regions",
+        "type": "ary-str",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "minimumAge",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 8,
+        "key": "headline",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "assetPath",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "active",
+        "type": "bool",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "advertisingCampaign",
+        "fields": [
+          2,
+          3
+        ],
+        "childIds": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "id": 2,
+        "name": "budget",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          4,
+          5
+        ]
+      },
+      {
+        "id": 3,
+        "name": "audience",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          6,
+          7
+        ]
+      },
+      {
+        "id": 4,
+        "name": "creatives",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          8,
+          9,
+          10
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "spring_launch",
+      "rune": 1,
+      "campaignId": "CMP-01-001",
+      "name": "Spring Launch Campaign",
+      "branches": [
+        {
+          "stave": "search_budget",
+          "rune": 2,
+          "amount": 12000,
+          "currency": "USD"
+        },
+        {
+          "stave": "social_budget",
+          "rune": 2,
+          "amount": 8000,
+          "currency": "USD"
+        },
+        {
+          "stave": "display_budget",
+          "rune": 2,
+          "amount": 4000,
+          "currency": "USD"
+        },
+        {
+          "stave": "returning_buyers",
+          "rune": 3,
+          "regions": [
+            "US-NE",
+            "US-MA"
+          ],
+          "minimumAge": 25
+        },
+        {
+          "stave": "new_visitors",
+          "rune": 3,
+          "regions": [
+            "US-NE",
+            "US-MA"
+          ],
+          "minimumAge": 30
+        },
+        {
+          "stave": "hero_banner",
+          "rune": 4,
+          "headline": "Discover the spring collection",
+          "assetPath": "/assets/spring_launch/hero_banner.webp",
+          "active": true
+        },
+        {
+          "stave": "sidebar_offer",
+          "rune": 4,
+          "headline": "An offer for your next visit",
+          "assetPath": "/assets/spring_launch/sidebar_offer.webp",
+          "active": true
+        },
+        {
+          "stave": "launch_video",
+          "rune": 4,
+          "headline": "See what is new",
+          "assetPath": "/assets/spring_launch/launch_video.webp",
+          "active": true
+        },
+        {
+          "stave": "signup_card",
+          "rune": 4,
+          "headline": "Join our rewards program",
+          "assetPath": "/assets/spring_launch/signup_card.webp",
+          "active": false
+        }
+      ]
+    },
+    {
+      "stave": "summer_offers",
+      "rune": 1,
+      "campaignId": "CMP-02-011",
+      "name": "Summer Offers Campaign",
+      "branches": [
+        {
+          "stave": "search_budget",
+          "rune": 2,
+          "amount": 12000,
+          "currency": "USD"
+        },
+        {
+          "stave": "social_budget",
+          "rune": 2,
+          "amount": 8000,
+          "currency": "USD"
+        },
+        {
+          "stave": "returning_buyers",
+          "rune": 3,
+          "regions": [
+            "US-NE",
+            "US-MA"
+          ],
+          "minimumAge": 25
+        },
+        {
+          "stave": "new_visitors",
+          "rune": 3,
+          "regions": [
+            "US-NE",
+            "US-MA"
+          ],
+          "minimumAge": 30
+        },
+        {
+          "stave": "newsletter_readers",
+          "rune": 3,
+          "regions": [
+            "US-NE",
+            "US-MA"
+          ],
+          "minimumAge": 35
+        },
+        {
+          "stave": "hero_banner",
+          "rune": 4,
+          "headline": "Discover the spring collection",
+          "assetPath": "/assets/summer_offers/hero_banner.webp",
+          "active": true
+        },
+        {
+          "stave": "sidebar_offer",
+          "rune": 4,
+          "headline": "An offer for your next visit",
+          "assetPath": "/assets/summer_offers/sidebar_offer.webp",
+          "active": true
+        }
+      ]
+    },
+    {
+      "stave": "autumn_preview",
+      "rune": 1,
+      "campaignId": "CMP-03-019",
+      "name": "Autumn Preview Campaign",
+      "branches": [
+        {
+          "stave": "search_budget",
+          "rune": 2,
+          "amount": 12000,
+          "currency": "USD"
+        },
+        {
+          "stave": "social_budget",
+          "rune": 2,
+          "amount": 8000,
+          "currency": "USD"
+        },
+        {
+          "stave": "returning_buyers",
+          "rune": 3,
+          "regions": [
+            "US-NE",
+            "US-MA"
+          ],
+          "minimumAge": 25
+        },
+        {
+          "stave": "new_visitors",
+          "rune": 3,
+          "regions": [
+            "US-NE",
+            "US-MA"
+          ],
+          "minimumAge": 30
+        },
+        {
+          "stave": "newsletter_readers",
+          "rune": 3,
+          "regions": [
+            "US-NE",
+            "US-MA"
+          ],
+          "minimumAge": 35
+        },
+        {
+          "stave": "loyalty_members",
+          "rune": 3,
+          "regions": [
+            "US-NE",
+            "US-MA"
+          ],
+          "minimumAge": 40
+        },
+        {
+          "stave": "hero_banner",
+          "rune": 4,
+          "headline": "Discover the spring collection",
+          "assetPath": "/assets/autumn_preview/hero_banner.webp",
+          "active": true
+        },
+        {
+          "stave": "sidebar_offer",
+          "rune": 4,
+          "headline": "An offer for your next visit",
+          "assetPath": "/assets/autumn_preview/sidebar_offer.webp",
+          "active": true
+        },
+        {
+          "stave": "launch_video",
+          "rune": 4,
+          "headline": "See what is new",
+          "assetPath": "/assets/autumn_preview/launch_video.webp",
+          "active": true
+        }
+      ]
+    },
+    {
+      "stave": "winter_rewards",
+      "rune": 1,
+      "campaignId": "CMP-04-029",
+      "name": "Winter Rewards Campaign",
+      "branches": [
+        {
+          "stave": "search_budget",
+          "rune": 2,
+          "amount": 12000,
+          "currency": "USD"
+        },
+        {
+          "stave": "social_budget",
+          "rune": 2,
+          "amount": 8000,
+          "currency": "USD"
+        },
+        {
+          "stave": "returning_buyers",
+          "rune": 3,
+          "regions": [
+            "US-NE",
+            "US-MA"
+          ],
+          "minimumAge": 25
+        },
+        {
+          "stave": "new_visitors",
+          "rune": 3,
+          "regions": [
+            "US-NE",
+            "US-MA"
+          ],
+          "minimumAge": 30
+        },
+        {
+          "stave": "hero_banner",
+          "rune": 4,
+          "headline": "Discover the spring collection",
+          "assetPath": "/assets/winter_rewards/hero_banner.webp",
+          "active": true
+        },
+        {
+          "stave": "sidebar_offer",
+          "rune": 4,
+          "headline": "An offer for your next visit",
+          "assetPath": "/assets/winter_rewards/sidebar_offer.webp",
+          "active": true
+        },
+        {
+          "stave": "launch_video",
+          "rune": 4,
+          "headline": "See what is new",
+          "assetPath": "/assets/winter_rewards/launch_video.webp",
+          "active": true
+        }
+      ]
+    }
+  ]
+}

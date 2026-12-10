@@ -1,0 +1,222 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "weatherStation.rtj",
+    "uniqId": "5b928005-64d3-44e1-97a3-391bd8dbb452",
+    "created": 1793453088718,
+    "modified": 1793453088718
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "weatherStation_desc",
+      "uniqId": "d9a83406-3c9f-433e-bb0a-3e5460ef0769",
+      "created": 1793453088718,
+      "modified": 1793453088718
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "stationId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "location",
+        "type": "obj-num",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "operational",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "timestamp",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "temperatureC",
+        "type": "numb",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "humidityPercent",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 8,
+        "key": "wind",
+        "type": "obj-num",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "rainfallMm",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "weatherStation",
+        "fields": [
+          2,
+          3,
+          4
+        ],
+        "childIds": [
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "name": "readings",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "hilltop_station",
+      "rune": 1,
+      "stationId": "WEATHER-01-001",
+      "location": {
+        "latitude": 44.1,
+        "longitude": -70.2,
+        "elevationMeters": 120
+      },
+      "operational": true,
+      "branches": [
+        {
+          "stave": "initial_reading",
+          "rune": 2,
+          "timestamp": "2026-10-15T06:00:00Z",
+          "temperatureC": 8.5,
+          "humidityPercent": 85,
+          "wind": {
+            "speedMps": 3.2,
+            "directionDegrees": 240,
+            "gustMps": 5.1
+          },
+          "rainfallMm": 0
+        },
+        {
+          "stave": "morning_reading",
+          "rune": 2,
+          "timestamp": "2026-10-15T10:00:00Z",
+          "temperatureC": 12,
+          "humidityPercent": 70,
+          "wind": {
+            "speedMps": 3.2,
+            "directionDegrees": 240,
+            "gustMps": 5.1
+          },
+          "rainfallMm": 0
+        },
+        {
+          "stave": "afternoon_reading",
+          "rune": 2,
+          "timestamp": "2026-10-15T14:00:00Z",
+          "temperatureC": 16.2,
+          "humidityPercent": 55,
+          "wind": {
+            "speedMps": 3.2,
+            "directionDegrees": 240,
+            "gustMps": 5.1
+          },
+          "rainfallMm": 1
+        }
+      ]
+    },
+    {
+      "stave": "riverside_station",
+      "rune": 1,
+      "stationId": "WEATHER-02-005",
+      "location": {
+        "latitude": 44.13,
+        "longitude": -70.23,
+        "elevationMeters": 140
+      },
+      "operational": true,
+      "branches": [
+        {
+          "stave": "initial_reading",
+          "rune": 2,
+          "timestamp": "2026-10-15T06:00:00Z",
+          "temperatureC": 8.5,
+          "humidityPercent": 85,
+          "wind": {
+            "speedMps": 3.2,
+            "directionDegrees": 240,
+            "gustMps": 5.1
+          },
+          "rainfallMm": 0
+        },
+        {
+          "stave": "morning_reading",
+          "rune": 2,
+          "timestamp": "2026-10-15T10:00:00Z",
+          "temperatureC": 12,
+          "humidityPercent": 70,
+          "wind": {
+            "speedMps": 3.2,
+            "directionDegrees": 240,
+            "gustMps": 5.1
+          },
+          "rainfallMm": 0
+        },
+        {
+          "stave": "afternoon_reading",
+          "rune": 2,
+          "timestamp": "2026-10-15T14:00:00Z",
+          "temperatureC": 16.2,
+          "humidityPercent": 55,
+          "wind": {
+            "speedMps": 3.2,
+            "directionDegrees": 240,
+            "gustMps": 5.1
+          },
+          "rainfallMm": 1
+        },
+        {
+          "stave": "evening_reading",
+          "rune": 2,
+          "timestamp": "2026-10-15T18:00:00Z",
+          "temperatureC": 11.1,
+          "humidityPercent": 75,
+          "wind": {
+            "speedMps": 3.2,
+            "directionDegrees": 240,
+            "gustMps": 5.1
+          },
+          "rainfallMm": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "wildlifeObservation.rtj",
+    "uniqId": "206fdbf4-c763-4458-9af7-33bb8e9f3cd8",
+    "created": 1793452749778,
+    "modified": 1793452749778
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "wildlifeObservation_desc",
+      "uniqId": "178e9953-29e8-4596-b3e7-bd2925df687d",
+      "created": 1793452749778,
+      "modified": 1793452749778
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "observationId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "species",
+        "type": "obj-str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "count",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 5,
+        "key": "habitat",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "latitude",
+        "type": "numb",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "longitude",
+        "type": "numb",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "activity",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "juvenilesPresent",
+        "type": "bool",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "wildlifeObservation",
+        "fields": [
+          2,
+          3,
+          4
+        ],
+        "childIds": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": 2,
+        "name": "location",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "id": 3,
+        "name": "behavior",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          8,
+          9
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "woodland_observation",
+      "rune": 1,
+      "observationId": "OBS-01-001",
+      "species": {
+        "commonName": "White-tailed deer",
+        "scientificName": "Odocoileus virginianus"
+      },
+      "count": 4,
+      "branches": [
+        {
+          "stave": "primary_location",
+          "rune": 2,
+          "habitat": "Primary Location",
+          "latitude": 44.2,
+          "longitude": -70.3
+        },
+        {
+          "stave": "nearby_location",
+          "rune": 2,
+          "habitat": "Nearby Location",
+          "latitude": 44.21,
+          "longitude": -70.31
+        },
+        {
+          "stave": "initial_behavior",
+          "rune": 3,
+          "activity": "Initial Behavior",
+          "juvenilesPresent": true
+        },
+        {
+          "stave": "feeding_behavior",
+          "rune": 3,
+          "activity": "Feeding Behavior",
+          "juvenilesPresent": true
+        },
+        {
+          "stave": "movement_behavior",
+          "rune": 3,
+          "activity": "Movement Behavior",
+          "juvenilesPresent": true
+        }
+      ]
+    },
+    {
+      "stave": "wetland_observation",
+      "rune": 1,
+      "observationId": "OBS-02-007",
+      "species": {
+        "commonName": "White-tailed deer",
+        "scientificName": "Odocoileus virginianus"
+      },
+      "count": 4,
+      "branches": [
+        {
+          "stave": "primary_location",
+          "rune": 2,
+          "habitat": "Primary Location",
+          "latitude": 44.2,
+          "longitude": -70.3
+        },
+        {
+          "stave": "nearby_location",
+          "rune": 2,
+          "habitat": "Nearby Location",
+          "latitude": 44.21,
+          "longitude": -70.31
+        },
+        {
+          "stave": "initial_behavior",
+          "rune": 3,
+          "activity": "Initial Behavior",
+          "juvenilesPresent": true
+        },
+        {
+          "stave": "feeding_behavior",
+          "rune": 3,
+          "activity": "Feeding Behavior",
+          "juvenilesPresent": true
+        },
+        {
+          "stave": "movement_behavior",
+          "rune": 3,
+          "activity": "Movement Behavior",
+          "juvenilesPresent": true
+        },
+        {
+          "stave": "resting_behavior",
+          "rune": 3,
+          "activity": "Resting Behavior",
+          "juvenilesPresent": true
+        }
+      ]
+    },
+    {
+      "stave": "meadow_observation",
+      "rune": 1,
+      "observationId": "OBS-03-014",
+      "species": {
+        "commonName": "White-tailed deer",
+        "scientificName": "Odocoileus virginianus"
+      },
+      "count": 4,
+      "branches": [
+        {
+          "stave": "primary_location",
+          "rune": 2,
+          "habitat": "Primary Location",
+          "latitude": 44.2,
+          "longitude": -70.3
+        },
+        {
+          "stave": "nearby_location",
+          "rune": 2,
+          "habitat": "Nearby Location",
+          "latitude": 44.21,
+          "longitude": -70.31
+        },
+        {
+          "stave": "reference_location",
+          "rune": 2,
+          "habitat": "Reference Location",
+          "latitude": 44.220000000000006,
+          "longitude": -70.32
+        },
+        {
+          "stave": "initial_behavior",
+          "rune": 3,
+          "activity": "Initial Behavior",
+          "juvenilesPresent": true
+        },
+        {
+          "stave": "feeding_behavior",
+          "rune": 3,
+          "activity": "Feeding Behavior",
+          "juvenilesPresent": true
+        }
+      ]
+    },
+    {
+      "stave": "coastal_observation",
+      "rune": 1,
+      "observationId": "OBS-04-020",
+      "species": {
+        "commonName": "White-tailed deer",
+        "scientificName": "Odocoileus virginianus"
+      },
+      "count": 4,
+      "branches": [
+        {
+          "stave": "primary_location",
+          "rune": 2,
+          "habitat": "Primary Location",
+          "latitude": 44.2,
+          "longitude": -70.3
+        },
+        {
+          "stave": "nearby_location",
+          "rune": 2,
+          "habitat": "Nearby Location",
+          "latitude": 44.21,
+          "longitude": -70.31
+        },
+        {
+          "stave": "initial_behavior",
+          "rune": 3,
+          "activity": "Initial Behavior",
+          "juvenilesPresent": true
+        },
+        {
+          "stave": "feeding_behavior",
+          "rune": 3,
+          "activity": "Feeding Behavior",
+          "juvenilesPresent": true
+        },
+        {
+          "stave": "movement_behavior",
+          "rune": 3,
+          "activity": "Movement Behavior",
+          "juvenilesPresent": true
+        },
+        {
+          "stave": "resting_behavior",
+          "rune": 3,
+          "activity": "Resting Behavior",
+          "juvenilesPresent": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,385 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "hotelReservation.rtj",
+    "uniqId": "e26be025-0809-4a1f-8592-02df315e0f48",
+    "created": 1793453521517,
+    "modified": 1793453521517
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "hotelReservation_desc",
+      "uniqId": "9536de43-9b88-4d5e-8c82-c98c2f95fa05",
+      "created": 1793453521517,
+      "modified": 1793453521517
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "reservationId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "guest",
+        "type": "obj-str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "checkIn",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "checkOut",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "adults",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 7,
+        "key": "children",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 8,
+        "key": "number",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "type",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "accessible",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 11,
+        "key": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 12,
+        "key": "dailyPrice",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "hotelReservation",
+        "fields": [
+          2,
+          3
+        ],
+        "childIds": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "id": 2,
+        "name": "stay",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "id": 3,
+        "name": "room",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "id": 4,
+        "name": "extras",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          11,
+          12
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "conference_stay",
+      "rune": 1,
+      "reservationId": "BOOKING-01-001",
+      "guest": {
+        "name": "Riley Chen",
+        "email": "riley@guest.example"
+      },
+      "branches": [
+        {
+          "stave": "arrival_stay",
+          "rune": 2,
+          "checkIn": "2026-11-05",
+          "checkOut": "2026-11-07",
+          "adults": 2,
+          "children": 0
+        },
+        {
+          "stave": "main_stay",
+          "rune": 2,
+          "checkIn": "2026-11-08",
+          "checkOut": "2026-11-10",
+          "adults": 2,
+          "children": 0
+        },
+        {
+          "stave": "primary_room",
+          "rune": 3,
+          "number": "201",
+          "type": "double",
+          "accessible": true
+        },
+        {
+          "stave": "adjoining_room",
+          "rune": 3,
+          "number": "202",
+          "type": "adjoining double",
+          "accessible": false
+        },
+        {
+          "stave": "alternate_room",
+          "rune": 3,
+          "number": "203",
+          "type": "twin",
+          "accessible": false
+        },
+        {
+          "stave": "reserve_room",
+          "rune": 3,
+          "number": "204",
+          "type": "double",
+          "accessible": false
+        },
+        {
+          "stave": "breakfast_extra",
+          "rune": 4,
+          "name": "Breakfast Extra",
+          "dailyPrice": 15
+        },
+        {
+          "stave": "parking_extra",
+          "rune": 4,
+          "name": "Parking Extra",
+          "dailyPrice": 10
+        },
+        {
+          "stave": "transfer_extra",
+          "rune": 4,
+          "name": "Transfer Extra",
+          "dailyPrice": 25
+        }
+      ]
+    },
+    {
+      "stave": "weekend_stay",
+      "rune": 1,
+      "reservationId": "BOOKING-02-011",
+      "guest": {
+        "name": "Riley Chen",
+        "email": "riley@guest.example"
+      },
+      "branches": [
+        {
+          "stave": "arrival_stay",
+          "rune": 2,
+          "checkIn": "2026-11-05",
+          "checkOut": "2026-11-07",
+          "adults": 2,
+          "children": 0
+        },
+        {
+          "stave": "main_stay",
+          "rune": 2,
+          "checkIn": "2026-11-08",
+          "checkOut": "2026-11-10",
+          "adults": 2,
+          "children": 0
+        },
+        {
+          "stave": "extension_stay",
+          "rune": 2,
+          "checkIn": "2026-11-11",
+          "checkOut": "2026-11-13",
+          "adults": 2,
+          "children": 0
+        },
+        {
+          "stave": "primary_room",
+          "rune": 3,
+          "number": "201",
+          "type": "double",
+          "accessible": true
+        },
+        {
+          "stave": "adjoining_room",
+          "rune": 3,
+          "number": "202",
+          "type": "adjoining double",
+          "accessible": false
+        },
+        {
+          "stave": "alternate_room",
+          "rune": 3,
+          "number": "203",
+          "type": "twin",
+          "accessible": false
+        },
+        {
+          "stave": "breakfast_extra",
+          "rune": 4,
+          "name": "Breakfast Extra",
+          "dailyPrice": 15
+        },
+        {
+          "stave": "parking_extra",
+          "rune": 4,
+          "name": "Parking Extra",
+          "dailyPrice": 10
+        },
+        {
+          "stave": "transfer_extra",
+          "rune": 4,
+          "name": "Transfer Extra",
+          "dailyPrice": 25
+        },
+        {
+          "stave": "checkout_extra",
+          "rune": 4,
+          "name": "Checkout Extra",
+          "dailyPrice": 20
+        }
+      ]
+    },
+    {
+      "stave": "extended_stay",
+      "rune": 1,
+      "reservationId": "BOOKING-03-022",
+      "guest": {
+        "name": "Riley Chen",
+        "email": "riley@guest.example"
+      },
+      "branches": [
+        {
+          "stave": "arrival_stay",
+          "rune": 2,
+          "checkIn": "2026-11-05",
+          "checkOut": "2026-11-07",
+          "adults": 2,
+          "children": 0
+        },
+        {
+          "stave": "main_stay",
+          "rune": 2,
+          "checkIn": "2026-11-08",
+          "checkOut": "2026-11-10",
+          "adults": 2,
+          "children": 0
+        },
+        {
+          "stave": "extension_stay",
+          "rune": 2,
+          "checkIn": "2026-11-11",
+          "checkOut": "2026-11-13",
+          "adults": 2,
+          "children": 0
+        },
+        {
+          "stave": "return_stay",
+          "rune": 2,
+          "checkIn": "2026-11-14",
+          "checkOut": "2026-11-16",
+          "adults": 2,
+          "children": 0
+        },
+        {
+          "stave": "primary_room",
+          "rune": 3,
+          "number": "201",
+          "type": "double",
+          "accessible": true
+        },
+        {
+          "stave": "adjoining_room",
+          "rune": 3,
+          "number": "202",
+          "type": "adjoining double",
+          "accessible": false
+        },
+        {
+          "stave": "alternate_room",
+          "rune": 3,
+          "number": "203",
+          "type": "twin",
+          "accessible": false
+        },
+        {
+          "stave": "reserve_room",
+          "rune": 3,
+          "number": "204",
+          "type": "double",
+          "accessible": false
+        },
+        {
+          "stave": "breakfast_extra",
+          "rune": 4,
+          "name": "Breakfast Extra",
+          "dailyPrice": 15
+        },
+        {
+          "stave": "parking_extra",
+          "rune": 4,
+          "name": "Parking Extra",
+          "dailyPrice": 10
+        }
+      ]
+    }
+  ]
+}

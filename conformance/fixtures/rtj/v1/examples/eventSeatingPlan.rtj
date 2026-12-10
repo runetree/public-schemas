@@ -1,0 +1,826 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "eventSeatingPlan.rtj",
+    "uniqId": "6c14a062-0b5e-4df9-8d1e-a2eddf065424",
+    "created": 1793453088758,
+    "modified": 1793453088758
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "eventSeatingPlan_desc",
+      "uniqId": "826004e2-7886-409e-af95-2be0d896a502",
+      "created": 1793453088758,
+      "modified": 1793453088758
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "planId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "eventName",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "capacity",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 6,
+        "key": "position",
+        "type": "obj-num",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "number",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 8,
+        "key": "guestId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "accessible",
+        "type": "bool",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "eventSeatingPlan",
+        "fields": [
+          2,
+          3
+        ],
+        "childIds": [
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "name": "tables",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          4,
+          5,
+          6
+        ],
+        "childIds": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "name": "seats",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "id": 4,
+        "name": "seats_2",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          7,
+          9
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "main_reception",
+      "rune": 1,
+      "planId": "SEATING-01-001",
+      "eventName": "Main Reception",
+      "branches": [
+        {
+          "stave": "welcome_table",
+          "rune": 2,
+          "id": "TABLE-01-002",
+          "capacity": 8,
+          "position": {
+            "xMeters": 0,
+            "yMeters": 0
+          },
+          "branches": [
+            {
+              "stave": "guest_seat_left",
+              "rune": 3,
+              "number": 1,
+              "guestId": "GUEST-01-003",
+              "accessible": true
+            },
+            {
+              "stave": "guest_seat_right",
+              "rune": 3,
+              "number": 2,
+              "guestId": "GUEST-01-004",
+              "accessible": false
+            },
+            {
+              "stave": "guest_seat_front",
+              "rune": 3,
+              "number": 3,
+              "guestId": "GUEST-01-005",
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_left",
+              "rune": 4,
+              "number": 4,
+              "accessible": true
+            },
+            {
+              "stave": "open_seat_right",
+              "rune": 4,
+              "number": 5,
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_front",
+              "rune": 4,
+              "number": 6,
+              "accessible": false
+            }
+          ]
+        },
+        {
+          "stave": "garden_table",
+          "rune": 2,
+          "id": "TABLE-01-009",
+          "capacity": 8,
+          "position": {
+            "xMeters": 3,
+            "yMeters": 0
+          },
+          "branches": [
+            {
+              "stave": "guest_seat_left",
+              "rune": 3,
+              "number": 1,
+              "guestId": "GUEST-01-010",
+              "accessible": true
+            },
+            {
+              "stave": "guest_seat_right",
+              "rune": 3,
+              "number": 2,
+              "guestId": "GUEST-01-011",
+              "accessible": false
+            },
+            {
+              "stave": "guest_seat_front",
+              "rune": 3,
+              "number": 3,
+              "guestId": "GUEST-01-012",
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_left",
+              "rune": 4,
+              "number": 4,
+              "accessible": true
+            },
+            {
+              "stave": "open_seat_right",
+              "rune": 4,
+              "number": 5,
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_front",
+              "rune": 4,
+              "number": 6,
+              "accessible": false
+            }
+          ]
+        },
+        {
+          "stave": "terrace_table",
+          "rune": 2,
+          "id": "TABLE-01-016",
+          "capacity": 8,
+          "position": {
+            "xMeters": 6,
+            "yMeters": 0
+          },
+          "branches": [
+            {
+              "stave": "guest_seat_left",
+              "rune": 3,
+              "number": 1,
+              "guestId": "GUEST-01-017",
+              "accessible": true
+            },
+            {
+              "stave": "guest_seat_right",
+              "rune": 3,
+              "number": 2,
+              "guestId": "GUEST-01-018",
+              "accessible": false
+            },
+            {
+              "stave": "guest_seat_front",
+              "rune": 3,
+              "number": 3,
+              "guestId": "GUEST-01-019",
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_left",
+              "rune": 4,
+              "number": 4,
+              "accessible": true
+            },
+            {
+              "stave": "open_seat_right",
+              "rune": 4,
+              "number": 5,
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_front",
+              "rune": 4,
+              "number": 6,
+              "accessible": false
+            }
+          ]
+        },
+        {
+          "stave": "courtyard_table",
+          "rune": 2,
+          "id": "TABLE-01-023",
+          "capacity": 8,
+          "position": {
+            "xMeters": 9,
+            "yMeters": 0
+          },
+          "branches": [
+            {
+              "stave": "guest_seat_left",
+              "rune": 3,
+              "number": 1,
+              "guestId": "GUEST-01-024",
+              "accessible": true
+            },
+            {
+              "stave": "guest_seat_right",
+              "rune": 3,
+              "number": 2,
+              "guestId": "GUEST-01-025",
+              "accessible": false
+            },
+            {
+              "stave": "guest_seat_front",
+              "rune": 3,
+              "number": 3,
+              "guestId": "GUEST-01-026",
+              "accessible": false
+            },
+            {
+              "stave": "guest_seat_rear",
+              "rune": 3,
+              "number": 4,
+              "guestId": "GUEST-01-027",
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_left",
+              "rune": 4,
+              "number": 5,
+              "accessible": true
+            },
+            {
+              "stave": "open_seat_right",
+              "rune": 4,
+              "number": 6,
+              "accessible": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "evening_reception",
+      "rune": 1,
+      "planId": "SEATING-02-030",
+      "eventName": "Evening Reception",
+      "branches": [
+        {
+          "stave": "welcome_table",
+          "rune": 2,
+          "id": "TABLE-02-031",
+          "capacity": 8,
+          "position": {
+            "xMeters": 0,
+            "yMeters": 4
+          },
+          "branches": [
+            {
+              "stave": "guest_seat_left",
+              "rune": 3,
+              "number": 1,
+              "guestId": "GUEST-02-032",
+              "accessible": true
+            },
+            {
+              "stave": "guest_seat_right",
+              "rune": 3,
+              "number": 2,
+              "guestId": "GUEST-02-033",
+              "accessible": false
+            },
+            {
+              "stave": "guest_seat_front",
+              "rune": 3,
+              "number": 3,
+              "guestId": "GUEST-02-034",
+              "accessible": false
+            },
+            {
+              "stave": "guest_seat_rear",
+              "rune": 3,
+              "number": 4,
+              "guestId": "GUEST-02-035",
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_left",
+              "rune": 4,
+              "number": 5,
+              "accessible": true
+            },
+            {
+              "stave": "open_seat_right",
+              "rune": 4,
+              "number": 6,
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_front",
+              "rune": 4,
+              "number": 7,
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_rear",
+              "rune": 4,
+              "number": 8,
+              "accessible": false
+            }
+          ]
+        },
+        {
+          "stave": "garden_table",
+          "rune": 2,
+          "id": "TABLE-02-040",
+          "capacity": 8,
+          "position": {
+            "xMeters": 3,
+            "yMeters": 4
+          },
+          "branches": [
+            {
+              "stave": "guest_seat_left",
+              "rune": 3,
+              "number": 1,
+              "guestId": "GUEST-02-041",
+              "accessible": true
+            },
+            {
+              "stave": "guest_seat_right",
+              "rune": 3,
+              "number": 2,
+              "guestId": "GUEST-02-042",
+              "accessible": false
+            },
+            {
+              "stave": "guest_seat_front",
+              "rune": 3,
+              "number": 3,
+              "guestId": "GUEST-02-043",
+              "accessible": false
+            },
+            {
+              "stave": "guest_seat_rear",
+              "rune": 3,
+              "number": 4,
+              "guestId": "GUEST-02-044",
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_left",
+              "rune": 4,
+              "number": 5,
+              "accessible": true
+            },
+            {
+              "stave": "open_seat_right",
+              "rune": 4,
+              "number": 6,
+              "accessible": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "awards_reception",
+      "rune": 1,
+      "planId": "SEATING-03-047",
+      "eventName": "Awards Reception",
+      "branches": [
+        {
+          "stave": "welcome_table",
+          "rune": 2,
+          "id": "TABLE-03-048",
+          "capacity": 8,
+          "position": {
+            "xMeters": 0,
+            "yMeters": 8
+          },
+          "branches": [
+            {
+              "stave": "guest_seat_left",
+              "rune": 3,
+              "number": 1,
+              "guestId": "GUEST-03-049",
+              "accessible": true
+            },
+            {
+              "stave": "guest_seat_right",
+              "rune": 3,
+              "number": 2,
+              "guestId": "GUEST-03-050",
+              "accessible": false
+            },
+            {
+              "stave": "guest_seat_front",
+              "rune": 3,
+              "number": 3,
+              "guestId": "GUEST-03-051",
+              "accessible": false
+            },
+            {
+              "stave": "guest_seat_rear",
+              "rune": 3,
+              "number": 4,
+              "guestId": "GUEST-03-052",
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_left",
+              "rune": 4,
+              "number": 5,
+              "accessible": true
+            },
+            {
+              "stave": "open_seat_right",
+              "rune": 4,
+              "number": 6,
+              "accessible": false
+            }
+          ]
+        },
+        {
+          "stave": "garden_table",
+          "rune": 2,
+          "id": "TABLE-03-055",
+          "capacity": 8,
+          "position": {
+            "xMeters": 3,
+            "yMeters": 8
+          },
+          "branches": [
+            {
+              "stave": "guest_seat_left",
+              "rune": 3,
+              "number": 1,
+              "guestId": "GUEST-03-056",
+              "accessible": true
+            },
+            {
+              "stave": "guest_seat_right",
+              "rune": 3,
+              "number": 2,
+              "guestId": "GUEST-03-057",
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_left",
+              "rune": 4,
+              "number": 3,
+              "accessible": true
+            },
+            {
+              "stave": "open_seat_right",
+              "rune": 4,
+              "number": 4,
+              "accessible": false
+            }
+          ]
+        },
+        {
+          "stave": "terrace_table",
+          "rune": 2,
+          "id": "TABLE-03-060",
+          "capacity": 8,
+          "position": {
+            "xMeters": 6,
+            "yMeters": 8
+          },
+          "branches": [
+            {
+              "stave": "guest_seat_left",
+              "rune": 3,
+              "number": 1,
+              "guestId": "GUEST-03-061",
+              "accessible": true
+            },
+            {
+              "stave": "guest_seat_right",
+              "rune": 3,
+              "number": 2,
+              "guestId": "GUEST-03-062",
+              "accessible": false
+            },
+            {
+              "stave": "guest_seat_front",
+              "rune": 3,
+              "number": 3,
+              "guestId": "GUEST-03-063",
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_left",
+              "rune": 4,
+              "number": 4,
+              "accessible": true
+            },
+            {
+              "stave": "open_seat_right",
+              "rune": 4,
+              "number": 5,
+              "accessible": false
+            }
+          ]
+        },
+        {
+          "stave": "courtyard_table",
+          "rune": 2,
+          "id": "TABLE-03-066",
+          "capacity": 8,
+          "position": {
+            "xMeters": 9,
+            "yMeters": 8
+          },
+          "branches": [
+            {
+              "stave": "guest_seat_left",
+              "rune": 3,
+              "number": 1,
+              "guestId": "GUEST-03-067",
+              "accessible": true
+            },
+            {
+              "stave": "guest_seat_right",
+              "rune": 3,
+              "number": 2,
+              "guestId": "GUEST-03-068",
+              "accessible": false
+            },
+            {
+              "stave": "guest_seat_front",
+              "rune": 3,
+              "number": 3,
+              "guestId": "GUEST-03-069",
+              "accessible": false
+            },
+            {
+              "stave": "guest_seat_rear",
+              "rune": 3,
+              "number": 4,
+              "guestId": "GUEST-03-070",
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_left",
+              "rune": 4,
+              "number": 5,
+              "accessible": true
+            },
+            {
+              "stave": "open_seat_right",
+              "rune": 4,
+              "number": 6,
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_front",
+              "rune": 4,
+              "number": 7,
+              "accessible": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "closing_reception",
+      "rune": 1,
+      "planId": "SEATING-04-074",
+      "eventName": "Closing Reception",
+      "branches": [
+        {
+          "stave": "welcome_table",
+          "rune": 2,
+          "id": "TABLE-04-075",
+          "capacity": 8,
+          "position": {
+            "xMeters": 0,
+            "yMeters": 12
+          },
+          "branches": [
+            {
+              "stave": "guest_seat_left",
+              "rune": 3,
+              "number": 1,
+              "guestId": "GUEST-04-076",
+              "accessible": true
+            },
+            {
+              "stave": "guest_seat_right",
+              "rune": 3,
+              "number": 2,
+              "guestId": "GUEST-04-077",
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_left",
+              "rune": 4,
+              "number": 3,
+              "accessible": true
+            },
+            {
+              "stave": "open_seat_right",
+              "rune": 4,
+              "number": 4,
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_front",
+              "rune": 4,
+              "number": 5,
+              "accessible": false
+            }
+          ]
+        },
+        {
+          "stave": "garden_table",
+          "rune": 2,
+          "id": "TABLE-04-081",
+          "capacity": 8,
+          "position": {
+            "xMeters": 3,
+            "yMeters": 12
+          },
+          "branches": [
+            {
+              "stave": "guest_seat_left",
+              "rune": 3,
+              "number": 1,
+              "guestId": "GUEST-04-082",
+              "accessible": true
+            },
+            {
+              "stave": "guest_seat_right",
+              "rune": 3,
+              "number": 2,
+              "guestId": "GUEST-04-083",
+              "accessible": false
+            },
+            {
+              "stave": "guest_seat_front",
+              "rune": 3,
+              "number": 3,
+              "guestId": "GUEST-04-084",
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_left",
+              "rune": 4,
+              "number": 4,
+              "accessible": true
+            },
+            {
+              "stave": "open_seat_right",
+              "rune": 4,
+              "number": 5,
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_front",
+              "rune": 4,
+              "number": 6,
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_rear",
+              "rune": 4,
+              "number": 7,
+              "accessible": false
+            }
+          ]
+        },
+        {
+          "stave": "terrace_table",
+          "rune": 2,
+          "id": "TABLE-04-089",
+          "capacity": 8,
+          "position": {
+            "xMeters": 6,
+            "yMeters": 12
+          },
+          "branches": [
+            {
+              "stave": "guest_seat_left",
+              "rune": 3,
+              "number": 1,
+              "guestId": "GUEST-04-090",
+              "accessible": true
+            },
+            {
+              "stave": "guest_seat_right",
+              "rune": 3,
+              "number": 2,
+              "guestId": "GUEST-04-091",
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_left",
+              "rune": 4,
+              "number": 3,
+              "accessible": true
+            },
+            {
+              "stave": "open_seat_right",
+              "rune": 4,
+              "number": 4,
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_front",
+              "rune": 4,
+              "number": 5,
+              "accessible": false
+            },
+            {
+              "stave": "open_seat_rear",
+              "rune": 4,
+              "number": 6,
+              "accessible": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,664 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "electricalCircuit.rtj",
+    "uniqId": "318dfd04-e72c-4191-a7ef-248b208fecd8",
+    "created": 1793453088728,
+    "modified": 1793453088728
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "electricalCircuit_desc",
+      "uniqId": "85f48a8a-dd96-4689-ad23-97ecc62ed379",
+      "created": 1793453088728,
+      "modified": 1793453088728
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "circuitId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "supplyVoltage",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 4,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "type",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "properties",
+        "type": "obj-num",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "color",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "forwardVoltage",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 9,
+        "key": "from",
+        "type": "obj-str",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "to",
+        "type": "obj-str",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "electricalCircuit",
+        "fields": [
+          2,
+          3
+        ],
+        "childIds": [
+          2,
+          3,
+          5
+        ]
+      },
+      {
+        "id": 2,
+        "name": "components",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "id": 3,
+        "name": "components_2",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          4,
+          5
+        ],
+        "childIds": [
+          4
+        ]
+      },
+      {
+        "id": 4,
+        "name": "properties",
+        "parentIds": [
+          3
+        ],
+        "fields": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 5,
+        "name": "connections",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          9,
+          10
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "control_circuit",
+      "rune": 1,
+      "circuitId": "CIRCUIT-01-001",
+      "supplyVoltage": 12,
+      "branches": [
+        {
+          "stave": "input_component",
+          "rune": 2,
+          "id": "COMP-01-002",
+          "type": "switch",
+          "properties": {
+            "ratedVoltage": 12,
+            "ratedCurrentA": 2
+          }
+        },
+        {
+          "stave": "switching_component",
+          "rune": 2,
+          "id": "COMP-01-003",
+          "type": "relay",
+          "properties": {
+            "ratedVoltage": 12,
+            "ratedCurrentA": 2
+          }
+        },
+        {
+          "stave": "indicator_component",
+          "rune": 3,
+          "id": "COMP-01-004",
+          "type": "LED",
+          "branches": [
+            {
+              "stave": "primary_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "alternate_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "test_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            }
+          ]
+        },
+        {
+          "stave": "protection_component",
+          "rune": 3,
+          "id": "COMP-01-008",
+          "type": "fuse",
+          "branches": [
+            {
+              "stave": "primary_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "alternate_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "test_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            }
+          ]
+        },
+        {
+          "stave": "timing_component",
+          "rune": 3,
+          "id": "COMP-01-012",
+          "type": "timer",
+          "branches": [
+            {
+              "stave": "primary_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "alternate_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "test_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "reserve_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            }
+          ]
+        },
+        {
+          "stave": "input_connection",
+          "rune": 5,
+          "from": {
+            "componentId": "COMP-01-002",
+            "terminal": "output"
+          },
+          "to": {
+            "componentId": "COMP-01-003",
+            "terminal": "input"
+          }
+        },
+        {
+          "stave": "control_connection",
+          "rune": 5,
+          "from": {
+            "componentId": "COMP-01-003",
+            "terminal": "output"
+          },
+          "to": {
+            "componentId": "COMP-01-004",
+            "terminal": "input"
+          }
+        },
+        {
+          "stave": "output_connection",
+          "rune": 5,
+          "from": {
+            "componentId": "COMP-01-004",
+            "terminal": "output"
+          },
+          "to": {
+            "componentId": "COMP-01-008",
+            "terminal": "input"
+          }
+        },
+        {
+          "stave": "return_connection",
+          "rune": 5,
+          "from": {
+            "componentId": "COMP-01-008",
+            "terminal": "output"
+          },
+          "to": {
+            "componentId": "COMP-01-012",
+            "terminal": "input"
+          }
+        }
+      ]
+    },
+    {
+      "stave": "lighting_circuit",
+      "rune": 1,
+      "circuitId": "CIRCUIT-02-021",
+      "supplyVoltage": 12,
+      "branches": [
+        {
+          "stave": "input_component",
+          "rune": 2,
+          "id": "COMP-02-022",
+          "type": "switch",
+          "properties": {
+            "ratedVoltage": 12,
+            "ratedCurrentA": 2
+          }
+        },
+        {
+          "stave": "switching_component",
+          "rune": 2,
+          "id": "COMP-02-023",
+          "type": "relay",
+          "properties": {
+            "ratedVoltage": 12,
+            "ratedCurrentA": 2
+          }
+        },
+        {
+          "stave": "output_component",
+          "rune": 2,
+          "id": "COMP-02-024",
+          "type": "motor",
+          "properties": {
+            "ratedVoltage": 12,
+            "ratedCurrentA": 2
+          }
+        },
+        {
+          "stave": "indicator_component",
+          "rune": 3,
+          "id": "COMP-02-025",
+          "type": "LED",
+          "branches": [
+            {
+              "stave": "primary_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "alternate_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "test_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            }
+          ]
+        },
+        {
+          "stave": "protection_component",
+          "rune": 3,
+          "id": "COMP-02-029",
+          "type": "fuse",
+          "branches": [
+            {
+              "stave": "primary_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "alternate_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            }
+          ]
+        },
+        {
+          "stave": "timing_component",
+          "rune": 3,
+          "id": "COMP-02-032",
+          "type": "timer",
+          "branches": [
+            {
+              "stave": "primary_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "alternate_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            }
+          ]
+        },
+        {
+          "stave": "sensing_component",
+          "rune": 3,
+          "id": "COMP-02-035",
+          "type": "sensor",
+          "branches": [
+            {
+              "stave": "primary_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "alternate_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "test_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "reserve_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            }
+          ]
+        },
+        {
+          "stave": "input_connection",
+          "rune": 5,
+          "from": {
+            "componentId": "COMP-02-022",
+            "terminal": "output"
+          },
+          "to": {
+            "componentId": "COMP-02-023",
+            "terminal": "input"
+          }
+        },
+        {
+          "stave": "control_connection",
+          "rune": 5,
+          "from": {
+            "componentId": "COMP-02-023",
+            "terminal": "output"
+          },
+          "to": {
+            "componentId": "COMP-02-024",
+            "terminal": "input"
+          }
+        },
+        {
+          "stave": "output_connection",
+          "rune": 5,
+          "from": {
+            "componentId": "COMP-02-024",
+            "terminal": "output"
+          },
+          "to": {
+            "componentId": "COMP-02-025",
+            "terminal": "input"
+          }
+        },
+        {
+          "stave": "return_connection",
+          "rune": 5,
+          "from": {
+            "componentId": "COMP-02-025",
+            "terminal": "output"
+          },
+          "to": {
+            "componentId": "COMP-02-029",
+            "terminal": "input"
+          }
+        }
+      ]
+    },
+    {
+      "stave": "sensor_circuit",
+      "rune": 1,
+      "circuitId": "CIRCUIT-03-044",
+      "supplyVoltage": 12,
+      "branches": [
+        {
+          "stave": "input_component",
+          "rune": 2,
+          "id": "COMP-03-045",
+          "type": "switch",
+          "properties": {
+            "ratedVoltage": 12,
+            "ratedCurrentA": 2
+          }
+        },
+        {
+          "stave": "switching_component",
+          "rune": 2,
+          "id": "COMP-03-046",
+          "type": "relay",
+          "properties": {
+            "ratedVoltage": 12,
+            "ratedCurrentA": 2
+          }
+        },
+        {
+          "stave": "indicator_component",
+          "rune": 3,
+          "id": "COMP-03-047",
+          "type": "LED",
+          "branches": [
+            {
+              "stave": "primary_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "alternate_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "test_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            }
+          ]
+        },
+        {
+          "stave": "protection_component",
+          "rune": 3,
+          "id": "COMP-03-051",
+          "type": "fuse",
+          "branches": [
+            {
+              "stave": "primary_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "alternate_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "test_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            }
+          ]
+        },
+        {
+          "stave": "timing_component",
+          "rune": 3,
+          "id": "COMP-03-055",
+          "type": "timer",
+          "branches": [
+            {
+              "stave": "primary_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "alternate_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "test_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            }
+          ]
+        },
+        {
+          "stave": "sensing_component",
+          "rune": 3,
+          "id": "COMP-03-059",
+          "type": "sensor",
+          "branches": [
+            {
+              "stave": "primary_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "alternate_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "test_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            },
+            {
+              "stave": "reserve_properties",
+              "rune": 4,
+              "color": "green",
+              "forwardVoltage": 2
+            }
+          ]
+        },
+        {
+          "stave": "input_connection",
+          "rune": 5,
+          "from": {
+            "componentId": "COMP-03-045",
+            "terminal": "output"
+          },
+          "to": {
+            "componentId": "COMP-03-046",
+            "terminal": "input"
+          }
+        },
+        {
+          "stave": "control_connection",
+          "rune": 5,
+          "from": {
+            "componentId": "COMP-03-046",
+            "terminal": "output"
+          },
+          "to": {
+            "componentId": "COMP-03-047",
+            "terminal": "input"
+          }
+        },
+        {
+          "stave": "output_connection",
+          "rune": 5,
+          "from": {
+            "componentId": "COMP-03-047",
+            "terminal": "output"
+          },
+          "to": {
+            "componentId": "COMP-03-051",
+            "terminal": "input"
+          }
+        }
+      ]
+    }
+  ]
+}

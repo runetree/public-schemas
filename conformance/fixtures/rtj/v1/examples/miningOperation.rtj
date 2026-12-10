@@ -1,0 +1,349 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "miningOperation.rtj",
+    "uniqId": "1da05e4f-f8b6-49ad-9c3f-6a2d1841f223",
+    "created": 1793453521551,
+    "modified": 1793453521551
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "miningOperation_desc",
+      "uniqId": "23a1bd67-76ce-477e-8118-e5d173cae985",
+      "created": 1793453521551,
+      "modified": 1793453521551
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "operationId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "targetMineral",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "levelMeters",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 6,
+        "key": "active",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "production",
+        "type": "obj-num",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "equipmentId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "areaId",
+        "type": "str",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "miningOperation",
+        "fields": [
+          2,
+          3
+        ],
+        "childIds": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": 2,
+        "name": "extractionAreas",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "id": 3,
+        "name": "equipmentAssignments",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          8,
+          9
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "north_operation",
+      "rune": 1,
+      "operationId": "MINE-01-001",
+      "targetMineral": "Copper",
+      "branches": [
+        {
+          "stave": "main_area",
+          "rune": 2,
+          "id": "AREA-01-002",
+          "levelMeters": 100,
+          "active": true,
+          "production": {
+            "oreTonnes": 1200,
+            "copperGradePercent": 1.2
+          }
+        },
+        {
+          "stave": "extension_area",
+          "rune": 2,
+          "id": "AREA-01-003",
+          "levelMeters": 120,
+          "active": true,
+          "production": {
+            "oreTonnes": 1200,
+            "copperGradePercent": 1.2
+          }
+        },
+        {
+          "stave": "primary_assignment",
+          "rune": 3,
+          "equipmentId": "EQUIPMENT-01-004",
+          "areaId": "AREA-01-002"
+        },
+        {
+          "stave": "support_assignment",
+          "rune": 3,
+          "equipmentId": "EQUIPMENT-01-005",
+          "areaId": "AREA-01-003"
+        },
+        {
+          "stave": "reserve_assignment",
+          "rune": 3,
+          "equipmentId": "EQUIPMENT-01-006",
+          "areaId": "AREA-01-002"
+        },
+        {
+          "stave": "relief_assignment",
+          "rune": 3,
+          "equipmentId": "EQUIPMENT-01-007",
+          "areaId": "AREA-01-003"
+        }
+      ]
+    },
+    {
+      "stave": "south_operation",
+      "rune": 1,
+      "operationId": "MINE-02-008",
+      "targetMineral": "Copper",
+      "branches": [
+        {
+          "stave": "main_area",
+          "rune": 2,
+          "id": "AREA-02-009",
+          "levelMeters": 100,
+          "active": true,
+          "production": {
+            "oreTonnes": 1200,
+            "copperGradePercent": 1.2
+          }
+        },
+        {
+          "stave": "extension_area",
+          "rune": 2,
+          "id": "AREA-02-010",
+          "levelMeters": 120,
+          "active": true,
+          "production": {
+            "oreTonnes": 1200,
+            "copperGradePercent": 1.2
+          }
+        },
+        {
+          "stave": "primary_assignment",
+          "rune": 3,
+          "equipmentId": "EQUIPMENT-02-011",
+          "areaId": "AREA-02-009"
+        },
+        {
+          "stave": "support_assignment",
+          "rune": 3,
+          "equipmentId": "EQUIPMENT-02-012",
+          "areaId": "AREA-02-010"
+        }
+      ]
+    },
+    {
+      "stave": "east_operation",
+      "rune": 1,
+      "operationId": "MINE-03-013",
+      "targetMineral": "Copper",
+      "branches": [
+        {
+          "stave": "main_area",
+          "rune": 2,
+          "id": "AREA-03-014",
+          "levelMeters": 100,
+          "active": true,
+          "production": {
+            "oreTonnes": 1200,
+            "copperGradePercent": 1.2
+          }
+        },
+        {
+          "stave": "extension_area",
+          "rune": 2,
+          "id": "AREA-03-015",
+          "levelMeters": 120,
+          "active": true,
+          "production": {
+            "oreTonnes": 1200,
+            "copperGradePercent": 1.2
+          }
+        },
+        {
+          "stave": "reserve_area",
+          "rune": 2,
+          "id": "AREA-03-016",
+          "levelMeters": 140,
+          "active": true,
+          "production": {
+            "oreTonnes": 1200,
+            "copperGradePercent": 1.2
+          }
+        },
+        {
+          "stave": "primary_assignment",
+          "rune": 3,
+          "equipmentId": "EQUIPMENT-03-017",
+          "areaId": "AREA-03-014"
+        },
+        {
+          "stave": "support_assignment",
+          "rune": 3,
+          "equipmentId": "EQUIPMENT-03-018",
+          "areaId": "AREA-03-015"
+        },
+        {
+          "stave": "reserve_assignment",
+          "rune": 3,
+          "equipmentId": "EQUIPMENT-03-019",
+          "areaId": "AREA-03-016"
+        },
+        {
+          "stave": "relief_assignment",
+          "rune": 3,
+          "equipmentId": "EQUIPMENT-03-020",
+          "areaId": "AREA-03-014"
+        }
+      ]
+    },
+    {
+      "stave": "west_operation",
+      "rune": 1,
+      "operationId": "MINE-04-021",
+      "targetMineral": "Copper",
+      "branches": [
+        {
+          "stave": "main_area",
+          "rune": 2,
+          "id": "AREA-04-022",
+          "levelMeters": 100,
+          "active": true,
+          "production": {
+            "oreTonnes": 1200,
+            "copperGradePercent": 1.2
+          }
+        },
+        {
+          "stave": "extension_area",
+          "rune": 2,
+          "id": "AREA-04-023",
+          "levelMeters": 120,
+          "active": true,
+          "production": {
+            "oreTonnes": 1200,
+            "copperGradePercent": 1.2
+          }
+        },
+        {
+          "stave": "reserve_area",
+          "rune": 2,
+          "id": "AREA-04-024",
+          "levelMeters": 140,
+          "active": true,
+          "production": {
+            "oreTonnes": 1200,
+            "copperGradePercent": 1.2
+          }
+        },
+        {
+          "stave": "survey_area",
+          "rune": 2,
+          "id": "AREA-04-025",
+          "levelMeters": 160,
+          "active": true,
+          "production": {
+            "oreTonnes": 1200,
+            "copperGradePercent": 1.2
+          }
+        },
+        {
+          "stave": "primary_assignment",
+          "rune": 3,
+          "equipmentId": "EQUIPMENT-04-026",
+          "areaId": "AREA-04-022"
+        },
+        {
+          "stave": "support_assignment",
+          "rune": 3,
+          "equipmentId": "EQUIPMENT-04-027",
+          "areaId": "AREA-04-023"
+        },
+        {
+          "stave": "reserve_assignment",
+          "rune": 3,
+          "equipmentId": "EQUIPMENT-04-028",
+          "areaId": "AREA-04-024"
+        },
+        {
+          "stave": "relief_assignment",
+          "rune": 3,
+          "equipmentId": "EQUIPMENT-04-029",
+          "areaId": "AREA-04-025"
+        }
+      ]
+    }
+  ]
+}

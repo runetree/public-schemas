@@ -1,0 +1,605 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "recipeBook.rtj",
+    "uniqId": "cc5af180-5ef1-4a28-8149-5673358b6c3a",
+    "created": 1793452749733,
+    "modified": 1793452749733
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "recipeBook_desc",
+      "uniqId": "07ce9427-fe1b-4447-af24-70fefd52cfb1",
+      "created": 1793452749732,
+      "modified": 1793452749732
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "title",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "servings",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 5,
+        "key": "vegetarian",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "amount",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 7,
+        "key": "unit",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "order",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 9,
+        "key": "instruction",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "durationMinutes",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "recipeBook",
+        "fields": [
+          2
+        ],
+        "childIds": [
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "name": "recipes",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          3,
+          4,
+          5
+        ],
+        "childIds": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "name": "ingredients",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          3,
+          6,
+          7
+        ]
+      },
+      {
+        "id": 4,
+        "name": "steps",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          8,
+          9,
+          10
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "weeknight_meals",
+      "rune": 1,
+      "title": "Weeknight Meals",
+      "branches": [
+        {
+          "stave": "vegetable_stew",
+          "rune": 2,
+          "name": "Vegetable Stew",
+          "servings": 4,
+          "vegetarian": true,
+          "branches": [
+            {
+              "stave": "mixed_vegetables",
+              "rune": 3,
+              "name": "Mixed vegetables",
+              "amount": 600,
+              "unit": "g"
+            },
+            {
+              "stave": "olive_oil",
+              "rune": 3,
+              "name": "Olive Oil",
+              "amount": 2,
+              "unit": "tbsp"
+            },
+            {
+              "stave": "sea_salt",
+              "rune": 3,
+              "name": "Sea Salt",
+              "amount": 1,
+              "unit": "tsp"
+            },
+            {
+              "stave": "fresh_herbs",
+              "rune": 3,
+              "name": "Fresh Herbs",
+              "amount": 2,
+              "unit": "tbsp"
+            },
+            {
+              "stave": "prepare_ingredients",
+              "rune": 4,
+              "order": 1,
+              "instruction": "Wash and chop the mixed vegetables. Measure olive oil, salt, herbs.",
+              "durationMinutes": 10
+            },
+            {
+              "stave": "combine_ingredients",
+              "rune": 4,
+              "order": 2,
+              "instruction": "Add the vegetables and olive oil, salt, herbs to a pan. Add water to cover.",
+              "durationMinutes": 30
+            },
+            {
+              "stave": "cook_and_stir",
+              "rune": 4,
+              "order": 3,
+              "instruction": "Simmer for 20 minutes, stirring occasionally, until the vegetables are tender.",
+              "durationMinutes": 2
+            },
+            {
+              "stave": "serve_warm",
+              "rune": 4,
+              "order": 4,
+              "instruction": "Divide the stew between four bowls and serve warm.",
+              "durationMinutes": 2
+            }
+          ]
+        },
+        {
+          "stave": "herb_pasta",
+          "rune": 2,
+          "name": "Herb Pasta",
+          "servings": 4,
+          "vegetarian": true,
+          "branches": [
+            {
+              "stave": "dried_pasta",
+              "rune": 3,
+              "name": "Dried pasta",
+              "amount": 300,
+              "unit": "g"
+            },
+            {
+              "stave": "olive_oil",
+              "rune": 3,
+              "name": "Olive Oil",
+              "amount": 2,
+              "unit": "tbsp"
+            },
+            {
+              "stave": "sea_salt",
+              "rune": 3,
+              "name": "Sea Salt",
+              "amount": 1,
+              "unit": "tsp"
+            },
+            {
+              "stave": "fresh_herbs",
+              "rune": 3,
+              "name": "Fresh Herbs",
+              "amount": 2,
+              "unit": "tbsp"
+            },
+            {
+              "stave": "prepare_ingredients",
+              "rune": 4,
+              "order": 1,
+              "instruction": "Bring a pan of salted water to a boil. Measure olive oil, salt, herbs.",
+              "durationMinutes": 10
+            },
+            {
+              "stave": "combine_ingredients",
+              "rune": 4,
+              "order": 2,
+              "instruction": "Boil the pasta until tender, drain, and toss with olive oil, salt, herbs. Warm gently for one minute, stirring to coat the pasta. Divide the pasta between four bowls and serve warm.",
+              "durationMinutes": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "weekend_baking",
+      "rune": 1,
+      "title": "Weekend Baking",
+      "branches": [
+        {
+          "stave": "vegetable_stew",
+          "rune": 2,
+          "name": "Vegetable Stew",
+          "servings": 4,
+          "vegetarian": true,
+          "branches": [
+            {
+              "stave": "mixed_vegetables",
+              "rune": 3,
+              "name": "Mixed vegetables",
+              "amount": 600,
+              "unit": "g"
+            },
+            {
+              "stave": "olive_oil",
+              "rune": 3,
+              "name": "Olive Oil",
+              "amount": 2,
+              "unit": "tbsp"
+            },
+            {
+              "stave": "sea_salt",
+              "rune": 3,
+              "name": "Sea Salt",
+              "amount": 1,
+              "unit": "tsp"
+            },
+            {
+              "stave": "prepare_ingredients",
+              "rune": 4,
+              "order": 1,
+              "instruction": "Wash and chop the mixed vegetables. Measure olive oil, salt.",
+              "durationMinutes": 10
+            },
+            {
+              "stave": "combine_ingredients",
+              "rune": 4,
+              "order": 2,
+              "instruction": "Add the vegetables and olive oil, salt to a pan. Add water to cover. Simmer for 20 minutes, stirring occasionally, until the vegetables are tender. Divide the stew between four bowls and serve warm.",
+              "durationMinutes": 30
+            }
+          ]
+        },
+        {
+          "stave": "herb_pasta",
+          "rune": 2,
+          "name": "Herb Pasta",
+          "servings": 4,
+          "vegetarian": true,
+          "branches": [
+            {
+              "stave": "dried_pasta",
+              "rune": 3,
+              "name": "Dried pasta",
+              "amount": 300,
+              "unit": "g"
+            },
+            {
+              "stave": "olive_oil",
+              "rune": 3,
+              "name": "Olive Oil",
+              "amount": 2,
+              "unit": "tbsp"
+            },
+            {
+              "stave": "sea_salt",
+              "rune": 3,
+              "name": "Sea Salt",
+              "amount": 1,
+              "unit": "tsp"
+            },
+            {
+              "stave": "prepare_ingredients",
+              "rune": 4,
+              "order": 1,
+              "instruction": "Bring a pan of salted water to a boil. Measure olive oil, salt.",
+              "durationMinutes": 10
+            },
+            {
+              "stave": "combine_ingredients",
+              "rune": 4,
+              "order": 2,
+              "instruction": "Boil the pasta until tender, drain, and toss with olive oil, salt. Warm gently for one minute, stirring to coat the pasta. Divide the pasta between four bowls and serve warm.",
+              "durationMinutes": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "family_favorites",
+      "rune": 1,
+      "title": "Family Favorites",
+      "branches": [
+        {
+          "stave": "vegetable_stew",
+          "rune": 2,
+          "name": "Vegetable Stew",
+          "servings": 4,
+          "vegetarian": true,
+          "branches": [
+            {
+              "stave": "mixed_vegetables",
+              "rune": 3,
+              "name": "Mixed vegetables",
+              "amount": 600,
+              "unit": "g"
+            },
+            {
+              "stave": "olive_oil",
+              "rune": 3,
+              "name": "Olive Oil",
+              "amount": 2,
+              "unit": "tbsp"
+            },
+            {
+              "stave": "sea_salt",
+              "rune": 3,
+              "name": "Sea Salt",
+              "amount": 1,
+              "unit": "tsp"
+            },
+            {
+              "stave": "fresh_herbs",
+              "rune": 3,
+              "name": "Fresh Herbs",
+              "amount": 2,
+              "unit": "tbsp"
+            },
+            {
+              "stave": "prepare_ingredients",
+              "rune": 4,
+              "order": 1,
+              "instruction": "Wash and chop the mixed vegetables. Measure olive oil, salt, herbs.",
+              "durationMinutes": 10
+            },
+            {
+              "stave": "combine_ingredients",
+              "rune": 4,
+              "order": 2,
+              "instruction": "Add the vegetables and olive oil, salt, herbs to a pan. Add water to cover. Simmer for 20 minutes, stirring occasionally, until the vegetables are tender. Divide the stew between four bowls and serve warm.",
+              "durationMinutes": 30
+            }
+          ]
+        },
+        {
+          "stave": "herb_pasta",
+          "rune": 2,
+          "name": "Herb Pasta",
+          "servings": 4,
+          "vegetarian": true,
+          "branches": [
+            {
+              "stave": "dried_pasta",
+              "rune": 3,
+              "name": "Dried pasta",
+              "amount": 300,
+              "unit": "g"
+            },
+            {
+              "stave": "olive_oil",
+              "rune": 3,
+              "name": "Olive Oil",
+              "amount": 2,
+              "unit": "tbsp"
+            },
+            {
+              "stave": "sea_salt",
+              "rune": 3,
+              "name": "Sea Salt",
+              "amount": 1,
+              "unit": "tsp"
+            },
+            {
+              "stave": "fresh_herbs",
+              "rune": 3,
+              "name": "Fresh Herbs",
+              "amount": 2,
+              "unit": "tbsp"
+            },
+            {
+              "stave": "vegetable_stock",
+              "rune": 3,
+              "name": "Vegetable Stock",
+              "amount": 500,
+              "unit": "ml"
+            },
+            {
+              "stave": "prepare_ingredients",
+              "rune": 4,
+              "order": 1,
+              "instruction": "Bring a pan of salted water to a boil. Measure olive oil, salt, herbs.",
+              "durationMinutes": 10
+            },
+            {
+              "stave": "combine_ingredients",
+              "rune": 4,
+              "order": 2,
+              "instruction": "Boil the pasta until tender, drain, and toss with olive oil, salt, herbs.",
+              "durationMinutes": 30
+            },
+            {
+              "stave": "cook_and_stir",
+              "rune": 4,
+              "order": 3,
+              "instruction": "Warm gently for one minute, stirring to coat the pasta.",
+              "durationMinutes": 2
+            },
+            {
+              "stave": "serve_warm",
+              "rune": 4,
+              "order": 4,
+              "instruction": "Divide the pasta between four bowls and serve warm.",
+              "durationMinutes": 2
+            }
+          ]
+        },
+        {
+          "stave": "roasted_squash",
+          "rune": 2,
+          "name": "Roasted Squash",
+          "servings": 4,
+          "vegetarian": true,
+          "branches": [
+            {
+              "stave": "butternut_squash",
+              "rune": 3,
+              "name": "Butternut squash",
+              "amount": 800,
+              "unit": "g"
+            },
+            {
+              "stave": "olive_oil",
+              "rune": 3,
+              "name": "Olive Oil",
+              "amount": 2,
+              "unit": "tbsp"
+            },
+            {
+              "stave": "sea_salt",
+              "rune": 3,
+              "name": "Sea Salt",
+              "amount": 1,
+              "unit": "tsp"
+            },
+            {
+              "stave": "fresh_herbs",
+              "rune": 3,
+              "name": "Fresh Herbs",
+              "amount": 2,
+              "unit": "tbsp"
+            },
+            {
+              "stave": "prepare_ingredients",
+              "rune": 4,
+              "order": 1,
+              "instruction": "Heat the oven to 200 C. Peel and cube the squash; measure olive oil, salt, herbs.",
+              "durationMinutes": 10
+            },
+            {
+              "stave": "combine_ingredients",
+              "rune": 4,
+              "order": 2,
+              "instruction": "Toss the squash with olive oil, salt, herbs and arrange on a baking tray.",
+              "durationMinutes": 30
+            },
+            {
+              "stave": "cook_and_stir",
+              "rune": 4,
+              "order": 3,
+              "instruction": "Roast for 30 minutes, turning once, until tender.",
+              "durationMinutes": 2
+            },
+            {
+              "stave": "serve_warm",
+              "rune": 4,
+              "order": 4,
+              "instruction": "Divide the squash between four plates and serve warm.",
+              "durationMinutes": 2
+            }
+          ]
+        },
+        {
+          "stave": "tomato_soup",
+          "rune": 2,
+          "name": "Tomato Soup",
+          "servings": 4,
+          "vegetarian": true,
+          "branches": [
+            {
+              "stave": "ripe_tomatoes",
+              "rune": 3,
+              "name": "Ripe tomatoes",
+              "amount": 800,
+              "unit": "g"
+            },
+            {
+              "stave": "olive_oil",
+              "rune": 3,
+              "name": "Olive Oil",
+              "amount": 2,
+              "unit": "tbsp"
+            },
+            {
+              "stave": "sea_salt",
+              "rune": 3,
+              "name": "Sea Salt",
+              "amount": 1,
+              "unit": "tsp"
+            },
+            {
+              "stave": "prepare_ingredients",
+              "rune": 4,
+              "order": 1,
+              "instruction": "Wash and chop the tomatoes. Measure olive oil, salt.",
+              "durationMinutes": 10
+            },
+            {
+              "stave": "combine_ingredients",
+              "rune": 4,
+              "order": 2,
+              "instruction": "Add the tomatoes and olive oil, salt to a pan; add water to just cover.",
+              "durationMinutes": 30
+            },
+            {
+              "stave": "cook_and_stir",
+              "rune": 4,
+              "order": 3,
+              "instruction": "Simmer for 20 minutes, then blend until smooth. Divide the soup between four bowls and serve warm.",
+              "durationMinutes": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

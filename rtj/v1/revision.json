@@ -1,0 +1,29 @@
+{
+  "recordVersion": 1,
+  "format": "RTJ",
+  "formatVersion": 1,
+  "status": "local-alpha",
+  "revision": "rtj-v1-2026-12-10",
+  "updatedOn": "2026-12-10",
+  "files": {
+    "rtj/v1/runetree-schema.json": "add705163fb8f82735dc062a713c3b7b43e8365c23d565494549ce2f2222131e",
+    "rtj/v1/rune-set-schema.json": "79ff87e212e0696808441ce28aed81b55fb511081f18505b3c65d2733b39e449",
+    "spec/rtj/v1/candidate.md": "5b03aa597f3e5dbc9f136f1a6df93672af095af78280e08ca9c6515ca89fa334",
+    "spec/rtj/v1/conformance.md": "283ef476927ff39be86b8cfcc5f4a5a6bf0b749c50329419edbefc8de9711d62",
+    "spec/rtj/v1/specification.md": "063ccd3f48a20ac811567b1beee94f6c37fe32e7de889d80ea873871d092a53b",
+    "spec/rtj/v1/maintenance.md": "1d41bb3f87fd12a6a802c88ef018592250ecd0dbee44924e73d55dd66790fe6a"
+  },
+  "assessment": {
+    "status": "not-assessed",
+    "limitations": [
+      "No full artifact or corpus assessment of this revision."
+    ]
+  },
+  "publication": {
+    "localOnly": true,
+    "gitTagCreated": false,
+    "pushed": false,
+    "hosted": false,
+    "npmPublished": false
+  }
+}

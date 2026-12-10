@@ -1,0 +1,29 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+  "rtInfo": {
+    "name": "baseline_schema",
+    "uniqId": "123e4567-e89b-42d3-a456-426614174001",
+    "created": 1800000000000,
+    "modified": 1800000000000
+  },
+  "version": 1,
+  "fields": [
+    {
+      "id": 2,
+      "key": "value",
+      "type": "obj-num",
+      "constraint": {
+        "const": 1
+      }
+    }
+  ],
+  "runes": [
+    {
+      "id": 1,
+      "name": "entry",
+      "fields": [
+        2
+      ]
+    }
+  ]
+}

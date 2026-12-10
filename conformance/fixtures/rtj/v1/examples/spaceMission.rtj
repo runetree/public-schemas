@@ -1,0 +1,406 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "spaceMission.rtj",
+    "uniqId": "f320a3fa-8b9d-4776-afd5-c4fcc3138e0e",
+    "created": 1793453088734,
+    "modified": 1793453088734
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "spaceMission_desc",
+      "uniqId": "abf899f5-6c03-4208-b340-bb3ead7d0c51",
+      "created": 1793453088734,
+      "modified": 1793453088734
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "missionId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "massKg",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 5,
+        "key": "crewed",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "instrument",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "enabled",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "centralBody",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "altitudeKm",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 11,
+        "key": "inclinationDegrees",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "spaceMission",
+        "fields": [
+          2,
+          3
+        ],
+        "childIds": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "id": 2,
+        "name": "spacecraft",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "id": 3,
+        "name": "payloads",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "id": 4,
+        "name": "orbit",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          9,
+          10,
+          11
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "survey_mission",
+      "rune": 1,
+      "missionId": "MISSION-01-001",
+      "name": "Coastal Survey Pathfinder",
+      "branches": [
+        {
+          "stave": "primary_craft",
+          "rune": 2,
+          "name": "Aster",
+          "massKg": 1000,
+          "crewed": false
+        },
+        {
+          "stave": "support_craft",
+          "rune": 2,
+          "name": "Cedar",
+          "massKg": 1250,
+          "crewed": false
+        },
+        {
+          "stave": "primary_payload",
+          "rune": 3,
+          "id": "PAYLOAD-01-004",
+          "instrument": "Multispectral camera",
+          "enabled": true
+        },
+        {
+          "stave": "secondary_payload",
+          "rune": 3,
+          "id": "PAYLOAD-01-005",
+          "instrument": "Magnetometer",
+          "enabled": true
+        },
+        {
+          "stave": "initial_orbit",
+          "rune": 4,
+          "centralBody": "Earth",
+          "altitudeKm": 400,
+          "inclinationDegrees": 28
+        },
+        {
+          "stave": "transfer_orbit",
+          "rune": 4,
+          "centralBody": "Earth",
+          "altitudeKm": 450,
+          "inclinationDegrees": 35
+        },
+        {
+          "stave": "target_orbit",
+          "rune": 4,
+          "centralBody": "Earth",
+          "altitudeKm": 500,
+          "inclinationDegrees": 51
+        }
+      ]
+    },
+    {
+      "stave": "relay_mission",
+      "rune": 1,
+      "missionId": "MISSION-02-009",
+      "name": "Harbor Communications Relay",
+      "branches": [
+        {
+          "stave": "primary_craft",
+          "rune": 2,
+          "name": "Aster",
+          "massKg": 1000,
+          "crewed": false
+        },
+        {
+          "stave": "support_craft",
+          "rune": 2,
+          "name": "Cedar",
+          "massKg": 1250,
+          "crewed": false
+        },
+        {
+          "stave": "primary_payload",
+          "rune": 3,
+          "id": "PAYLOAD-02-012",
+          "instrument": "Multispectral camera",
+          "enabled": true
+        },
+        {
+          "stave": "secondary_payload",
+          "rune": 3,
+          "id": "PAYLOAD-02-013",
+          "instrument": "Magnetometer",
+          "enabled": true
+        },
+        {
+          "stave": "initial_orbit",
+          "rune": 4,
+          "centralBody": "Earth",
+          "altitudeKm": 400,
+          "inclinationDegrees": 28
+        },
+        {
+          "stave": "transfer_orbit",
+          "rune": 4,
+          "centralBody": "Earth",
+          "altitudeKm": 450,
+          "inclinationDegrees": 35
+        },
+        {
+          "stave": "target_orbit",
+          "rune": 4,
+          "centralBody": "Earth",
+          "altitudeKm": 500,
+          "inclinationDegrees": 51
+        }
+      ]
+    },
+    {
+      "stave": "research_mission",
+      "rune": 1,
+      "missionId": "MISSION-03-017",
+      "name": "Upper Atmosphere Explorer",
+      "branches": [
+        {
+          "stave": "primary_craft",
+          "rune": 2,
+          "name": "Aster",
+          "massKg": 1000,
+          "crewed": false
+        },
+        {
+          "stave": "support_craft",
+          "rune": 2,
+          "name": "Cedar",
+          "massKg": 1250,
+          "crewed": false
+        },
+        {
+          "stave": "primary_payload",
+          "rune": 3,
+          "id": "PAYLOAD-03-020",
+          "instrument": "Multispectral camera",
+          "enabled": true
+        },
+        {
+          "stave": "secondary_payload",
+          "rune": 3,
+          "id": "PAYLOAD-03-021",
+          "instrument": "Magnetometer",
+          "enabled": true
+        },
+        {
+          "stave": "support_payload",
+          "rune": 3,
+          "id": "PAYLOAD-03-022",
+          "instrument": "Radiation detector",
+          "enabled": true
+        },
+        {
+          "stave": "reserve_payload",
+          "rune": 3,
+          "id": "PAYLOAD-03-023",
+          "instrument": "Thermal imager",
+          "enabled": true
+        },
+        {
+          "stave": "initial_orbit",
+          "rune": 4,
+          "centralBody": "Earth",
+          "altitudeKm": 400,
+          "inclinationDegrees": 28
+        },
+        {
+          "stave": "transfer_orbit",
+          "rune": 4,
+          "centralBody": "Earth",
+          "altitudeKm": 450,
+          "inclinationDegrees": 35
+        },
+        {
+          "stave": "target_orbit",
+          "rune": 4,
+          "centralBody": "Earth",
+          "altitudeKm": 500,
+          "inclinationDegrees": 51
+        }
+      ]
+    },
+    {
+      "stave": "support_mission",
+      "rune": 1,
+      "missionId": "MISSION-04-027",
+      "name": "Orbital Support Demonstrator",
+      "branches": [
+        {
+          "stave": "primary_craft",
+          "rune": 2,
+          "name": "Aster",
+          "massKg": 1000,
+          "crewed": false
+        },
+        {
+          "stave": "support_craft",
+          "rune": 2,
+          "name": "Cedar",
+          "massKg": 1250,
+          "crewed": false
+        },
+        {
+          "stave": "relay_craft",
+          "rune": 2,
+          "name": "Beacon",
+          "massKg": 1500,
+          "crewed": false
+        },
+        {
+          "stave": "reserve_craft",
+          "rune": 2,
+          "name": "Willow",
+          "massKg": 1750,
+          "crewed": false
+        },
+        {
+          "stave": "primary_payload",
+          "rune": 3,
+          "id": "PAYLOAD-04-032",
+          "instrument": "Multispectral camera",
+          "enabled": true
+        },
+        {
+          "stave": "secondary_payload",
+          "rune": 3,
+          "id": "PAYLOAD-04-033",
+          "instrument": "Magnetometer",
+          "enabled": true
+        },
+        {
+          "stave": "initial_orbit",
+          "rune": 4,
+          "centralBody": "Earth",
+          "altitudeKm": 400,
+          "inclinationDegrees": 28
+        },
+        {
+          "stave": "transfer_orbit",
+          "rune": 4,
+          "centralBody": "Earth",
+          "altitudeKm": 450,
+          "inclinationDegrees": 35
+        },
+        {
+          "stave": "target_orbit",
+          "rune": 4,
+          "centralBody": "Earth",
+          "altitudeKm": 500,
+          "inclinationDegrees": 51
+        },
+        {
+          "stave": "extended_orbit",
+          "rune": 4,
+          "centralBody": "Earth",
+          "altitudeKm": 550,
+          "inclinationDegrees": 60
+        }
+      ]
+    }
+  ]
+}

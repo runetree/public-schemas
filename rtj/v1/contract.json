@@ -2,22 +2,21 @@
   "manifestVersion": 1,
   "format": "RTJ",
   "formatVersion": 1,
-  "status": "frozen",
-  "revision": "rtj-v1-2026-12-07",
-  "frozenOn": "2026-12-07",
+  "status": "alpha",
+  "revision": "rtj-v1-2026-12-10",
   "schemaAuthority": "https://github.com/runetree/public-schemas",
   "semanticSpecification": "spec/rtj/v1/specification.md",
-  "adoptedSemanticSpecification": "spec/rtj/v1/candidate.md",
+  "semanticRules": "spec/rtj/v1/candidate.md",
   "conformancePolicy": "spec/rtj/v1/conformance.md",
   "maintenancePolicy": "spec/rtj/v1/maintenance.md",
-  "freezeRecord": "rtj/v1/freeze.json",
+  "revisionRecord": "rtj/v1/revision.json",
   "files": {
-    "rtj/v1/runetree-schema.json": "26f5d0ef54db1b80a55312bf4e0ff6a25dc9d3c77c1232ac973b8b6658bebc57",
-    "rtj/v1/rune-set-schema.json": "b1adac5117461751520d78abe2fd1a2074bf8a23db4e63507a802954737d072c",
-    "spec/rtj/v1/candidate.md": "07dcbab109f748bfdce8bc361056f70145ffe48abde59f37806a4a94b92a5068",
-    "spec/rtj/v1/conformance.md": "840ed278d86bcfcafad7f6d7161cce5132f4e3ea0c239596cca15813da0d5008",
-    "spec/rtj/v1/specification.md": "5baa3b7960aecd630a260d6cd801ce12e3f3e5a93564cb46d42d06af94da0528",
-    "spec/rtj/v1/maintenance.md": "a70517cd11be1c6aa1c425df664f4ea1bb2141f70eb24ff95b29577cdff1cf2d",
-    "rtj/v1/freeze.json": "db130d35bc4d7b725d1d754611ef0c06491ba821235f2db30983054ce029671e"
+    "rtj/v1/runetree-schema.json": "add705163fb8f82735dc062a713c3b7b43e8365c23d565494549ce2f2222131e",
+    "rtj/v1/rune-set-schema.json": "79ff87e212e0696808441ce28aed81b55fb511081f18505b3c65d2733b39e449",
+    "spec/rtj/v1/candidate.md": "5b03aa597f3e5dbc9f136f1a6df93672af095af78280e08ca9c6515ca89fa334",
+    "spec/rtj/v1/conformance.md": "283ef476927ff39be86b8cfcc5f4a5a6bf0b749c50329419edbefc8de9711d62",
+    "spec/rtj/v1/specification.md": "063ccd3f48a20ac811567b1beee94f6c37fe32e7de889d80ea873871d092a53b",
+    "spec/rtj/v1/maintenance.md": "1d41bb3f87fd12a6a802c88ef018592250ecd0dbee44924e73d55dd66790fe6a",
+    "rtj/v1/revision.json": "852046c08d5bca61cafe5f551c5c68f2459b6b264a4f3d66c898ca9ee4a29ef1"
   }
 }

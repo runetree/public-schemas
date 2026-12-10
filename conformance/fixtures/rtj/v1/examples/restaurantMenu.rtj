@@ -1,0 +1,442 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "restaurantMenu.rtj",
+    "uniqId": "38428e27-a97e-438a-a0e9-8652467c4b7d",
+    "created": 1793453088714,
+    "modified": 1793453088714
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "restaurantMenu_desc",
+      "uniqId": "7bf1d5bc-85a6-4692-9830-89f6abe0f6d0",
+      "created": 1793453088713,
+      "modified": 1793453088713
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "restaurantId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "price",
+        "type": "numb",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "available",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "dietary",
+        "type": "obj-bool",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "allergens",
+        "type": "ary-str",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "restaurantMenu",
+        "fields": [
+          2,
+          3
+        ],
+        "childIds": [
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "name": "categories",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          3
+        ],
+        "childIds": [
+          3
+        ]
+      },
+      {
+        "id": 3,
+        "name": "items",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "harbor_kitchen",
+      "rune": 1,
+      "restaurantId": "RESTAURANT-01-001",
+      "name": "Harbor Kitchen",
+      "branches": [
+        {
+          "stave": "starters",
+          "rune": 2,
+          "name": "Starters",
+          "branches": [
+            {
+              "stave": "house_special",
+              "rune": 3,
+              "name": "House Special",
+              "price": 12,
+              "available": true,
+              "dietary": {
+                "vegetarian": true,
+                "vegan": false,
+                "glutenFree": false
+              },
+              "allergens": [
+                "sesame"
+              ]
+            },
+            {
+              "stave": "garden_plate",
+              "rune": 3,
+              "name": "Garden Plate",
+              "price": 14,
+              "available": true,
+              "dietary": {
+                "vegetarian": true,
+                "vegan": true,
+                "glutenFree": false
+              },
+              "allergens": [
+                "sesame"
+              ]
+            }
+          ]
+        },
+        {
+          "stave": "main_courses",
+          "rune": 2,
+          "name": "Main Courses",
+          "branches": [
+            {
+              "stave": "house_special",
+              "rune": 3,
+              "name": "House Special",
+              "price": 12,
+              "available": true,
+              "dietary": {
+                "vegetarian": true,
+                "vegan": false,
+                "glutenFree": false
+              },
+              "allergens": [
+                "sesame"
+              ]
+            },
+            {
+              "stave": "garden_plate",
+              "rune": 3,
+              "name": "Garden Plate",
+              "price": 14,
+              "available": true,
+              "dietary": {
+                "vegetarian": true,
+                "vegan": true,
+                "glutenFree": false
+              },
+              "allergens": [
+                "sesame"
+              ]
+            },
+            {
+              "stave": "seasonal_bowl",
+              "rune": 3,
+              "name": "Seasonal Bowl",
+              "price": 16,
+              "available": true,
+              "dietary": {
+                "vegetarian": true,
+                "vegan": false,
+                "glutenFree": true
+              },
+              "allergens": [
+                "sesame"
+              ]
+            },
+            {
+              "stave": "chefs_selection",
+              "rune": 3,
+              "name": "Chef's Selection",
+              "price": 18,
+              "available": true,
+              "dietary": {
+                "vegetarian": false,
+                "vegan": false,
+                "glutenFree": false
+              },
+              "allergens": [
+                "sesame"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "cedar_cafe",
+      "rune": 1,
+      "restaurantId": "RESTAURANT-02-010",
+      "name": "Cedar Cafe",
+      "branches": [
+        {
+          "stave": "starters",
+          "rune": 2,
+          "name": "Starters",
+          "branches": [
+            {
+              "stave": "house_special",
+              "rune": 3,
+              "name": "House Special",
+              "price": 12,
+              "available": true,
+              "dietary": {
+                "vegetarian": true,
+                "vegan": false,
+                "glutenFree": false
+              },
+              "allergens": [
+                "sesame"
+              ]
+            },
+            {
+              "stave": "garden_plate",
+              "rune": 3,
+              "name": "Garden Plate",
+              "price": 14,
+              "available": true,
+              "dietary": {
+                "vegetarian": true,
+                "vegan": true,
+                "glutenFree": false
+              },
+              "allergens": [
+                "sesame"
+              ]
+            }
+          ]
+        },
+        {
+          "stave": "main_courses",
+          "rune": 2,
+          "name": "Main Courses",
+          "branches": [
+            {
+              "stave": "house_special",
+              "rune": 3,
+              "name": "House Special",
+              "price": 12,
+              "available": true,
+              "dietary": {
+                "vegetarian": true,
+                "vegan": false,
+                "glutenFree": false
+              },
+              "allergens": [
+                "sesame"
+              ]
+            },
+            {
+              "stave": "garden_plate",
+              "rune": 3,
+              "name": "Garden Plate",
+              "price": 14,
+              "available": true,
+              "dietary": {
+                "vegetarian": true,
+                "vegan": true,
+                "glutenFree": false
+              },
+              "allergens": [
+                "sesame"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "orchard_table",
+      "rune": 1,
+      "restaurantId": "RESTAURANT-03-017",
+      "name": "Orchard Table",
+      "branches": [
+        {
+          "stave": "starters",
+          "rune": 2,
+          "name": "Starters",
+          "branches": [
+            {
+              "stave": "house_special",
+              "rune": 3,
+              "name": "House Special",
+              "price": 12,
+              "available": true,
+              "dietary": {
+                "vegetarian": true,
+                "vegan": false,
+                "glutenFree": false
+              },
+              "allergens": [
+                "sesame"
+              ]
+            },
+            {
+              "stave": "garden_plate",
+              "rune": 3,
+              "name": "Garden Plate",
+              "price": 14,
+              "available": true,
+              "dietary": {
+                "vegetarian": true,
+                "vegan": true,
+                "glutenFree": false
+              },
+              "allergens": [
+                "sesame"
+              ]
+            }
+          ]
+        },
+        {
+          "stave": "main_courses",
+          "rune": 2,
+          "name": "Main Courses",
+          "branches": [
+            {
+              "stave": "house_special",
+              "rune": 3,
+              "name": "House Special",
+              "price": 12,
+              "available": true,
+              "dietary": {
+                "vegetarian": true,
+                "vegan": false,
+                "glutenFree": false
+              },
+              "allergens": [
+                "sesame"
+              ]
+            },
+            {
+              "stave": "garden_plate",
+              "rune": 3,
+              "name": "Garden Plate",
+              "price": 14,
+              "available": true,
+              "dietary": {
+                "vegetarian": true,
+                "vegan": true,
+                "glutenFree": false
+              },
+              "allergens": [
+                "sesame"
+              ]
+            }
+          ]
+        },
+        {
+          "stave": "desserts",
+          "rune": 2,
+          "name": "Desserts",
+          "branches": [
+            {
+              "stave": "house_special",
+              "rune": 3,
+              "name": "House Special",
+              "price": 12,
+              "available": true,
+              "dietary": {
+                "vegetarian": true,
+                "vegan": false,
+                "glutenFree": false
+              },
+              "allergens": [
+                "sesame"
+              ]
+            },
+            {
+              "stave": "garden_plate",
+              "rune": 3,
+              "name": "Garden Plate",
+              "price": 14,
+              "available": true,
+              "dietary": {
+                "vegetarian": true,
+                "vegan": true,
+                "glutenFree": false
+              },
+              "allergens": [
+                "sesame"
+              ]
+            },
+            {
+              "stave": "seasonal_bowl",
+              "rune": 3,
+              "name": "Seasonal Bowl",
+              "price": 16,
+              "available": true,
+              "dietary": {
+                "vegetarian": true,
+                "vegan": false,
+                "glutenFree": true
+              },
+              "allergens": [
+                "sesame"
+              ]
+            },
+            {
+              "stave": "chefs_selection",
+              "rune": 3,
+              "name": "Chef's Selection",
+              "price": 18,
+              "available": true,
+              "dietary": {
+                "vegetarian": false,
+                "vegan": false,
+                "glutenFree": false
+              },
+              "allergens": [
+                "sesame"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

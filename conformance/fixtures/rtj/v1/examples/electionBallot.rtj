@@ -1,0 +1,421 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "electionBallot.rtj",
+    "uniqId": "b74149cc-de98-4f66-9003-16f60cd7cf91",
+    "created": 1793453088740,
+    "modified": 1793453088740
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "electionBallot_desc",
+      "uniqId": "85911ee5-7646-4c1b-9b9a-70685b7211cc",
+      "created": 1793453088740,
+      "modified": 1793453088740
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "ballotId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "jurisdiction",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "electionDate",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "office",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "maximumSelections",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 8,
+        "key": "writeInAllowed",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "party",
+        "type": "str",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "electionBallot",
+        "fields": [
+          2,
+          3,
+          4
+        ],
+        "childIds": [
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "name": "contests",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "childIds": [
+          3
+        ]
+      },
+      {
+        "id": 3,
+        "name": "candidates",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          5,
+          9,
+          10
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "general_ballot",
+      "rune": 1,
+      "ballotId": "BALLOT-01-001",
+      "jurisdiction": "General Ballot Demonstration District",
+      "electionDate": "2026-11-03",
+      "branches": [
+        {
+          "stave": "executive_contest",
+          "rune": 2,
+          "id": "ELECTION-01-002",
+          "office": "Executive Contest",
+          "maximumSelections": 1,
+          "writeInAllowed": true,
+          "branches": [
+            {
+              "stave": "candidate_maple",
+              "rune": 3,
+              "id": "ELECTION-01-003",
+              "name": "Maple Brooks",
+              "party": "Civic"
+            },
+            {
+              "stave": "candidate_cedar",
+              "rune": 3,
+              "id": "ELECTION-01-004",
+              "name": "Cedar Reed",
+              "party": "Community"
+            }
+          ]
+        },
+        {
+          "stave": "council_contest",
+          "rune": 2,
+          "id": "ELECTION-01-005",
+          "office": "Council Contest",
+          "maximumSelections": 1,
+          "writeInAllowed": true,
+          "branches": [
+            {
+              "stave": "candidate_maple",
+              "rune": 3,
+              "id": "ELECTION-01-006",
+              "name": "Maple Brooks",
+              "party": "Civic"
+            },
+            {
+              "stave": "candidate_cedar",
+              "rune": 3,
+              "id": "ELECTION-01-007",
+              "name": "Cedar Reed",
+              "party": "Community"
+            },
+            {
+              "stave": "candidate_birch",
+              "rune": 3,
+              "id": "ELECTION-01-008",
+              "name": "Birch Hayes",
+              "party": "Independent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "local_ballot",
+      "rune": 1,
+      "ballotId": "BALLOT-02-009",
+      "jurisdiction": "Local Ballot Demonstration District",
+      "electionDate": "2026-11-03",
+      "branches": [
+        {
+          "stave": "executive_contest",
+          "rune": 2,
+          "id": "ELECTION-02-010",
+          "office": "Executive Contest",
+          "maximumSelections": 1,
+          "writeInAllowed": true,
+          "branches": [
+            {
+              "stave": "candidate_maple",
+              "rune": 3,
+              "id": "ELECTION-02-011",
+              "name": "Maple Brooks",
+              "party": "Civic"
+            },
+            {
+              "stave": "candidate_cedar",
+              "rune": 3,
+              "id": "ELECTION-02-012",
+              "name": "Cedar Reed",
+              "party": "Community"
+            },
+            {
+              "stave": "candidate_birch",
+              "rune": 3,
+              "id": "ELECTION-02-013",
+              "name": "Birch Hayes",
+              "party": "Independent"
+            },
+            {
+              "stave": "candidate_willow",
+              "rune": 3,
+              "id": "ELECTION-02-014",
+              "name": "Willow Lane",
+              "party": "Local"
+            }
+          ]
+        },
+        {
+          "stave": "council_contest",
+          "rune": 2,
+          "id": "ELECTION-02-015",
+          "office": "Council Contest",
+          "maximumSelections": 1,
+          "writeInAllowed": true,
+          "branches": [
+            {
+              "stave": "candidate_maple",
+              "rune": 3,
+              "id": "ELECTION-02-016",
+              "name": "Maple Brooks",
+              "party": "Civic"
+            },
+            {
+              "stave": "candidate_cedar",
+              "rune": 3,
+              "id": "ELECTION-02-017",
+              "name": "Cedar Reed",
+              "party": "Community"
+            },
+            {
+              "stave": "candidate_birch",
+              "rune": 3,
+              "id": "ELECTION-02-018",
+              "name": "Birch Hayes",
+              "party": "Independent"
+            }
+          ]
+        },
+        {
+          "stave": "board_contest",
+          "rune": 2,
+          "id": "ELECTION-02-019",
+          "office": "Board Contest",
+          "maximumSelections": 1,
+          "writeInAllowed": true,
+          "branches": [
+            {
+              "stave": "candidate_maple",
+              "rune": 3,
+              "id": "ELECTION-02-020",
+              "name": "Maple Brooks",
+              "party": "Civic"
+            },
+            {
+              "stave": "candidate_cedar",
+              "rune": 3,
+              "id": "ELECTION-02-021",
+              "name": "Cedar Reed",
+              "party": "Community"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "special_ballot",
+      "rune": 1,
+      "ballotId": "BALLOT-03-022",
+      "jurisdiction": "Special Ballot Demonstration District",
+      "electionDate": "2026-11-03",
+      "branches": [
+        {
+          "stave": "executive_contest",
+          "rune": 2,
+          "id": "ELECTION-03-023",
+          "office": "Executive Contest",
+          "maximumSelections": 1,
+          "writeInAllowed": true,
+          "branches": [
+            {
+              "stave": "candidate_maple",
+              "rune": 3,
+              "id": "ELECTION-03-024",
+              "name": "Maple Brooks",
+              "party": "Civic"
+            },
+            {
+              "stave": "candidate_cedar",
+              "rune": 3,
+              "id": "ELECTION-03-025",
+              "name": "Cedar Reed",
+              "party": "Community"
+            }
+          ]
+        },
+        {
+          "stave": "council_contest",
+          "rune": 2,
+          "id": "ELECTION-03-026",
+          "office": "Council Contest",
+          "maximumSelections": 1,
+          "writeInAllowed": true,
+          "branches": [
+            {
+              "stave": "candidate_maple",
+              "rune": 3,
+              "id": "ELECTION-03-027",
+              "name": "Maple Brooks",
+              "party": "Civic"
+            },
+            {
+              "stave": "candidate_cedar",
+              "rune": 3,
+              "id": "ELECTION-03-028",
+              "name": "Cedar Reed",
+              "party": "Community"
+            }
+          ]
+        },
+        {
+          "stave": "board_contest",
+          "rune": 2,
+          "id": "ELECTION-03-029",
+          "office": "Board Contest",
+          "maximumSelections": 1,
+          "writeInAllowed": true,
+          "branches": [
+            {
+              "stave": "candidate_maple",
+              "rune": 3,
+              "id": "ELECTION-03-030",
+              "name": "Maple Brooks",
+              "party": "Civic"
+            },
+            {
+              "stave": "candidate_cedar",
+              "rune": 3,
+              "id": "ELECTION-03-031",
+              "name": "Cedar Reed",
+              "party": "Community"
+            },
+            {
+              "stave": "candidate_birch",
+              "rune": 3,
+              "id": "ELECTION-03-032",
+              "name": "Birch Hayes",
+              "party": "Independent"
+            },
+            {
+              "stave": "candidate_willow",
+              "rune": 3,
+              "id": "ELECTION-03-033",
+              "name": "Willow Lane",
+              "party": "Local"
+            }
+          ]
+        },
+        {
+          "stave": "district_contest",
+          "rune": 2,
+          "id": "ELECTION-03-034",
+          "office": "District Contest",
+          "maximumSelections": 1,
+          "writeInAllowed": true,
+          "branches": [
+            {
+              "stave": "candidate_maple",
+              "rune": 3,
+              "id": "ELECTION-03-035",
+              "name": "Maple Brooks",
+              "party": "Civic"
+            },
+            {
+              "stave": "candidate_cedar",
+              "rune": 3,
+              "id": "ELECTION-03-036",
+              "name": "Cedar Reed",
+              "party": "Community"
+            },
+            {
+              "stave": "candidate_birch",
+              "rune": 3,
+              "id": "ELECTION-03-037",
+              "name": "Birch Hayes",
+              "party": "Independent"
+            },
+            {
+              "stave": "candidate_willow",
+              "rune": 3,
+              "id": "ELECTION-03-038",
+              "name": "Willow Lane",
+              "party": "Local"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

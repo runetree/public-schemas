@@ -1,0 +1,623 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "aquacultureFacility.rtj",
+    "uniqId": "79de8919-4f34-4e4e-921e-03bbb8df90f3",
+    "created": 1793453521547,
+    "modified": 1793453521547
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "aquacultureFacility_desc",
+      "uniqId": "3f844f94-fe68-41a5-beb7-226a8ed9445c",
+      "created": 1793453521546,
+      "modified": 1793453521546
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "facilityId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "volumeLiters",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 6,
+        "key": "species",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "estimatedCount",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 8,
+        "key": "water",
+        "type": "obj-num",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "aerationEnabled",
+        "type": "bool",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "aquacultureFacility",
+        "fields": [
+          2,
+          3
+        ],
+        "childIds": [
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "name": "tanks",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          4,
+          5,
+          8,
+          9
+        ],
+        "childIds": [
+          3
+        ]
+      },
+      {
+        "id": 3,
+        "name": "stock",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          6,
+          7
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "north_farm",
+      "rune": 1,
+      "facilityId": "FARM-01-001",
+      "name": "North Farm",
+      "branches": [
+        {
+          "stave": "main_tank",
+          "rune": 2,
+          "id": "TANK-01-002",
+          "volumeLiters": 12000,
+          "water": {
+            "temperatureC": 14,
+            "dissolvedOxygenMgL": 8.5,
+            "pH": 7.2
+          },
+          "aerationEnabled": true,
+          "branches": [
+            {
+              "stave": "spring_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 80
+            },
+            {
+              "stave": "summer_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 100
+            }
+          ]
+        },
+        {
+          "stave": "nursery_tank",
+          "rune": 2,
+          "id": "TANK-01-005",
+          "volumeLiters": 3000,
+          "water": {
+            "temperatureC": 14,
+            "dissolvedOxygenMgL": 8.5,
+            "pH": 7.2
+          },
+          "aerationEnabled": true,
+          "branches": [
+            {
+              "stave": "spring_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 80
+            },
+            {
+              "stave": "summer_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 100
+            }
+          ]
+        },
+        {
+          "stave": "reserve_tank",
+          "rune": 2,
+          "id": "TANK-01-008",
+          "volumeLiters": 8000,
+          "water": {
+            "temperatureC": 14,
+            "dissolvedOxygenMgL": 8.5,
+            "pH": 7.2
+          },
+          "aerationEnabled": true,
+          "branches": [
+            {
+              "stave": "spring_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 80
+            },
+            {
+              "stave": "summer_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 100
+            },
+            {
+              "stave": "autumn_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 120
+            }
+          ]
+        },
+        {
+          "stave": "holding_tank",
+          "rune": 2,
+          "id": "TANK-01-012",
+          "volumeLiters": 4000,
+          "water": {
+            "temperatureC": 14,
+            "dissolvedOxygenMgL": 8.5,
+            "pH": 7.2
+          },
+          "aerationEnabled": true,
+          "branches": [
+            {
+              "stave": "spring_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 80
+            },
+            {
+              "stave": "summer_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 100
+            },
+            {
+              "stave": "autumn_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 120
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "south_farm",
+      "rune": 1,
+      "facilityId": "FARM-02-016",
+      "name": "South Farm",
+      "branches": [
+        {
+          "stave": "main_tank",
+          "rune": 2,
+          "id": "TANK-02-017",
+          "volumeLiters": 12000,
+          "water": {
+            "temperatureC": 14,
+            "dissolvedOxygenMgL": 8.5,
+            "pH": 7.2
+          },
+          "aerationEnabled": true,
+          "branches": [
+            {
+              "stave": "spring_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 80
+            },
+            {
+              "stave": "summer_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 100
+            },
+            {
+              "stave": "autumn_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 120
+            },
+            {
+              "stave": "winter_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 140
+            }
+          ]
+        },
+        {
+          "stave": "nursery_tank",
+          "rune": 2,
+          "id": "TANK-02-022",
+          "volumeLiters": 3000,
+          "water": {
+            "temperatureC": 14,
+            "dissolvedOxygenMgL": 8.5,
+            "pH": 7.2
+          },
+          "aerationEnabled": true,
+          "branches": [
+            {
+              "stave": "spring_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 80
+            },
+            {
+              "stave": "summer_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 100
+            },
+            {
+              "stave": "autumn_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 120
+            }
+          ]
+        },
+        {
+          "stave": "reserve_tank",
+          "rune": 2,
+          "id": "TANK-02-026",
+          "volumeLiters": 8000,
+          "water": {
+            "temperatureC": 14,
+            "dissolvedOxygenMgL": 8.5,
+            "pH": 7.2
+          },
+          "aerationEnabled": true,
+          "branches": [
+            {
+              "stave": "spring_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 80
+            },
+            {
+              "stave": "summer_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 100
+            },
+            {
+              "stave": "autumn_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 120
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "east_farm",
+      "rune": 1,
+      "facilityId": "FARM-03-030",
+      "name": "East Farm",
+      "branches": [
+        {
+          "stave": "main_tank",
+          "rune": 2,
+          "id": "TANK-03-031",
+          "volumeLiters": 12000,
+          "water": {
+            "temperatureC": 14,
+            "dissolvedOxygenMgL": 8.5,
+            "pH": 7.2
+          },
+          "aerationEnabled": true,
+          "branches": [
+            {
+              "stave": "spring_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 80
+            },
+            {
+              "stave": "summer_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 100
+            },
+            {
+              "stave": "autumn_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 120
+            }
+          ]
+        },
+        {
+          "stave": "nursery_tank",
+          "rune": 2,
+          "id": "TANK-03-035",
+          "volumeLiters": 3000,
+          "water": {
+            "temperatureC": 14,
+            "dissolvedOxygenMgL": 8.5,
+            "pH": 7.2
+          },
+          "aerationEnabled": true,
+          "branches": [
+            {
+              "stave": "spring_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 80
+            },
+            {
+              "stave": "summer_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 100
+            }
+          ]
+        },
+        {
+          "stave": "reserve_tank",
+          "rune": 2,
+          "id": "TANK-03-038",
+          "volumeLiters": 8000,
+          "water": {
+            "temperatureC": 14,
+            "dissolvedOxygenMgL": 8.5,
+            "pH": 7.2
+          },
+          "aerationEnabled": true,
+          "branches": [
+            {
+              "stave": "spring_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 80
+            },
+            {
+              "stave": "summer_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 100
+            },
+            {
+              "stave": "autumn_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 120
+            }
+          ]
+        },
+        {
+          "stave": "holding_tank",
+          "rune": 2,
+          "id": "TANK-03-042",
+          "volumeLiters": 4000,
+          "water": {
+            "temperatureC": 14,
+            "dissolvedOxygenMgL": 8.5,
+            "pH": 7.2
+          },
+          "aerationEnabled": true,
+          "branches": [
+            {
+              "stave": "spring_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 80
+            },
+            {
+              "stave": "summer_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 100
+            },
+            {
+              "stave": "autumn_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 120
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "west_farm",
+      "rune": 1,
+      "facilityId": "FARM-04-046",
+      "name": "West Farm",
+      "branches": [
+        {
+          "stave": "main_tank",
+          "rune": 2,
+          "id": "TANK-04-047",
+          "volumeLiters": 12000,
+          "water": {
+            "temperatureC": 14,
+            "dissolvedOxygenMgL": 8.5,
+            "pH": 7.2
+          },
+          "aerationEnabled": true,
+          "branches": [
+            {
+              "stave": "spring_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 80
+            },
+            {
+              "stave": "summer_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 100
+            },
+            {
+              "stave": "autumn_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 120
+            },
+            {
+              "stave": "winter_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 140
+            }
+          ]
+        },
+        {
+          "stave": "nursery_tank",
+          "rune": 2,
+          "id": "TANK-04-052",
+          "volumeLiters": 3000,
+          "water": {
+            "temperatureC": 14,
+            "dissolvedOxygenMgL": 8.5,
+            "pH": 7.2
+          },
+          "aerationEnabled": true,
+          "branches": [
+            {
+              "stave": "spring_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 80
+            },
+            {
+              "stave": "summer_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 100
+            },
+            {
+              "stave": "autumn_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 120
+            }
+          ]
+        },
+        {
+          "stave": "reserve_tank",
+          "rune": 2,
+          "id": "TANK-04-056",
+          "volumeLiters": 8000,
+          "water": {
+            "temperatureC": 14,
+            "dissolvedOxygenMgL": 8.5,
+            "pH": 7.2
+          },
+          "aerationEnabled": true,
+          "branches": [
+            {
+              "stave": "spring_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 80
+            },
+            {
+              "stave": "summer_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 100
+            }
+          ]
+        },
+        {
+          "stave": "holding_tank",
+          "rune": 2,
+          "id": "TANK-04-059",
+          "volumeLiters": 4000,
+          "water": {
+            "temperatureC": 14,
+            "dissolvedOxygenMgL": 8.5,
+            "pH": 7.2
+          },
+          "aerationEnabled": true,
+          "branches": [
+            {
+              "stave": "spring_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 80
+            },
+            {
+              "stave": "summer_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 100
+            },
+            {
+              "stave": "autumn_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 120
+            },
+            {
+              "stave": "winter_stock",
+              "rune": 3,
+              "species": "Rainbow trout",
+              "estimatedCount": 140
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

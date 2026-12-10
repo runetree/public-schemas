@@ -1,0 +1,239 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "animalShelterIntake.rtj",
+    "uniqId": "de240c82-4b2d-44e2-b097-3d091044509f",
+    "created": 1793453088756,
+    "modified": 1793453088756
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "animalShelterIntake_desc",
+      "uniqId": "7ad87e92-bc76-467a-ba1f-bac8e5f2ae6f",
+      "created": 1793453088756,
+      "modified": 1793453088756
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "intakeId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "species",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "estimatedAgeYears",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 7,
+        "key": "microchipped",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "arrival",
+        "type": "obj-str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "kennel",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "adoptionAvailable",
+        "type": "bool",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "animalShelterIntake",
+        "fields": [
+          2,
+          8
+        ],
+        "childIds": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": 2,
+        "name": "animal",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "id": 3,
+        "name": "placement",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          9,
+          10
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "north_intake",
+      "rune": 1,
+      "intakeId": "INT-01-001",
+      "arrival": {
+        "date": "2026-10-05",
+        "source": "Community animal services",
+        "reason": "Owner surrender"
+      },
+      "branches": [
+        {
+          "stave": "maple",
+          "rune": 2,
+          "id": "ANIMAL-01-002",
+          "name": "Maple",
+          "species": "Dog",
+          "estimatedAgeYears": 2,
+          "microchipped": true
+        },
+        {
+          "stave": "birch",
+          "rune": 2,
+          "id": "ANIMAL-01-003",
+          "name": "Birch",
+          "species": "Dog",
+          "estimatedAgeYears": 4,
+          "microchipped": false
+        },
+        {
+          "stave": "willow",
+          "rune": 2,
+          "id": "ANIMAL-01-004",
+          "name": "Willow",
+          "species": "Dog",
+          "estimatedAgeYears": 1,
+          "microchipped": true
+        },
+        {
+          "stave": "cedar",
+          "rune": 2,
+          "id": "ANIMAL-01-005",
+          "name": "Cedar",
+          "species": "Dog",
+          "estimatedAgeYears": 6,
+          "microchipped": false
+        },
+        {
+          "stave": "foster_review",
+          "rune": 3,
+          "kennel": "North-1",
+          "adoptionAvailable": true
+        },
+        {
+          "stave": "adoption_review",
+          "rune": 3,
+          "kennel": "North-2",
+          "adoptionAvailable": true
+        },
+        {
+          "stave": "kennel_review",
+          "rune": 3,
+          "kennel": "North-3",
+          "adoptionAvailable": false
+        },
+        {
+          "stave": "transfer_review",
+          "rune": 3,
+          "kennel": "North-4",
+          "adoptionAvailable": true
+        }
+      ]
+    },
+    {
+      "stave": "south_intake",
+      "rune": 1,
+      "intakeId": "INT-02-010",
+      "arrival": {
+        "date": "2026-10-05",
+        "source": "Community animal services",
+        "reason": "Owner surrender"
+      },
+      "branches": [
+        {
+          "stave": "maple",
+          "rune": 2,
+          "id": "ANIMAL-02-011",
+          "name": "Maple",
+          "species": "Dog",
+          "estimatedAgeYears": 2,
+          "microchipped": true
+        },
+        {
+          "stave": "birch",
+          "rune": 2,
+          "id": "ANIMAL-02-012",
+          "name": "Birch",
+          "species": "Dog",
+          "estimatedAgeYears": 4,
+          "microchipped": false
+        },
+        {
+          "stave": "foster_review",
+          "rune": 3,
+          "kennel": "North-1",
+          "adoptionAvailable": true
+        },
+        {
+          "stave": "adoption_review",
+          "rune": 3,
+          "kennel": "North-2",
+          "adoptionAvailable": true
+        },
+        {
+          "stave": "kennel_review",
+          "rune": 3,
+          "kennel": "North-3",
+          "adoptionAvailable": false
+        }
+      ]
+    }
+  ]
+}

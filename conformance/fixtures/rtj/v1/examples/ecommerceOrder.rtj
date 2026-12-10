@@ -1,0 +1,323 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "ecommerceOrder.rtj",
+    "uniqId": "5a3999a3-b3c1-4aa5-b3f2-3342eacbc0b7",
+    "created": 1793452749766,
+    "modified": 1793452749766
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "ecommerceOrder_desc",
+      "uniqId": "a13f9065-d680-4b80-b285-7cf836449064",
+      "created": 1793452749765,
+      "modified": 1793452749765
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "orderId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "customer",
+        "type": "obj-str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "sku",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "quantity",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 6,
+        "key": "unitPrice",
+        "type": "numb",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "shippingAddress",
+        "type": "obj-str",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "currency",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "total",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 10,
+        "key": "paid",
+        "type": "bool",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "ecommerceOrder",
+        "fields": [
+          2,
+          3,
+          7
+        ],
+        "childIds": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": 2,
+        "name": "items",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "id": 3,
+        "name": "payment",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          8,
+          9,
+          10
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "standard_order",
+      "rune": 1,
+      "orderId": "ORDER-01-001",
+      "customer": {
+        "name": "Avery Morgan",
+        "email": "avery@customer.example"
+      },
+      "shippingAddress": {
+        "street": "120 Example Lane",
+        "city": "Portland",
+        "region": "ME",
+        "postalCode": "04101",
+        "country": "US"
+      },
+      "branches": [
+        {
+          "stave": "main_item",
+          "rune": 2,
+          "sku": "DESK-LAMP-01",
+          "quantity": 1,
+          "unitPrice": 40
+        },
+        {
+          "stave": "accessory_item",
+          "rune": 2,
+          "sku": "USB-CABLE-02",
+          "quantity": 2,
+          "unitPrice": 10
+        },
+        {
+          "stave": "refill_item",
+          "rune": 2,
+          "sku": "FILTER-REFILL-01",
+          "quantity": 3,
+          "unitPrice": 15
+        },
+        {
+          "stave": "spare_item",
+          "rune": 2,
+          "sku": "LAMP-SHADE-01",
+          "quantity": 4,
+          "unitPrice": 20
+        },
+        {
+          "stave": "initial_payment",
+          "rune": 3,
+          "currency": "USD",
+          "total": 61,
+          "paid": true
+        },
+        {
+          "stave": "balance_payment",
+          "rune": 3,
+          "currency": "USD",
+          "total": 61,
+          "paid": true
+        },
+        {
+          "stave": "adjustment_payment",
+          "rune": 3,
+          "currency": "USD",
+          "total": 63,
+          "paid": true
+        }
+      ]
+    },
+    {
+      "stave": "repeat_order",
+      "rune": 1,
+      "orderId": "ORDER-02-009",
+      "customer": {
+        "name": "Avery Morgan",
+        "email": "avery@customer.example"
+      },
+      "shippingAddress": {
+        "street": "120 Example Lane",
+        "city": "Portland",
+        "region": "ME",
+        "postalCode": "04101",
+        "country": "US"
+      },
+      "branches": [
+        {
+          "stave": "main_item",
+          "rune": 2,
+          "sku": "DESK-LAMP-01",
+          "quantity": 1,
+          "unitPrice": 40
+        },
+        {
+          "stave": "accessory_item",
+          "rune": 2,
+          "sku": "USB-CABLE-02",
+          "quantity": 2,
+          "unitPrice": 10
+        },
+        {
+          "stave": "refill_item",
+          "rune": 2,
+          "sku": "FILTER-REFILL-01",
+          "quantity": 3,
+          "unitPrice": 15
+        },
+        {
+          "stave": "spare_item",
+          "rune": 2,
+          "sku": "LAMP-SHADE-01",
+          "quantity": 4,
+          "unitPrice": 20
+        },
+        {
+          "stave": "initial_payment",
+          "rune": 3,
+          "currency": "USD",
+          "total": 61,
+          "paid": true
+        },
+        {
+          "stave": "balance_payment",
+          "rune": 3,
+          "currency": "USD",
+          "total": 61,
+          "paid": true
+        },
+        {
+          "stave": "adjustment_payment",
+          "rune": 3,
+          "currency": "USD",
+          "total": 63,
+          "paid": true
+        }
+      ]
+    },
+    {
+      "stave": "gift_order",
+      "rune": 1,
+      "orderId": "ORDER-03-017",
+      "customer": {
+        "name": "Avery Morgan",
+        "email": "avery@customer.example"
+      },
+      "shippingAddress": {
+        "street": "120 Example Lane",
+        "city": "Portland",
+        "region": "ME",
+        "postalCode": "04101",
+        "country": "US"
+      },
+      "branches": [
+        {
+          "stave": "main_item",
+          "rune": 2,
+          "sku": "DESK-LAMP-01",
+          "quantity": 1,
+          "unitPrice": 40
+        },
+        {
+          "stave": "accessory_item",
+          "rune": 2,
+          "sku": "USB-CABLE-02",
+          "quantity": 2,
+          "unitPrice": 10
+        },
+        {
+          "stave": "refill_item",
+          "rune": 2,
+          "sku": "FILTER-REFILL-01",
+          "quantity": 3,
+          "unitPrice": 15
+        },
+        {
+          "stave": "initial_payment",
+          "rune": 3,
+          "currency": "USD",
+          "total": 26,
+          "paid": true
+        },
+        {
+          "stave": "balance_payment",
+          "rune": 3,
+          "currency": "USD",
+          "total": 26,
+          "paid": true
+        },
+        {
+          "stave": "adjustment_payment",
+          "rune": 3,
+          "currency": "USD",
+          "total": 26,
+          "paid": true
+        },
+        {
+          "stave": "final_payment",
+          "rune": 3,
+          "currency": "USD",
+          "total": 27,
+          "paid": true
+        }
+      ]
+    }
+  ]
+}

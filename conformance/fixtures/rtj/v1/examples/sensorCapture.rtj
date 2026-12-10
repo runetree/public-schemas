@@ -1,0 +1,177 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "sensorCapture.rtj",
+    "uniqId": "89027c4e-1e8d-4e0d-8288-3c53efbdc511",
+    "created": 1709164800000,
+    "modified": 1709164800000
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "sensor_capture",
+      "uniqId": "4b19deaa-3712-42c2-8134-d093387cc06e",
+      "created": 1709164800000,
+      "modified": 1709164800000
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "capture_date",
+        "type": "date"
+      },
+      {
+        "id": 3,
+        "key": "capture_uuid",
+        "type": "uuid"
+      },
+      {
+        "id": 4,
+        "key": "screen_position",
+        "type": "vec2"
+      },
+      {
+        "id": 5,
+        "key": "captured_ms",
+        "type": "timestamp-ms"
+      },
+      {
+        "id": 6,
+        "key": "frame_delta",
+        "type": "int32"
+      },
+      {
+        "id": 7,
+        "key": "sample_offsets",
+        "type": "ary-safe-int",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "calibration_codes",
+        "type": "obj-safe-int"
+      },
+      {
+        "id": 9,
+        "key": "payload_encoded",
+        "type": "base64url"
+      },
+      {
+        "id": 10,
+        "key": "payload_hex",
+        "type": "hex"
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "captured_frame",
+        "parentIds": [
+          0,
+          1
+        ],
+        "fields": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "childIds": [
+          1
+        ],
+        "dataInfo": true
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "frame_0001",
+      "rune": 1,
+      "rtInfo": {
+        "name": "frame_0001",
+        "uniqId": "-hXcgAaITsaB--38LgsN4A",
+        "created": 1709164800000,
+        "modified": 1709164800000
+      },
+      "capture_date": "2024-02-29",
+      "capture_uuid": "123e4567-e89b-42d3-a456-426614174000",
+      "screen_position": [
+        0.25,
+        0.75
+      ],
+      "captured_ms": 1709164800000,
+      "frame_delta": -1,
+      "sample_offsets": [],
+      "calibration_codes": {
+        "axis_x": -1,
+        "axis_y": 1
+      },
+      "payload_encoded": "SGVsbG8",
+      "payload_hex": "48656c6c6f",
+      "branches": [
+        {
+          "stave": "frame_0002",
+          "rune": 1,
+          "rtInfo": {
+            "name": "frame_0002",
+            "uniqId": "-hXcgAaITsaB--38LgsN4Q",
+            "created": 1709164800000,
+            "modified": 1709164800000
+          },
+          "capture_date": "2024-02-29",
+          "capture_uuid": "123e4567-e89b-42d3-a456-426614174001",
+          "screen_position": [
+            0.25,
+            0.75
+          ],
+          "captured_ms": 1709164800000,
+          "frame_delta": 1,
+          "sample_offsets": [
+            0,
+            1
+          ],
+          "calibration_codes": {
+            "axis_x": -1,
+            "axis_y": 1
+          },
+          "payload_encoded": "SGVsbG8",
+          "payload_hex": "48656c6c6f"
+        },
+        {
+          "stave": "frame_0003",
+          "rune": 1,
+          "rtInfo": {
+            "name": "frame_0003",
+            "uniqId": "-hXcgAaITsaB--38LgsN4g",
+            "created": 1709164800000,
+            "modified": 1709164800000
+          },
+          "capture_date": "2024-02-29",
+          "capture_uuid": "123e4567-e89b-42d3-a456-426614174002",
+          "screen_position": [
+            0.25,
+            0.75
+          ],
+          "captured_ms": 1709164800000,
+          "frame_delta": 1,
+          "sample_offsets": [
+            1,
+            2
+          ],
+          "calibration_codes": {
+            "axis_x": -1,
+            "axis_y": 1
+          },
+          "payload_encoded": "SGVsbG8",
+          "payload_hex": "48656c6c6f"
+        }
+      ]
+    }
+  ]
+}

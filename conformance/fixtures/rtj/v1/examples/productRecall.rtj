@@ -1,0 +1,378 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "productRecall.rtj",
+    "uniqId": "dba85dca-da50-484d-a5cb-84af08b3d286",
+    "created": 1793453521555,
+    "modified": 1793453521555
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "productRecall_desc",
+      "uniqId": "9bf32f57-7453-4599-a56e-1f9778986469",
+      "created": 1793453521555,
+      "modified": 1793453521555
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "recallId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "model",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "affectedBatchIds",
+        "type": "ary-str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "reason",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "issuedOn",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "type",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "returnRequired",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "progress",
+        "type": "obj-num",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "productRecall",
+        "fields": [
+          2,
+          5,
+          6,
+          9
+        ],
+        "childIds": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": 2,
+        "name": "product",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "name": "remedy",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          7,
+          8
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "initial_recall",
+      "rune": 1,
+      "recallId": "RECALL-01-001",
+      "reason": "A connector may loosen during normal use.",
+      "issuedOn": "2026-10-01",
+      "progress": {
+        "affectedUnits": 1000,
+        "notifiedUnits": 900,
+        "returnedUnits": 600
+      },
+      "branches": [
+        {
+          "stave": "primary_product",
+          "rune": 2,
+          "model": "Harbor Desk Lamp",
+          "affectedBatchIds": [
+            "DEMO-BATCH-2026-A",
+            "DEMO-BATCH-2026-B"
+          ]
+        },
+        {
+          "stave": "variant_product",
+          "rune": 2,
+          "model": "Harbor Desk Lamp Mini",
+          "affectedBatchIds": [
+            "DEMO-BATCH-2026-A",
+            "DEMO-BATCH-2026-B"
+          ]
+        },
+        {
+          "stave": "accessory_product",
+          "rune": 2,
+          "model": "Harbor Charging Base",
+          "affectedBatchIds": [
+            "DEMO-BATCH-2026-A",
+            "DEMO-BATCH-2026-B"
+          ]
+        },
+        {
+          "stave": "replacement_product",
+          "rune": 2,
+          "model": "Harbor Lamp Power Adapter",
+          "affectedBatchIds": [
+            "DEMO-BATCH-2026-A",
+            "DEMO-BATCH-2026-B"
+          ]
+        },
+        {
+          "stave": "primary_remedy",
+          "rune": 3,
+          "type": "Repair",
+          "returnRequired": true
+        },
+        {
+          "stave": "alternate_remedy",
+          "rune": 3,
+          "type": "Replacement",
+          "returnRequired": true
+        }
+      ]
+    },
+    {
+      "stave": "expanded_recall",
+      "rune": 1,
+      "recallId": "RECALL-02-008",
+      "reason": "A connector may loosen during normal use.",
+      "issuedOn": "2026-10-01",
+      "progress": {
+        "affectedUnits": 1000,
+        "notifiedUnits": 900,
+        "returnedUnits": 600
+      },
+      "branches": [
+        {
+          "stave": "primary_product",
+          "rune": 2,
+          "model": "Harbor Desk Lamp",
+          "affectedBatchIds": [
+            "DEMO-BATCH-2026-A",
+            "DEMO-BATCH-2026-B"
+          ]
+        },
+        {
+          "stave": "variant_product",
+          "rune": 2,
+          "model": "Harbor Desk Lamp Mini",
+          "affectedBatchIds": [
+            "DEMO-BATCH-2026-A",
+            "DEMO-BATCH-2026-B"
+          ]
+        },
+        {
+          "stave": "accessory_product",
+          "rune": 2,
+          "model": "Harbor Charging Base",
+          "affectedBatchIds": [
+            "DEMO-BATCH-2026-A",
+            "DEMO-BATCH-2026-B"
+          ]
+        },
+        {
+          "stave": "primary_remedy",
+          "rune": 3,
+          "type": "Repair",
+          "returnRequired": true
+        },
+        {
+          "stave": "alternate_remedy",
+          "rune": 3,
+          "type": "Replacement",
+          "returnRequired": true
+        },
+        {
+          "stave": "regional_remedy",
+          "rune": 3,
+          "type": "Refund",
+          "returnRequired": true
+        },
+        {
+          "stave": "followup_remedy",
+          "rune": 3,
+          "type": "Inspection",
+          "returnRequired": true
+        }
+      ]
+    },
+    {
+      "stave": "regional_recall",
+      "rune": 1,
+      "recallId": "RECALL-03-016",
+      "reason": "A connector may loosen during normal use.",
+      "issuedOn": "2026-10-01",
+      "progress": {
+        "affectedUnits": 1000,
+        "notifiedUnits": 900,
+        "returnedUnits": 600
+      },
+      "branches": [
+        {
+          "stave": "primary_product",
+          "rune": 2,
+          "model": "Harbor Desk Lamp",
+          "affectedBatchIds": [
+            "DEMO-BATCH-2026-A",
+            "DEMO-BATCH-2026-B"
+          ]
+        },
+        {
+          "stave": "variant_product",
+          "rune": 2,
+          "model": "Harbor Desk Lamp Mini",
+          "affectedBatchIds": [
+            "DEMO-BATCH-2026-A",
+            "DEMO-BATCH-2026-B"
+          ]
+        },
+        {
+          "stave": "accessory_product",
+          "rune": 2,
+          "model": "Harbor Charging Base",
+          "affectedBatchIds": [
+            "DEMO-BATCH-2026-A",
+            "DEMO-BATCH-2026-B"
+          ]
+        },
+        {
+          "stave": "replacement_product",
+          "rune": 2,
+          "model": "Harbor Lamp Power Adapter",
+          "affectedBatchIds": [
+            "DEMO-BATCH-2026-A",
+            "DEMO-BATCH-2026-B"
+          ]
+        },
+        {
+          "stave": "primary_remedy",
+          "rune": 3,
+          "type": "Repair",
+          "returnRequired": true
+        },
+        {
+          "stave": "alternate_remedy",
+          "rune": 3,
+          "type": "Replacement",
+          "returnRequired": true
+        },
+        {
+          "stave": "regional_remedy",
+          "rune": 3,
+          "type": "Refund",
+          "returnRequired": true
+        }
+      ]
+    },
+    {
+      "stave": "followup_recall",
+      "rune": 1,
+      "recallId": "RECALL-04-024",
+      "reason": "A connector may loosen during normal use.",
+      "issuedOn": "2026-10-01",
+      "progress": {
+        "affectedUnits": 1000,
+        "notifiedUnits": 900,
+        "returnedUnits": 600
+      },
+      "branches": [
+        {
+          "stave": "primary_product",
+          "rune": 2,
+          "model": "Harbor Desk Lamp",
+          "affectedBatchIds": [
+            "DEMO-BATCH-2026-A",
+            "DEMO-BATCH-2026-B"
+          ]
+        },
+        {
+          "stave": "variant_product",
+          "rune": 2,
+          "model": "Harbor Desk Lamp Mini",
+          "affectedBatchIds": [
+            "DEMO-BATCH-2026-A",
+            "DEMO-BATCH-2026-B"
+          ]
+        },
+        {
+          "stave": "accessory_product",
+          "rune": 2,
+          "model": "Harbor Charging Base",
+          "affectedBatchIds": [
+            "DEMO-BATCH-2026-A",
+            "DEMO-BATCH-2026-B"
+          ]
+        },
+        {
+          "stave": "replacement_product",
+          "rune": 2,
+          "model": "Harbor Lamp Power Adapter",
+          "affectedBatchIds": [
+            "DEMO-BATCH-2026-A",
+            "DEMO-BATCH-2026-B"
+          ]
+        },
+        {
+          "stave": "primary_remedy",
+          "rune": 3,
+          "type": "Repair",
+          "returnRequired": true
+        },
+        {
+          "stave": "alternate_remedy",
+          "rune": 3,
+          "type": "Replacement",
+          "returnRequired": true
+        },
+        {
+          "stave": "regional_remedy",
+          "rune": 3,
+          "type": "Refund",
+          "returnRequired": true
+        },
+        {
+          "stave": "followup_remedy",
+          "rune": 3,
+          "type": "Inspection",
+          "returnRequired": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,630 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "investmentPortfolio.rtj",
+    "uniqId": "1806f696-b5e6-46d2-9557-6820838fb421",
+    "created": 1793452749795,
+    "modified": 1793452749795
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "investmentPortfolio_desc",
+      "uniqId": "12dece4e-583d-4a43-9b48-42828901d93e",
+      "created": 1793452749795,
+      "modified": 1793452749795
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "portfolioId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "baseCurrency",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "assetId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "assetType",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "units",
+        "type": "numb",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "totalAmount",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 8,
+        "key": "currency",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "category",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "percent",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 11,
+        "key": "rebalancingEnabled",
+        "type": "bool",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "investmentPortfolio",
+        "fields": [
+          2,
+          3,
+          11
+        ],
+        "childIds": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": 2,
+        "name": "holdings",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          4,
+          5,
+          6
+        ],
+        "childIds": [
+          3
+        ]
+      },
+      {
+        "id": 3,
+        "name": "costBasis",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 4,
+        "name": "allocationTargets",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          9,
+          10
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "core_portfolio",
+      "rune": 1,
+      "portfolioId": "PORT-01-001",
+      "baseCurrency": "USD",
+      "rebalancingEnabled": true,
+      "branches": [
+        {
+          "stave": "core_holding",
+          "rune": 2,
+          "assetId": "DEMO-EQUITY-FUND",
+          "assetType": "fund",
+          "units": 100,
+          "branches": [
+            {
+              "stave": "opening_basis",
+              "rune": 3,
+              "totalAmount": 10000,
+              "currency": "USD"
+            },
+            {
+              "stave": "adjusted_basis",
+              "rune": 3,
+              "totalAmount": 11000,
+              "currency": "USD"
+            },
+            {
+              "stave": "transferred_basis",
+              "rune": 3,
+              "totalAmount": 12000,
+              "currency": "USD"
+            },
+            {
+              "stave": "closing_basis",
+              "rune": 3,
+              "totalAmount": 13000,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "stave": "income_holding",
+          "rune": 2,
+          "assetId": "DEMO-BOND-FUND",
+          "assetType": "fund",
+          "units": 125,
+          "branches": [
+            {
+              "stave": "opening_basis",
+              "rune": 3,
+              "totalAmount": 10000,
+              "currency": "USD"
+            },
+            {
+              "stave": "adjusted_basis",
+              "rune": 3,
+              "totalAmount": 11000,
+              "currency": "USD"
+            },
+            {
+              "stave": "transferred_basis",
+              "rune": 3,
+              "totalAmount": 12000,
+              "currency": "USD"
+            },
+            {
+              "stave": "closing_basis",
+              "rune": 3,
+              "totalAmount": 13000,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "stave": "core_target",
+          "rune": 4,
+          "category": "Core Target",
+          "percent": 50
+        },
+        {
+          "stave": "income_target",
+          "rune": 4,
+          "category": "Income Target",
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "stave": "income_portfolio",
+      "rune": 1,
+      "portfolioId": "PORT-02-014",
+      "baseCurrency": "USD",
+      "rebalancingEnabled": true,
+      "branches": [
+        {
+          "stave": "core_holding",
+          "rune": 2,
+          "assetId": "DEMO-EQUITY-FUND",
+          "assetType": "fund",
+          "units": 100,
+          "branches": [
+            {
+              "stave": "opening_basis",
+              "rune": 3,
+              "totalAmount": 10000,
+              "currency": "USD"
+            },
+            {
+              "stave": "adjusted_basis",
+              "rune": 3,
+              "totalAmount": 11000,
+              "currency": "USD"
+            },
+            {
+              "stave": "transferred_basis",
+              "rune": 3,
+              "totalAmount": 12000,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "stave": "income_holding",
+          "rune": 2,
+          "assetId": "DEMO-BOND-FUND",
+          "assetType": "fund",
+          "units": 125,
+          "branches": [
+            {
+              "stave": "opening_basis",
+              "rune": 3,
+              "totalAmount": 10000,
+              "currency": "USD"
+            },
+            {
+              "stave": "adjusted_basis",
+              "rune": 3,
+              "totalAmount": 11000,
+              "currency": "USD"
+            },
+            {
+              "stave": "transferred_basis",
+              "rune": 3,
+              "totalAmount": 12000,
+              "currency": "USD"
+            },
+            {
+              "stave": "closing_basis",
+              "rune": 3,
+              "totalAmount": 13000,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "stave": "growth_holding",
+          "rune": 2,
+          "assetId": "DEMO-GROWTH-FUND",
+          "assetType": "fund",
+          "units": 150,
+          "branches": [
+            {
+              "stave": "opening_basis",
+              "rune": 3,
+              "totalAmount": 10000,
+              "currency": "USD"
+            },
+            {
+              "stave": "adjusted_basis",
+              "rune": 3,
+              "totalAmount": 11000,
+              "currency": "USD"
+            },
+            {
+              "stave": "transferred_basis",
+              "rune": 3,
+              "totalAmount": 12000,
+              "currency": "USD"
+            },
+            {
+              "stave": "closing_basis",
+              "rune": 3,
+              "totalAmount": 13000,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "stave": "core_target",
+          "rune": 4,
+          "category": "Core Target",
+          "percent": 50
+        },
+        {
+          "stave": "income_target",
+          "rune": 4,
+          "category": "Income Target",
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "stave": "growth_portfolio",
+      "rune": 1,
+      "portfolioId": "PORT-03-031",
+      "baseCurrency": "USD",
+      "rebalancingEnabled": true,
+      "branches": [
+        {
+          "stave": "core_holding",
+          "rune": 2,
+          "assetId": "DEMO-EQUITY-FUND",
+          "assetType": "fund",
+          "units": 100,
+          "branches": [
+            {
+              "stave": "opening_basis",
+              "rune": 3,
+              "totalAmount": 10000,
+              "currency": "USD"
+            },
+            {
+              "stave": "adjusted_basis",
+              "rune": 3,
+              "totalAmount": 11000,
+              "currency": "USD"
+            },
+            {
+              "stave": "transferred_basis",
+              "rune": 3,
+              "totalAmount": 12000,
+              "currency": "USD"
+            },
+            {
+              "stave": "closing_basis",
+              "rune": 3,
+              "totalAmount": 13000,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "stave": "income_holding",
+          "rune": 2,
+          "assetId": "DEMO-BOND-FUND",
+          "assetType": "fund",
+          "units": 125,
+          "branches": [
+            {
+              "stave": "opening_basis",
+              "rune": 3,
+              "totalAmount": 10000,
+              "currency": "USD"
+            },
+            {
+              "stave": "adjusted_basis",
+              "rune": 3,
+              "totalAmount": 11000,
+              "currency": "USD"
+            },
+            {
+              "stave": "transferred_basis",
+              "rune": 3,
+              "totalAmount": 12000,
+              "currency": "USD"
+            },
+            {
+              "stave": "closing_basis",
+              "rune": 3,
+              "totalAmount": 13000,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "stave": "growth_holding",
+          "rune": 2,
+          "assetId": "DEMO-GROWTH-FUND",
+          "assetType": "fund",
+          "units": 150,
+          "branches": [
+            {
+              "stave": "opening_basis",
+              "rune": 3,
+              "totalAmount": 10000,
+              "currency": "USD"
+            },
+            {
+              "stave": "adjusted_basis",
+              "rune": 3,
+              "totalAmount": 11000,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "stave": "reserve_holding",
+          "rune": 2,
+          "assetId": "DEMO-CASH-FUND",
+          "assetType": "fund",
+          "units": 175,
+          "branches": [
+            {
+              "stave": "opening_basis",
+              "rune": 3,
+              "totalAmount": 10000,
+              "currency": "USD"
+            },
+            {
+              "stave": "adjusted_basis",
+              "rune": 3,
+              "totalAmount": 11000,
+              "currency": "USD"
+            },
+            {
+              "stave": "transferred_basis",
+              "rune": 3,
+              "totalAmount": 12000,
+              "currency": "USD"
+            },
+            {
+              "stave": "closing_basis",
+              "rune": 3,
+              "totalAmount": 13000,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "stave": "core_target",
+          "rune": 4,
+          "category": "Core Target",
+          "percent": 25
+        },
+        {
+          "stave": "income_target",
+          "rune": 4,
+          "category": "Income Target",
+          "percent": 25
+        },
+        {
+          "stave": "growth_target",
+          "rune": 4,
+          "category": "Growth Target",
+          "percent": 25
+        },
+        {
+          "stave": "reserve_target",
+          "rune": 4,
+          "category": "Reserve Target",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "stave": "reserve_portfolio",
+      "rune": 1,
+      "portfolioId": "PORT-04-054",
+      "baseCurrency": "USD",
+      "rebalancingEnabled": true,
+      "branches": [
+        {
+          "stave": "core_holding",
+          "rune": 2,
+          "assetId": "DEMO-EQUITY-FUND",
+          "assetType": "fund",
+          "units": 100,
+          "branches": [
+            {
+              "stave": "opening_basis",
+              "rune": 3,
+              "totalAmount": 10000,
+              "currency": "USD"
+            },
+            {
+              "stave": "adjusted_basis",
+              "rune": 3,
+              "totalAmount": 11000,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "stave": "income_holding",
+          "rune": 2,
+          "assetId": "DEMO-BOND-FUND",
+          "assetType": "fund",
+          "units": 125,
+          "branches": [
+            {
+              "stave": "opening_basis",
+              "rune": 3,
+              "totalAmount": 10000,
+              "currency": "USD"
+            },
+            {
+              "stave": "adjusted_basis",
+              "rune": 3,
+              "totalAmount": 11000,
+              "currency": "USD"
+            },
+            {
+              "stave": "transferred_basis",
+              "rune": 3,
+              "totalAmount": 12000,
+              "currency": "USD"
+            },
+            {
+              "stave": "closing_basis",
+              "rune": 3,
+              "totalAmount": 13000,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "stave": "growth_holding",
+          "rune": 2,
+          "assetId": "DEMO-GROWTH-FUND",
+          "assetType": "fund",
+          "units": 150,
+          "branches": [
+            {
+              "stave": "opening_basis",
+              "rune": 3,
+              "totalAmount": 10000,
+              "currency": "USD"
+            },
+            {
+              "stave": "adjusted_basis",
+              "rune": 3,
+              "totalAmount": 11000,
+              "currency": "USD"
+            },
+            {
+              "stave": "transferred_basis",
+              "rune": 3,
+              "totalAmount": 12000,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "stave": "reserve_holding",
+          "rune": 2,
+          "assetId": "DEMO-CASH-FUND",
+          "assetType": "fund",
+          "units": 175,
+          "branches": [
+            {
+              "stave": "opening_basis",
+              "rune": 3,
+              "totalAmount": 10000,
+              "currency": "USD"
+            },
+            {
+              "stave": "adjusted_basis",
+              "rune": 3,
+              "totalAmount": 11000,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "stave": "core_target",
+          "rune": 4,
+          "category": "Core Target",
+          "percent": 25
+        },
+        {
+          "stave": "income_target",
+          "rune": 4,
+          "category": "Income Target",
+          "percent": 25
+        },
+        {
+          "stave": "growth_target",
+          "rune": 4,
+          "category": "Growth Target",
+          "percent": 25
+        },
+        {
+          "stave": "reserve_target",
+          "rune": 4,
+          "category": "Reserve Target",
+          "percent": 25
+        }
+      ]
+    }
+  ]
+}

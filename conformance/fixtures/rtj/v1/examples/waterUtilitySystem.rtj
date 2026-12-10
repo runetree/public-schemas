@@ -1,0 +1,572 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "waterUtilitySystem.rtj",
+    "uniqId": "9cfc7848-9748-4494-bc9f-edc565f525c7",
+    "created": 1793453521521,
+    "modified": 1793453521521
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "waterUtilitySystem_desc",
+      "uniqId": "a8e80293-7c58-46cc-8910-96132f47efc0",
+      "created": 1793453521521,
+      "modified": 1793453521521
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "systemId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "capacityLiters",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 5,
+        "key": "levelPercent",
+        "type": "numb",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "sourceId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "destinationId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "diameterMm",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 9,
+        "key": "open",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "lastInspected",
+        "type": "str",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "waterUtilitySystem",
+        "fields": [
+          2
+        ],
+        "childIds": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": 2,
+        "name": "reservoirs",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "id": 3,
+        "name": "pipes",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          3,
+          6,
+          7,
+          8
+        ],
+        "childIds": [
+          4
+        ]
+      },
+      {
+        "id": 4,
+        "name": "valve",
+        "parentIds": [
+          3
+        ],
+        "fields": [
+          9,
+          10
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "north_system",
+      "rune": 1,
+      "systemId": "WATER-01-001",
+      "branches": [
+        {
+          "stave": "main_reservoir",
+          "rune": 2,
+          "id": "ASSET-01-002",
+          "capacityLiters": 500000,
+          "levelPercent": 75
+        },
+        {
+          "stave": "reserve_reservoir",
+          "rune": 2,
+          "id": "ASSET-01-003",
+          "capacityLiters": 600000,
+          "levelPercent": 80
+        },
+        {
+          "stave": "supply_pipe",
+          "rune": 3,
+          "id": "ASSET-01-004",
+          "sourceId": "ASSET-01-002",
+          "destinationId": "ASSET-01-003",
+          "diameterMm": 200,
+          "branches": [
+            {
+              "stave": "inlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "outlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "isolation_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "bypass_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            }
+          ]
+        },
+        {
+          "stave": "distribution_pipe",
+          "rune": 3,
+          "id": "ASSET-01-009",
+          "sourceId": "ASSET-01-003",
+          "destinationId": "ASSET-01-002",
+          "diameterMm": 250,
+          "branches": [
+            {
+              "stave": "inlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "outlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "isolation_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            }
+          ]
+        },
+        {
+          "stave": "transfer_pipe",
+          "rune": 3,
+          "id": "ASSET-01-013",
+          "sourceId": "ASSET-01-002",
+          "destinationId": "ASSET-01-003",
+          "diameterMm": 300,
+          "branches": [
+            {
+              "stave": "inlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "outlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "isolation_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "south_system",
+      "rune": 1,
+      "systemId": "WATER-02-017",
+      "branches": [
+        {
+          "stave": "main_reservoir",
+          "rune": 2,
+          "id": "ASSET-02-018",
+          "capacityLiters": 500000,
+          "levelPercent": 75
+        },
+        {
+          "stave": "reserve_reservoir",
+          "rune": 2,
+          "id": "ASSET-02-019",
+          "capacityLiters": 600000,
+          "levelPercent": 80
+        },
+        {
+          "stave": "balancing_reservoir",
+          "rune": 2,
+          "id": "ASSET-02-020",
+          "capacityLiters": 700000,
+          "levelPercent": 85
+        },
+        {
+          "stave": "supply_pipe",
+          "rune": 3,
+          "id": "ASSET-02-021",
+          "sourceId": "ASSET-02-018",
+          "destinationId": "ASSET-02-019",
+          "diameterMm": 200,
+          "branches": [
+            {
+              "stave": "inlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "outlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "isolation_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            }
+          ]
+        },
+        {
+          "stave": "distribution_pipe",
+          "rune": 3,
+          "id": "ASSET-02-025",
+          "sourceId": "ASSET-02-019",
+          "destinationId": "ASSET-02-020",
+          "diameterMm": 250,
+          "branches": [
+            {
+              "stave": "inlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "outlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "isolation_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "bypass_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "east_system",
+      "rune": 1,
+      "systemId": "WATER-03-030",
+      "branches": [
+        {
+          "stave": "main_reservoir",
+          "rune": 2,
+          "id": "ASSET-03-031",
+          "capacityLiters": 500000,
+          "levelPercent": 75
+        },
+        {
+          "stave": "reserve_reservoir",
+          "rune": 2,
+          "id": "ASSET-03-032",
+          "capacityLiters": 600000,
+          "levelPercent": 80
+        },
+        {
+          "stave": "supply_pipe",
+          "rune": 3,
+          "id": "ASSET-03-033",
+          "sourceId": "ASSET-03-031",
+          "destinationId": "ASSET-03-032",
+          "diameterMm": 200,
+          "branches": [
+            {
+              "stave": "inlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "outlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "isolation_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "bypass_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            }
+          ]
+        },
+        {
+          "stave": "distribution_pipe",
+          "rune": 3,
+          "id": "ASSET-03-038",
+          "sourceId": "ASSET-03-032",
+          "destinationId": "ASSET-03-031",
+          "diameterMm": 250,
+          "branches": [
+            {
+              "stave": "inlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "outlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "isolation_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "bypass_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "west_system",
+      "rune": 1,
+      "systemId": "WATER-04-043",
+      "branches": [
+        {
+          "stave": "main_reservoir",
+          "rune": 2,
+          "id": "ASSET-04-044",
+          "capacityLiters": 500000,
+          "levelPercent": 75
+        },
+        {
+          "stave": "reserve_reservoir",
+          "rune": 2,
+          "id": "ASSET-04-045",
+          "capacityLiters": 600000,
+          "levelPercent": 80
+        },
+        {
+          "stave": "balancing_reservoir",
+          "rune": 2,
+          "id": "ASSET-04-046",
+          "capacityLiters": 700000,
+          "levelPercent": 85
+        },
+        {
+          "stave": "service_reservoir",
+          "rune": 2,
+          "id": "ASSET-04-047",
+          "capacityLiters": 800000,
+          "levelPercent": 90
+        },
+        {
+          "stave": "supply_pipe",
+          "rune": 3,
+          "id": "ASSET-04-048",
+          "sourceId": "ASSET-04-044",
+          "destinationId": "ASSET-04-045",
+          "diameterMm": 200,
+          "branches": [
+            {
+              "stave": "inlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "outlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "isolation_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "bypass_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            }
+          ]
+        },
+        {
+          "stave": "distribution_pipe",
+          "rune": 3,
+          "id": "ASSET-04-053",
+          "sourceId": "ASSET-04-045",
+          "destinationId": "ASSET-04-046",
+          "diameterMm": 250,
+          "branches": [
+            {
+              "stave": "inlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "outlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "isolation_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "bypass_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            }
+          ]
+        },
+        {
+          "stave": "transfer_pipe",
+          "rune": 3,
+          "id": "ASSET-04-058",
+          "sourceId": "ASSET-04-046",
+          "destinationId": "ASSET-04-047",
+          "diameterMm": 300,
+          "branches": [
+            {
+              "stave": "inlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "outlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            }
+          ]
+        },
+        {
+          "stave": "return_pipe",
+          "rune": 3,
+          "id": "ASSET-04-061",
+          "sourceId": "ASSET-04-047",
+          "destinationId": "ASSET-04-044",
+          "diameterMm": 350,
+          "branches": [
+            {
+              "stave": "inlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            },
+            {
+              "stave": "outlet_valve",
+              "rune": 4,
+              "open": true,
+              "lastInspected": "2026-10-15"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

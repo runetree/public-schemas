@@ -1,0 +1,243 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "softwareDependencyGraph.rtj",
+    "uniqId": "245fb467-9ef8-4161-881e-f813a9c8058a",
+    "created": 1793452749780,
+    "modified": 1793452749780
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "softwareDependencyGraph_desc",
+      "uniqId": "79cb4510-6d73-41d2-a8dd-c9d3042603b9",
+      "created": 1793452749780,
+      "modified": 1793452749780
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "projectId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "version",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "direct",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "from",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "to",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "versionConstraint",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "optional",
+        "type": "bool",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "softwareDependencyGraph",
+        "fields": [
+          2
+        ],
+        "childIds": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": 2,
+        "name": "packages",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "id": 3,
+        "name": "dependencies",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "web_client",
+      "rune": 1,
+      "projectId": "PROJECT-01-001",
+      "branches": [
+        {
+          "stave": "http_client",
+          "rune": 2,
+          "name": "undici",
+          "version": "6.21.0",
+          "direct": true
+        },
+        {
+          "stave": "json_parser",
+          "rune": 2,
+          "name": "json5",
+          "version": "2.2.3",
+          "direct": false
+        },
+        {
+          "stave": "http_to_json",
+          "rune": 3,
+          "from": "http_client",
+          "to": "json_parser",
+          "versionConstraint": "^2.2.3",
+          "optional": false
+        },
+        {
+          "stave": "json_to_http",
+          "rune": 3,
+          "from": "json_parser",
+          "to": "http_client",
+          "versionConstraint": "^6.21.0",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "stave": "worker_service",
+      "rune": 1,
+      "projectId": "PROJECT-02-006",
+      "branches": [
+        {
+          "stave": "http_client",
+          "rune": 2,
+          "name": "undici",
+          "version": "6.21.0",
+          "direct": true
+        },
+        {
+          "stave": "json_parser",
+          "rune": 2,
+          "name": "json5",
+          "version": "2.2.3",
+          "direct": false
+        },
+        {
+          "stave": "retry_helper",
+          "rune": 2,
+          "name": "p-retry",
+          "version": "6.2.0",
+          "direct": false
+        },
+        {
+          "stave": "http_to_json",
+          "rune": 3,
+          "from": "http_client",
+          "to": "json_parser",
+          "versionConstraint": "^2.2.3",
+          "optional": false
+        },
+        {
+          "stave": "json_to_http",
+          "rune": 3,
+          "from": "json_parser",
+          "to": "retry_helper",
+          "versionConstraint": "^6.2.0",
+          "optional": false
+        }
+      ]
+    },
+    {
+      "stave": "admin_console",
+      "rune": 1,
+      "projectId": "PROJECT-03-012",
+      "branches": [
+        {
+          "stave": "http_client",
+          "rune": 2,
+          "name": "undici",
+          "version": "6.21.0",
+          "direct": true
+        },
+        {
+          "stave": "json_parser",
+          "rune": 2,
+          "name": "json5",
+          "version": "2.2.3",
+          "direct": false
+        },
+        {
+          "stave": "http_to_json",
+          "rune": 3,
+          "from": "http_client",
+          "to": "json_parser",
+          "versionConstraint": "^2.2.3",
+          "optional": false
+        },
+        {
+          "stave": "json_to_http",
+          "rune": 3,
+          "from": "json_parser",
+          "to": "http_client",
+          "versionConstraint": "^6.21.0",
+          "optional": false
+        },
+        {
+          "stave": "http_to_json_optional",
+          "rune": 3,
+          "from": "http_client",
+          "to": "json_parser",
+          "versionConstraint": "^2.2.3",
+          "optional": true
+        },
+        {
+          "stave": "json_to_http_optional",
+          "rune": 3,
+          "from": "json_parser",
+          "to": "http_client",
+          "versionConstraint": "^6.21.0",
+          "optional": true
+        }
+      ]
+    }
+  ]
+}

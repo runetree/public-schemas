@@ -1,0 +1,43 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "regression.rtj",
+    "uniqId": "123e4567-e89b-42d3-a456-426614174235",
+    "created": 1800000000000,
+    "modified": 1800000000000
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "regression_set",
+      "uniqId": "123e4567-e89b-42d3-a456-426614174236",
+      "created": 1800000000000,
+      "modified": 1800000000000
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "title",
+        "type": "str"
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "entry",
+        "fields": [
+          0,
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  "data": [
+    {
+      "rune": 1,
+      "stave": "entry",
+      "title": "x"
+    }
+  ]
+}

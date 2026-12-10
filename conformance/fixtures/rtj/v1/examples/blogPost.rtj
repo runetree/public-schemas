@@ -1,0 +1,379 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "blogPost.rtj",
+    "uniqId": "be58de0c-c039-4912-89e5-140ce465c053",
+    "created": 1793453088692,
+    "modified": 1793453088692
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "blogPost_desc",
+      "uniqId": "e023e783-d61b-4aea-b7b9-42735242ed5d",
+      "created": 1793453088691,
+      "modified": 1793453088691
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "title",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "author",
+        "type": "obj-str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "published",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "publishedAt",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "tags",
+        "type": "ary-str",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "type",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "text",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "source",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "alt",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 11,
+        "key": "author_2",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 12,
+        "key": "approved",
+        "type": "bool",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "blogPost",
+        "fields": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "childIds": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "id": 2,
+        "name": "content",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          7,
+          8
+        ]
+      },
+      {
+        "id": 3,
+        "name": "content_2",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          7,
+          9,
+          10
+        ]
+      },
+      {
+        "id": 4,
+        "name": "comments",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          8,
+          11,
+          12
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "launch_notes",
+      "rune": 1,
+      "title": "Launch Notes",
+      "author": {
+        "name": "Avery Morgan",
+        "email": "avery@journal.example"
+      },
+      "published": true,
+      "publishedAt": "2026-10-05T10:00:00Z",
+      "tags": [
+        "product-news",
+        "community"
+      ],
+      "branches": [
+        {
+          "stave": "introduction",
+          "rune": 2,
+          "type": "paragraph",
+          "text": "This launch explains what is changing and why it matters to readers."
+        },
+        {
+          "stave": "main_story",
+          "rune": 2,
+          "type": "paragraph",
+          "text": "The updated workspace brings documents, review notes, and shared tasks into one place."
+        },
+        {
+          "stave": "conclusion",
+          "rune": 2,
+          "type": "paragraph",
+          "text": "Readers can try the workflow and send feedback to the editorial team."
+        },
+        {
+          "stave": "hero_image",
+          "rune": 3,
+          "type": "image",
+          "source": "https://journal.example/images/launch_notes/hero_image.webp",
+          "alt": "Launch Notes overview illustration"
+        },
+        {
+          "stave": "detail_image",
+          "rune": 3,
+          "type": "image",
+          "source": "https://journal.example/images/launch_notes/detail_image.webp",
+          "alt": "Launch Notes overview illustration"
+        },
+        {
+          "stave": "overview_image",
+          "rune": 3,
+          "type": "image",
+          "source": "https://journal.example/images/launch_notes/overview_image.webp",
+          "alt": "Launch Notes overview illustration"
+        },
+        {
+          "stave": "footer_image",
+          "rune": 3,
+          "type": "image",
+          "source": "https://journal.example/images/launch_notes/footer_image.webp",
+          "alt": "Launch Notes overview illustration"
+        },
+        {
+          "stave": "reader_feedback",
+          "rune": 4,
+          "author_2": "Avery Morgan",
+          "text": "Thanks for the clear update. The new workflow will help our team.",
+          "approved": true
+        },
+        {
+          "stave": "editor_reply",
+          "rune": 4,
+          "author_2": "Riley Chen",
+          "text": "Thanks for the clear update. The new workflow will help our team.",
+          "approved": true
+        },
+        {
+          "stave": "followup_question",
+          "rune": 4,
+          "author_2": "Jordan Ellis",
+          "text": "Thanks for the clear update. The new workflow will help our team.",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "stave": "release_walkthrough",
+      "rune": 1,
+      "title": "Release Walkthrough",
+      "author": {
+        "name": "Avery Morgan",
+        "email": "avery@journal.example"
+      },
+      "published": true,
+      "publishedAt": "2026-10-05T10:00:00Z",
+      "tags": [
+        "product-news",
+        "community"
+      ],
+      "branches": [
+        {
+          "stave": "introduction",
+          "rune": 2,
+          "type": "paragraph",
+          "text": "This release walkthrough explains what is changing and why it matters to readers."
+        },
+        {
+          "stave": "main_story",
+          "rune": 2,
+          "type": "paragraph",
+          "text": "The updated workspace brings documents, review notes, and shared tasks into one place."
+        },
+        {
+          "stave": "conclusion",
+          "rune": 2,
+          "type": "paragraph",
+          "text": "Readers can try the workflow and send feedback to the editorial team."
+        },
+        {
+          "stave": "hero_image",
+          "rune": 3,
+          "type": "image",
+          "source": "https://journal.example/images/release_walkthrough/hero_image.webp",
+          "alt": "Release Walkthrough overview illustration"
+        },
+        {
+          "stave": "detail_image",
+          "rune": 3,
+          "type": "image",
+          "source": "https://journal.example/images/release_walkthrough/detail_image.webp",
+          "alt": "Release Walkthrough overview illustration"
+        },
+        {
+          "stave": "overview_image",
+          "rune": 3,
+          "type": "image",
+          "source": "https://journal.example/images/release_walkthrough/overview_image.webp",
+          "alt": "Release Walkthrough overview illustration"
+        },
+        {
+          "stave": "reader_feedback",
+          "rune": 4,
+          "author_2": "Avery Morgan",
+          "text": "Thanks for the clear update. The new workflow will help our team.",
+          "approved": true
+        },
+        {
+          "stave": "editor_reply",
+          "rune": 4,
+          "author_2": "Riley Chen",
+          "text": "Thanks for the clear update. The new workflow will help our team.",
+          "approved": true
+        }
+      ]
+    },
+    {
+      "stave": "community_update",
+      "rune": 1,
+      "title": "Community Update",
+      "author": {
+        "name": "Avery Morgan",
+        "email": "avery@journal.example"
+      },
+      "published": true,
+      "publishedAt": "2026-10-05T10:00:00Z",
+      "tags": [
+        "product-news",
+        "community"
+      ],
+      "branches": [
+        {
+          "stave": "introduction",
+          "rune": 2,
+          "type": "paragraph",
+          "text": "This community update explains what is changing and why it matters to readers."
+        },
+        {
+          "stave": "main_story",
+          "rune": 2,
+          "type": "paragraph",
+          "text": "The updated workspace brings documents, review notes, and shared tasks into one place."
+        },
+        {
+          "stave": "conclusion",
+          "rune": 2,
+          "type": "paragraph",
+          "text": "Readers can try the workflow and send feedback to the editorial team."
+        },
+        {
+          "stave": "next_steps",
+          "rune": 2,
+          "type": "paragraph",
+          "text": "Create a workspace, invite a colleague, and review the getting-started guide."
+        },
+        {
+          "stave": "hero_image",
+          "rune": 3,
+          "type": "image",
+          "source": "https://journal.example/images/community_update/hero_image.webp",
+          "alt": "Community Update overview illustration"
+        },
+        {
+          "stave": "detail_image",
+          "rune": 3,
+          "type": "image",
+          "source": "https://journal.example/images/community_update/detail_image.webp",
+          "alt": "Community Update overview illustration"
+        },
+        {
+          "stave": "reader_feedback",
+          "rune": 4,
+          "author_2": "Avery Morgan",
+          "text": "Thanks for the clear update. The new workflow will help our team.",
+          "approved": true
+        },
+        {
+          "stave": "editor_reply",
+          "rune": 4,
+          "author_2": "Riley Chen",
+          "text": "Thanks for the clear update. The new workflow will help our team.",
+          "approved": true
+        },
+        {
+          "stave": "followup_question",
+          "rune": 4,
+          "author_2": "Jordan Ellis",
+          "text": "Thanks for the clear update. The new workflow will help our team.",
+          "approved": true
+        },
+        {
+          "stave": "author_reply",
+          "rune": 4,
+          "author_2": "Quinn Patel",
+          "text": "Thanks for the clear update. The new workflow will help our team.",
+          "approved": true
+        }
+      ]
+    }
+  ]
+}

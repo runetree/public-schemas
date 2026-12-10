@@ -1,0 +1,519 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "gameCharacterRoster.rtj",
+    "uniqId": "2f4795d2-549f-4a66-8bb9-37a5439905d2",
+    "created": 1793453521486,
+    "modified": 1793453521486
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "gameCharacterRoster_desc",
+      "uniqId": "11f7a09f-6a40-4f04-9512-8044d3ddc729",
+      "created": 1793453521486,
+      "modified": 1793453521486
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "teamName",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "class",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "level",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 7,
+        "key": "stats",
+        "type": "obj-num",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "damage",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 9,
+        "key": "cooldownSeconds",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 10,
+        "key": "unlocked",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 11,
+        "key": "itemId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 12,
+        "key": "quantity",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "gameCharacterRoster",
+        "fields": [
+          2
+        ],
+        "childIds": [
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "name": "characters",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "childIds": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "name": "powers",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          4,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "id": 4,
+        "name": "inventory",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          11,
+          12
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "dawn_party",
+      "rune": 1,
+      "teamName": "Dawn Party",
+      "branches": [
+        {
+          "stave": "scout",
+          "rune": 2,
+          "id": "CHAR-01-002",
+          "name": "Scout",
+          "class": "Ranger",
+          "level": 8,
+          "stats": {
+            "health": 120,
+            "mana": 60,
+            "stamina": 90
+          },
+          "branches": [
+            {
+              "stave": "primary_power",
+              "rune": 3,
+              "name": "Focused Strike",
+              "damage": 15,
+              "cooldownSeconds": 3,
+              "unlocked": true
+            },
+            {
+              "stave": "secondary_power",
+              "rune": 3,
+              "name": "Guard Break",
+              "damage": 20,
+              "cooldownSeconds": 4,
+              "unlocked": true
+            },
+            {
+              "stave": "equipped_item",
+              "rune": 4,
+              "itemId": "ITEM-01-005",
+              "quantity": 1
+            },
+            {
+              "stave": "healing_item",
+              "rune": 4,
+              "itemId": "ITEM-01-006",
+              "quantity": 2
+            },
+            {
+              "stave": "quest_item",
+              "rune": 4,
+              "itemId": "ITEM-01-007",
+              "quantity": 3
+            },
+            {
+              "stave": "reserve_item",
+              "rune": 4,
+              "itemId": "ITEM-01-008",
+              "quantity": 4
+            }
+          ]
+        },
+        {
+          "stave": "guardian",
+          "rune": 2,
+          "id": "CHAR-01-009",
+          "name": "Guardian",
+          "class": "Guardian",
+          "level": 8,
+          "stats": {
+            "health": 120,
+            "mana": 60,
+            "stamina": 90
+          },
+          "branches": [
+            {
+              "stave": "primary_power",
+              "rune": 3,
+              "name": "Focused Strike",
+              "damage": 15,
+              "cooldownSeconds": 3,
+              "unlocked": true
+            },
+            {
+              "stave": "secondary_power",
+              "rune": 3,
+              "name": "Guard Break",
+              "damage": 20,
+              "cooldownSeconds": 4,
+              "unlocked": true
+            },
+            {
+              "stave": "support_power",
+              "rune": 3,
+              "name": "Healing Light",
+              "damage": 0,
+              "cooldownSeconds": 5,
+              "unlocked": true
+            },
+            {
+              "stave": "reserve_power",
+              "rune": 3,
+              "name": "Quick Retreat",
+              "damage": 0,
+              "cooldownSeconds": 6,
+              "unlocked": true
+            },
+            {
+              "stave": "equipped_item",
+              "rune": 4,
+              "itemId": "ITEM-01-014",
+              "quantity": 1
+            },
+            {
+              "stave": "healing_item",
+              "rune": 4,
+              "itemId": "ITEM-01-015",
+              "quantity": 2
+            },
+            {
+              "stave": "quest_item",
+              "rune": 4,
+              "itemId": "ITEM-01-016",
+              "quantity": 3
+            }
+          ]
+        },
+        {
+          "stave": "healer",
+          "rune": 2,
+          "id": "CHAR-01-017",
+          "name": "Healer",
+          "class": "Healer",
+          "level": 8,
+          "stats": {
+            "health": 120,
+            "mana": 60,
+            "stamina": 90
+          },
+          "branches": [
+            {
+              "stave": "primary_power",
+              "rune": 3,
+              "name": "Focused Strike",
+              "damage": 15,
+              "cooldownSeconds": 3,
+              "unlocked": true
+            },
+            {
+              "stave": "secondary_power",
+              "rune": 3,
+              "name": "Guard Break",
+              "damage": 20,
+              "cooldownSeconds": 4,
+              "unlocked": true
+            },
+            {
+              "stave": "equipped_item",
+              "rune": 4,
+              "itemId": "ITEM-01-020",
+              "quantity": 1
+            },
+            {
+              "stave": "healing_item",
+              "rune": 4,
+              "itemId": "ITEM-01-021",
+              "quantity": 2
+            },
+            {
+              "stave": "quest_item",
+              "rune": 4,
+              "itemId": "ITEM-01-022",
+              "quantity": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "dusk_party",
+      "rune": 1,
+      "teamName": "Dusk Party",
+      "branches": [
+        {
+          "stave": "scout",
+          "rune": 2,
+          "id": "CHAR-02-024",
+          "name": "Scout",
+          "class": "Ranger",
+          "level": 8,
+          "stats": {
+            "health": 120,
+            "mana": 60,
+            "stamina": 90
+          },
+          "branches": [
+            {
+              "stave": "primary_power",
+              "rune": 3,
+              "name": "Focused Strike",
+              "damage": 15,
+              "cooldownSeconds": 3,
+              "unlocked": true
+            },
+            {
+              "stave": "secondary_power",
+              "rune": 3,
+              "name": "Guard Break",
+              "damage": 20,
+              "cooldownSeconds": 4,
+              "unlocked": true
+            },
+            {
+              "stave": "equipped_item",
+              "rune": 4,
+              "itemId": "ITEM-02-027",
+              "quantity": 1
+            },
+            {
+              "stave": "healing_item",
+              "rune": 4,
+              "itemId": "ITEM-02-028",
+              "quantity": 2
+            },
+            {
+              "stave": "quest_item",
+              "rune": 4,
+              "itemId": "ITEM-02-029",
+              "quantity": 3
+            },
+            {
+              "stave": "reserve_item",
+              "rune": 4,
+              "itemId": "ITEM-02-030",
+              "quantity": 4
+            }
+          ]
+        },
+        {
+          "stave": "guardian",
+          "rune": 2,
+          "id": "CHAR-02-031",
+          "name": "Guardian",
+          "class": "Guardian",
+          "level": 8,
+          "stats": {
+            "health": 120,
+            "mana": 60,
+            "stamina": 90
+          },
+          "branches": [
+            {
+              "stave": "primary_power",
+              "rune": 3,
+              "name": "Focused Strike",
+              "damage": 15,
+              "cooldownSeconds": 3,
+              "unlocked": true
+            },
+            {
+              "stave": "secondary_power",
+              "rune": 3,
+              "name": "Guard Break",
+              "damage": 20,
+              "cooldownSeconds": 4,
+              "unlocked": true
+            },
+            {
+              "stave": "support_power",
+              "rune": 3,
+              "name": "Healing Light",
+              "damage": 0,
+              "cooldownSeconds": 5,
+              "unlocked": true
+            },
+            {
+              "stave": "equipped_item",
+              "rune": 4,
+              "itemId": "ITEM-02-035",
+              "quantity": 1
+            },
+            {
+              "stave": "healing_item",
+              "rune": 4,
+              "itemId": "ITEM-02-036",
+              "quantity": 2
+            },
+            {
+              "stave": "quest_item",
+              "rune": 4,
+              "itemId": "ITEM-02-037",
+              "quantity": 3
+            },
+            {
+              "stave": "reserve_item",
+              "rune": 4,
+              "itemId": "ITEM-02-038",
+              "quantity": 4
+            }
+          ]
+        },
+        {
+          "stave": "healer",
+          "rune": 2,
+          "id": "CHAR-02-039",
+          "name": "Healer",
+          "class": "Healer",
+          "level": 8,
+          "stats": {
+            "health": 120,
+            "mana": 60,
+            "stamina": 90
+          },
+          "branches": [
+            {
+              "stave": "primary_power",
+              "rune": 3,
+              "name": "Focused Strike",
+              "damage": 15,
+              "cooldownSeconds": 3,
+              "unlocked": true
+            },
+            {
+              "stave": "secondary_power",
+              "rune": 3,
+              "name": "Guard Break",
+              "damage": 20,
+              "cooldownSeconds": 4,
+              "unlocked": true
+            },
+            {
+              "stave": "support_power",
+              "rune": 3,
+              "name": "Healing Light",
+              "damage": 0,
+              "cooldownSeconds": 5,
+              "unlocked": true
+            },
+            {
+              "stave": "equipped_item",
+              "rune": 4,
+              "itemId": "ITEM-02-043",
+              "quantity": 1
+            },
+            {
+              "stave": "healing_item",
+              "rune": 4,
+              "itemId": "ITEM-02-044",
+              "quantity": 2
+            },
+            {
+              "stave": "quest_item",
+              "rune": 4,
+              "itemId": "ITEM-02-045",
+              "quantity": 3
+            },
+            {
+              "stave": "reserve_item",
+              "rune": 4,
+              "itemId": "ITEM-02-046",
+              "quantity": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

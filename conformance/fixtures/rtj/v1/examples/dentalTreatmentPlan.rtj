@@ -1,0 +1,580 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "dentalTreatmentPlan.rtj",
+    "uniqId": "10a31122-8198-439c-87f7-7436b4ca77e7",
+    "created": 1793452749800,
+    "modified": 1793452749800
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "dentalTreatmentPlan_desc",
+      "uniqId": "d5068363-2698-4a84-948e-a27bedb9f787",
+      "created": 1793452749800,
+      "modified": 1793452749800
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "planId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "patientId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "toothNumberingSystem",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "toothNumber",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 7,
+        "key": "description",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "completed",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "date",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "durationMinutes",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 11,
+        "key": "amount",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 12,
+        "key": "currency",
+        "type": "str",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "dentalTreatmentPlan",
+        "fields": [
+          2,
+          3,
+          4
+        ],
+        "childIds": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": 2,
+        "name": "procedures",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "childIds": [
+          3
+        ]
+      },
+      {
+        "id": 3,
+        "name": "appointment",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          9,
+          10
+        ]
+      },
+      {
+        "id": 4,
+        "name": "estimatedCost",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          11,
+          12
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "initial_plan",
+      "rune": 1,
+      "planId": "DENTAL-01-001",
+      "patientId": "PATIENT-01-001",
+      "toothNumberingSystem": "FDI",
+      "branches": [
+        {
+          "stave": "assessment",
+          "rune": 2,
+          "id": "PROC-01-002",
+          "toothNumber": 16,
+          "description": "Assessment",
+          "completed": true,
+          "branches": [
+            {
+              "stave": "initial_visit",
+              "rune": 3,
+              "date": "2026-10-05",
+              "durationMinutes": 30
+            },
+            {
+              "stave": "treatment_visit",
+              "rune": 3,
+              "date": "2026-10-06",
+              "durationMinutes": 45
+            }
+          ]
+        },
+        {
+          "stave": "restoration",
+          "rune": 2,
+          "id": "PROC-01-005",
+          "toothNumber": 26,
+          "description": "Restoration",
+          "completed": false,
+          "branches": [
+            {
+              "stave": "initial_visit",
+              "rune": 3,
+              "date": "2026-10-05",
+              "durationMinutes": 30
+            },
+            {
+              "stave": "treatment_visit",
+              "rune": 3,
+              "date": "2026-10-06",
+              "durationMinutes": 45
+            },
+            {
+              "stave": "followup_visit",
+              "rune": 3,
+              "date": "2026-10-07",
+              "durationMinutes": 60
+            },
+            {
+              "stave": "maintenance_visit",
+              "rune": 3,
+              "date": "2026-10-08",
+              "durationMinutes": 75
+            }
+          ]
+        },
+        {
+          "stave": "cleaning",
+          "rune": 2,
+          "id": "PROC-01-010",
+          "toothNumber": 36,
+          "description": "Cleaning",
+          "completed": false,
+          "branches": [
+            {
+              "stave": "initial_visit",
+              "rune": 3,
+              "date": "2026-10-05",
+              "durationMinutes": 30
+            },
+            {
+              "stave": "treatment_visit",
+              "rune": 3,
+              "date": "2026-10-06",
+              "durationMinutes": 45
+            },
+            {
+              "stave": "followup_visit",
+              "rune": 3,
+              "date": "2026-10-07",
+              "durationMinutes": 60
+            }
+          ]
+        },
+        {
+          "stave": "review",
+          "rune": 2,
+          "id": "PROC-01-014",
+          "toothNumber": 46,
+          "description": "Review",
+          "completed": false,
+          "branches": [
+            {
+              "stave": "initial_visit",
+              "rune": 3,
+              "date": "2026-10-05",
+              "durationMinutes": 30
+            },
+            {
+              "stave": "treatment_visit",
+              "rune": 3,
+              "date": "2026-10-06",
+              "durationMinutes": 45
+            },
+            {
+              "stave": "followup_visit",
+              "rune": 3,
+              "date": "2026-10-07",
+              "durationMinutes": 60
+            }
+          ]
+        },
+        {
+          "stave": "base_estimate",
+          "rune": 4,
+          "amount": 150,
+          "currency": "USD"
+        },
+        {
+          "stave": "revised_estimate",
+          "rune": 4,
+          "amount": 200,
+          "currency": "USD"
+        },
+        {
+          "stave": "final_estimate",
+          "rune": 4,
+          "amount": 250,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "stave": "followup_plan",
+      "rune": 1,
+      "planId": "DENTAL-02-021",
+      "patientId": "PATIENT-02-021",
+      "toothNumberingSystem": "FDI",
+      "branches": [
+        {
+          "stave": "assessment",
+          "rune": 2,
+          "id": "PROC-02-022",
+          "toothNumber": 16,
+          "description": "Assessment",
+          "completed": true,
+          "branches": [
+            {
+              "stave": "initial_visit",
+              "rune": 3,
+              "date": "2026-10-05",
+              "durationMinutes": 30
+            },
+            {
+              "stave": "treatment_visit",
+              "rune": 3,
+              "date": "2026-10-06",
+              "durationMinutes": 45
+            },
+            {
+              "stave": "followup_visit",
+              "rune": 3,
+              "date": "2026-10-07",
+              "durationMinutes": 60
+            },
+            {
+              "stave": "maintenance_visit",
+              "rune": 3,
+              "date": "2026-10-08",
+              "durationMinutes": 75
+            }
+          ]
+        },
+        {
+          "stave": "restoration",
+          "rune": 2,
+          "id": "PROC-02-027",
+          "toothNumber": 26,
+          "description": "Restoration",
+          "completed": false,
+          "branches": [
+            {
+              "stave": "initial_visit",
+              "rune": 3,
+              "date": "2026-10-05",
+              "durationMinutes": 30
+            },
+            {
+              "stave": "treatment_visit",
+              "rune": 3,
+              "date": "2026-10-06",
+              "durationMinutes": 45
+            }
+          ]
+        },
+        {
+          "stave": "cleaning",
+          "rune": 2,
+          "id": "PROC-02-030",
+          "toothNumber": 36,
+          "description": "Cleaning",
+          "completed": false,
+          "branches": [
+            {
+              "stave": "initial_visit",
+              "rune": 3,
+              "date": "2026-10-05",
+              "durationMinutes": 30
+            },
+            {
+              "stave": "treatment_visit",
+              "rune": 3,
+              "date": "2026-10-06",
+              "durationMinutes": 45
+            },
+            {
+              "stave": "followup_visit",
+              "rune": 3,
+              "date": "2026-10-07",
+              "durationMinutes": 60
+            },
+            {
+              "stave": "maintenance_visit",
+              "rune": 3,
+              "date": "2026-10-08",
+              "durationMinutes": 75
+            }
+          ]
+        },
+        {
+          "stave": "review",
+          "rune": 2,
+          "id": "PROC-02-035",
+          "toothNumber": 46,
+          "description": "Review",
+          "completed": false,
+          "branches": [
+            {
+              "stave": "initial_visit",
+              "rune": 3,
+              "date": "2026-10-05",
+              "durationMinutes": 30
+            },
+            {
+              "stave": "treatment_visit",
+              "rune": 3,
+              "date": "2026-10-06",
+              "durationMinutes": 45
+            },
+            {
+              "stave": "followup_visit",
+              "rune": 3,
+              "date": "2026-10-07",
+              "durationMinutes": 60
+            },
+            {
+              "stave": "maintenance_visit",
+              "rune": 3,
+              "date": "2026-10-08",
+              "durationMinutes": 75
+            }
+          ]
+        },
+        {
+          "stave": "base_estimate",
+          "rune": 4,
+          "amount": 150,
+          "currency": "USD"
+        },
+        {
+          "stave": "revised_estimate",
+          "rune": 4,
+          "amount": 200,
+          "currency": "USD"
+        },
+        {
+          "stave": "final_estimate",
+          "rune": 4,
+          "amount": 250,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "stave": "maintenance_plan",
+      "rune": 1,
+      "planId": "DENTAL-03-043",
+      "patientId": "PATIENT-03-043",
+      "toothNumberingSystem": "FDI",
+      "branches": [
+        {
+          "stave": "assessment",
+          "rune": 2,
+          "id": "PROC-03-044",
+          "toothNumber": 16,
+          "description": "Assessment",
+          "completed": true,
+          "branches": [
+            {
+              "stave": "initial_visit",
+              "rune": 3,
+              "date": "2026-10-05",
+              "durationMinutes": 30
+            },
+            {
+              "stave": "treatment_visit",
+              "rune": 3,
+              "date": "2026-10-06",
+              "durationMinutes": 45
+            }
+          ]
+        },
+        {
+          "stave": "restoration",
+          "rune": 2,
+          "id": "PROC-03-047",
+          "toothNumber": 26,
+          "description": "Restoration",
+          "completed": false,
+          "branches": [
+            {
+              "stave": "initial_visit",
+              "rune": 3,
+              "date": "2026-10-05",
+              "durationMinutes": 30
+            },
+            {
+              "stave": "treatment_visit",
+              "rune": 3,
+              "date": "2026-10-06",
+              "durationMinutes": 45
+            },
+            {
+              "stave": "followup_visit",
+              "rune": 3,
+              "date": "2026-10-07",
+              "durationMinutes": 60
+            },
+            {
+              "stave": "maintenance_visit",
+              "rune": 3,
+              "date": "2026-10-08",
+              "durationMinutes": 75
+            }
+          ]
+        },
+        {
+          "stave": "cleaning",
+          "rune": 2,
+          "id": "PROC-03-052",
+          "toothNumber": 36,
+          "description": "Cleaning",
+          "completed": false,
+          "branches": [
+            {
+              "stave": "initial_visit",
+              "rune": 3,
+              "date": "2026-10-05",
+              "durationMinutes": 30
+            },
+            {
+              "stave": "treatment_visit",
+              "rune": 3,
+              "date": "2026-10-06",
+              "durationMinutes": 45
+            }
+          ]
+        },
+        {
+          "stave": "review",
+          "rune": 2,
+          "id": "PROC-03-055",
+          "toothNumber": 46,
+          "description": "Review",
+          "completed": false,
+          "branches": [
+            {
+              "stave": "initial_visit",
+              "rune": 3,
+              "date": "2026-10-05",
+              "durationMinutes": 30
+            },
+            {
+              "stave": "treatment_visit",
+              "rune": 3,
+              "date": "2026-10-06",
+              "durationMinutes": 45
+            },
+            {
+              "stave": "followup_visit",
+              "rune": 3,
+              "date": "2026-10-07",
+              "durationMinutes": 60
+            },
+            {
+              "stave": "maintenance_visit",
+              "rune": 3,
+              "date": "2026-10-08",
+              "durationMinutes": 75
+            }
+          ]
+        },
+        {
+          "stave": "base_estimate",
+          "rune": 4,
+          "amount": 150,
+          "currency": "USD"
+        },
+        {
+          "stave": "revised_estimate",
+          "rune": 4,
+          "amount": 200,
+          "currency": "USD"
+        },
+        {
+          "stave": "final_estimate",
+          "rune": 4,
+          "amount": 250,
+          "currency": "USD"
+        }
+      ]
+    }
+  ]
+}

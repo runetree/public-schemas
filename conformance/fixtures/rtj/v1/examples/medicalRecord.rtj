@@ -1,0 +1,273 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "medicalRecord.rtj",
+    "uniqId": "747c3d9a-2b7f-48ef-850b-e2abdcc4eccd",
+    "created": 1793453088709,
+    "modified": 1793453088709
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "medicalRecord_desc",
+      "uniqId": "da8a73d2-e111-4be5-b335-6af5c1bd1235",
+      "created": 1793453088709,
+      "modified": 1793453088709
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "recordId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "patient",
+        "type": "obj-str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "substance",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "reaction",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "date",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "clinician",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "vitals",
+        "type": "obj-num",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "followUpRequired",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 11,
+        "key": "notes",
+        "type": "str",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "medicalRecord",
+        "fields": [
+          2,
+          3
+        ],
+        "childIds": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": 2,
+        "name": "allergies",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          4,
+          5
+        ]
+      },
+      {
+        "id": 3,
+        "name": "encounters",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "primary_record",
+      "rune": 1,
+      "recordId": "RECORD-01-001",
+      "patient": {
+        "id": "DEMO-PATIENT-204",
+        "name": "Jordan Ellis",
+        "birthDate": "1988-06-14"
+      },
+      "branches": [
+        {
+          "stave": "primary_allergy",
+          "rune": 2,
+          "substance": "penicillin",
+          "reaction": "rash"
+        },
+        {
+          "stave": "secondary_allergy",
+          "rune": 2,
+          "substance": "latex",
+          "reaction": "contact dermatitis"
+        },
+        {
+          "stave": "initial_encounter",
+          "rune": 3,
+          "id": "VISIT-01-004",
+          "date": "2026-10-05",
+          "clinician": "Dr. Avery Morgan",
+          "vitals": {
+            "temperatureC": 36.8,
+            "heartRateBpm": 72,
+            "systolicMmHg": 118,
+            "diastolicMmHg": 76
+          },
+          "followUpRequired": true,
+          "notes": "Routine review documented; follow-up arranged when indicated."
+        },
+        {
+          "stave": "followup_encounter",
+          "rune": 3,
+          "id": "VISIT-01-005",
+          "date": "2026-10-06",
+          "clinician": "Dr. Avery Morgan",
+          "vitals": {
+            "temperatureC": 36.8,
+            "heartRateBpm": 72,
+            "systolicMmHg": 118,
+            "diastolicMmHg": 76
+          },
+          "followUpRequired": false,
+          "notes": "Routine review documented; follow-up arranged when indicated."
+        },
+        {
+          "stave": "review_encounter",
+          "rune": 3,
+          "id": "VISIT-01-006",
+          "date": "2026-10-07",
+          "clinician": "Dr. Avery Morgan",
+          "vitals": {
+            "temperatureC": 36.8,
+            "heartRateBpm": 72,
+            "systolicMmHg": 118,
+            "diastolicMmHg": 76
+          },
+          "followUpRequired": false,
+          "notes": "Routine review documented; follow-up arranged when indicated."
+        }
+      ]
+    },
+    {
+      "stave": "referral_record",
+      "rune": 1,
+      "recordId": "RECORD-02-007",
+      "patient": {
+        "id": "DEMO-PATIENT-204",
+        "name": "Jordan Ellis",
+        "birthDate": "1988-06-14"
+      },
+      "branches": [
+        {
+          "stave": "primary_allergy",
+          "rune": 2,
+          "substance": "penicillin",
+          "reaction": "rash"
+        },
+        {
+          "stave": "secondary_allergy",
+          "rune": 2,
+          "substance": "latex",
+          "reaction": "contact dermatitis"
+        },
+        {
+          "stave": "additional_allergy",
+          "rune": 2,
+          "substance": "pollen",
+          "reaction": "sneezing"
+        },
+        {
+          "stave": "historical_allergy",
+          "rune": 2,
+          "substance": "peanuts",
+          "reaction": "hives"
+        },
+        {
+          "stave": "initial_encounter",
+          "rune": 3,
+          "id": "VISIT-02-012",
+          "date": "2026-10-05",
+          "clinician": "Dr. Avery Morgan",
+          "vitals": {
+            "temperatureC": 36.8,
+            "heartRateBpm": 72,
+            "systolicMmHg": 118,
+            "diastolicMmHg": 76
+          },
+          "followUpRequired": true,
+          "notes": "Routine review documented; follow-up arranged when indicated."
+        },
+        {
+          "stave": "followup_encounter",
+          "rune": 3,
+          "id": "VISIT-02-013",
+          "date": "2026-10-06",
+          "clinician": "Dr. Avery Morgan",
+          "vitals": {
+            "temperatureC": 36.8,
+            "heartRateBpm": 72,
+            "systolicMmHg": 118,
+            "diastolicMmHg": 76
+          },
+          "followUpRequired": false,
+          "notes": "Routine review documented; follow-up arranged when indicated."
+        },
+        {
+          "stave": "review_encounter",
+          "rune": 3,
+          "id": "VISIT-02-014",
+          "date": "2026-10-07",
+          "clinician": "Dr. Avery Morgan",
+          "vitals": {
+            "temperatureC": 36.8,
+            "heartRateBpm": 72,
+            "systolicMmHg": 118,
+            "diastolicMmHg": 76
+          },
+          "followUpRequired": false,
+          "notes": "Routine review documented; follow-up arranged when indicated."
+        }
+      ]
+    }
+  ]
+}

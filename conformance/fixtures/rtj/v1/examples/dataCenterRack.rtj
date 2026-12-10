@@ -1,0 +1,422 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "dataCenterRack.rtj",
+    "uniqId": "b9c8084d-0715-482c-a4de-3d27fd3bc054",
+    "created": 1793452749792,
+    "modified": 1793452749792
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "dataCenterRack_desc",
+      "uniqId": "01e8d015-e18f-44fd-9fec-d19bccc247db",
+      "created": 1793452749792,
+      "modified": 1793452749792
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "rackId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "room",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "row",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 5,
+        "key": "capacityUnits",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 6,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "startUnit",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 8,
+        "key": "heightUnits",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 9,
+        "key": "ratedWatts",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 10,
+        "key": "redundantSupplies",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 11,
+        "key": "cooling",
+        "type": "obj-num",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "dataCenterRack",
+        "fields": [
+          2,
+          5,
+          11
+        ],
+        "childIds": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": 2,
+        "name": "location",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "name": "devices",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          6,
+          7,
+          8
+        ],
+        "childIds": [
+          4
+        ]
+      },
+      {
+        "id": 4,
+        "name": "power",
+        "parentIds": [
+          3
+        ],
+        "fields": [
+          9,
+          10
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "compute_rack",
+      "rune": 1,
+      "rackId": "RACK-01-001",
+      "capacityUnits": 42,
+      "cooling": {
+        "inletC": 22,
+        "outletC": 30,
+        "airflowCfm": 650
+      },
+      "branches": [
+        {
+          "stave": "primary_location",
+          "rune": 2,
+          "room": "Compute Hall A",
+          "row": 1
+        },
+        {
+          "stave": "alternate_location",
+          "rune": 2,
+          "room": "Recovery Hall B",
+          "row": 2
+        },
+        {
+          "stave": "gateway_server",
+          "rune": 3,
+          "id": "DEVICE-01-004",
+          "startUnit": 1,
+          "heightUnits": 2,
+          "branches": [
+            {
+              "stave": "primary_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            },
+            {
+              "stave": "secondary_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            },
+            {
+              "stave": "reserve_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            }
+          ]
+        },
+        {
+          "stave": "application_server",
+          "rune": 3,
+          "id": "DEVICE-01-008",
+          "startUnit": 5,
+          "heightUnits": 2,
+          "branches": [
+            {
+              "stave": "primary_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            },
+            {
+              "stave": "secondary_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            },
+            {
+              "stave": "reserve_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            },
+            {
+              "stave": "auxiliary_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            }
+          ]
+        },
+        {
+          "stave": "database_server",
+          "rune": 3,
+          "id": "DEVICE-01-013",
+          "startUnit": 9,
+          "heightUnits": 2,
+          "branches": [
+            {
+              "stave": "primary_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            },
+            {
+              "stave": "secondary_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            },
+            {
+              "stave": "reserve_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            },
+            {
+              "stave": "auxiliary_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            }
+          ]
+        },
+        {
+          "stave": "backup_server",
+          "rune": 3,
+          "id": "DEVICE-01-018",
+          "startUnit": 13,
+          "heightUnits": 2,
+          "branches": [
+            {
+              "stave": "primary_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            },
+            {
+              "stave": "secondary_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            },
+            {
+              "stave": "reserve_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "storage_rack",
+      "rune": 1,
+      "rackId": "RACK-02-022",
+      "capacityUnits": 42,
+      "cooling": {
+        "inletC": 22,
+        "outletC": 30,
+        "airflowCfm": 650
+      },
+      "branches": [
+        {
+          "stave": "primary_location",
+          "rune": 2,
+          "room": "Compute Hall A",
+          "row": 1
+        },
+        {
+          "stave": "alternate_location",
+          "rune": 2,
+          "room": "Recovery Hall B",
+          "row": 2
+        },
+        {
+          "stave": "gateway_server",
+          "rune": 3,
+          "id": "DEVICE-02-025",
+          "startUnit": 1,
+          "heightUnits": 2,
+          "branches": [
+            {
+              "stave": "primary_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            },
+            {
+              "stave": "secondary_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            },
+            {
+              "stave": "reserve_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            }
+          ]
+        },
+        {
+          "stave": "application_server",
+          "rune": 3,
+          "id": "DEVICE-02-029",
+          "startUnit": 5,
+          "heightUnits": 2,
+          "branches": [
+            {
+              "stave": "primary_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            },
+            {
+              "stave": "secondary_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            }
+          ]
+        },
+        {
+          "stave": "database_server",
+          "rune": 3,
+          "id": "DEVICE-02-032",
+          "startUnit": 9,
+          "heightUnits": 2,
+          "branches": [
+            {
+              "stave": "primary_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            },
+            {
+              "stave": "secondary_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            },
+            {
+              "stave": "reserve_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            }
+          ]
+        },
+        {
+          "stave": "backup_server",
+          "rune": 3,
+          "id": "DEVICE-02-036",
+          "startUnit": 13,
+          "heightUnits": 2,
+          "branches": [
+            {
+              "stave": "primary_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            },
+            {
+              "stave": "secondary_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            },
+            {
+              "stave": "reserve_supply",
+              "rune": 4,
+              "ratedWatts": 500,
+              "redundantSupplies": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

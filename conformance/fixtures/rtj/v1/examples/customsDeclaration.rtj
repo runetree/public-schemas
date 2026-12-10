@@ -1,0 +1,368 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "customsDeclaration.rtj",
+    "uniqId": "4585ed16-403c-4f00-9887-03db86c3d4ff",
+    "created": 1793453088751,
+    "modified": 1793453088751
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "customsDeclaration_desc",
+      "uniqId": "e668623f-cd7c-4688-9362-66024f9eed8e",
+      "created": 1793453088751,
+      "modified": 1793453088751
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "declarationId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "importer",
+        "type": "obj-str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "description",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "classificationCode",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "quantity",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 7,
+        "key": "amount",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 8,
+        "key": "currency",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "restricted",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "inspection",
+        "type": "obj-bool",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "customsDeclaration",
+        "fields": [
+          2,
+          3,
+          10
+        ],
+        "childIds": [
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "name": "goods",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          4,
+          5,
+          6,
+          9
+        ],
+        "childIds": [
+          3
+        ]
+      },
+      {
+        "id": 3,
+        "name": "declaredValue",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          7,
+          8
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "inbound_declaration",
+      "rune": 1,
+      "declarationId": "DECL-01-001",
+      "importer": {
+        "name": "Cedarworks Supply",
+        "country": "US",
+        "taxId": "DEMO-IMPORT-204"
+      },
+      "inspection": {
+        "documentsChecked": true,
+        "physicalExamRequired": false
+      },
+      "branches": [
+        {
+          "stave": "main_consignment",
+          "rune": 2,
+          "description": "Main Consignment",
+          "classificationCode": "8205.59",
+          "quantity": 20,
+          "restricted": false,
+          "branches": [
+            {
+              "stave": "invoice_value",
+              "rune": 3,
+              "amount": 500,
+              "currency": "USD"
+            },
+            {
+              "stave": "insurance_value",
+              "rune": 3,
+              "amount": 600,
+              "currency": "USD"
+            },
+            {
+              "stave": "freight_value",
+              "rune": 3,
+              "amount": 700,
+              "currency": "USD"
+            },
+            {
+              "stave": "assessed_value",
+              "rune": 3,
+              "amount": 800,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "stave": "spare_parts",
+          "rune": 2,
+          "description": "Spare Parts",
+          "classificationCode": "8205.59",
+          "quantity": 30,
+          "restricted": false,
+          "branches": [
+            {
+              "stave": "invoice_value",
+              "rune": 3,
+              "amount": 500,
+              "currency": "USD"
+            },
+            {
+              "stave": "insurance_value",
+              "rune": 3,
+              "amount": 600,
+              "currency": "USD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "outbound_declaration",
+      "rune": 1,
+      "declarationId": "DECL-02-010",
+      "importer": {
+        "name": "Cedarworks Supply",
+        "country": "US",
+        "taxId": "DEMO-IMPORT-204"
+      },
+      "inspection": {
+        "documentsChecked": true,
+        "physicalExamRequired": false
+      },
+      "branches": [
+        {
+          "stave": "main_consignment",
+          "rune": 2,
+          "description": "Main Consignment",
+          "classificationCode": "8205.59",
+          "quantity": 20,
+          "restricted": false,
+          "branches": [
+            {
+              "stave": "invoice_value",
+              "rune": 3,
+              "amount": 500,
+              "currency": "USD"
+            },
+            {
+              "stave": "insurance_value",
+              "rune": 3,
+              "amount": 600,
+              "currency": "USD"
+            },
+            {
+              "stave": "freight_value",
+              "rune": 3,
+              "amount": 700,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "stave": "spare_parts",
+          "rune": 2,
+          "description": "Spare Parts",
+          "classificationCode": "8205.59",
+          "quantity": 30,
+          "restricted": false,
+          "branches": [
+            {
+              "stave": "invoice_value",
+              "rune": 3,
+              "amount": 500,
+              "currency": "USD"
+            },
+            {
+              "stave": "insurance_value",
+              "rune": 3,
+              "amount": 600,
+              "currency": "USD"
+            },
+            {
+              "stave": "freight_value",
+              "rune": 3,
+              "amount": 700,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "stave": "sample_goods",
+          "rune": 2,
+          "description": "Sample Goods",
+          "classificationCode": "8205.59",
+          "quantity": 40,
+          "restricted": false,
+          "branches": [
+            {
+              "stave": "invoice_value",
+              "rune": 3,
+              "amount": 500,
+              "currency": "USD"
+            },
+            {
+              "stave": "insurance_value",
+              "rune": 3,
+              "amount": 600,
+              "currency": "USD"
+            },
+            {
+              "stave": "freight_value",
+              "rune": 3,
+              "amount": 700,
+              "currency": "USD"
+            },
+            {
+              "stave": "assessed_value",
+              "rune": 3,
+              "amount": 800,
+              "currency": "USD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "transit_declaration",
+      "rune": 1,
+      "declarationId": "DECL-03-024",
+      "importer": {
+        "name": "Cedarworks Supply",
+        "country": "US",
+        "taxId": "DEMO-IMPORT-204"
+      },
+      "inspection": {
+        "documentsChecked": true,
+        "physicalExamRequired": false
+      },
+      "branches": [
+        {
+          "stave": "main_consignment",
+          "rune": 2,
+          "description": "Main Consignment",
+          "classificationCode": "8205.59",
+          "quantity": 20,
+          "restricted": false,
+          "branches": [
+            {
+              "stave": "invoice_value",
+              "rune": 3,
+              "amount": 500,
+              "currency": "USD"
+            },
+            {
+              "stave": "insurance_value",
+              "rune": 3,
+              "amount": 600,
+              "currency": "USD"
+            },
+            {
+              "stave": "freight_value",
+              "rune": 3,
+              "amount": 700,
+              "currency": "USD"
+            }
+          ]
+        },
+        {
+          "stave": "spare_parts",
+          "rune": 2,
+          "description": "Spare Parts",
+          "classificationCode": "8205.59",
+          "quantity": 30,
+          "restricted": false,
+          "branches": [
+            {
+              "stave": "invoice_value",
+              "rune": 3,
+              "amount": 500,
+              "currency": "USD"
+            },
+            {
+              "stave": "insurance_value",
+              "rune": 3,
+              "amount": 600,
+              "currency": "USD"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

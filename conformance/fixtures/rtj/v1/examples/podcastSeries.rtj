@@ -1,0 +1,422 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "podcastSeries.rtj",
+    "uniqId": "23bd7110-5fd5-4f72-95ff-699cc9ba1e9b",
+    "created": 1793453088736,
+    "modified": 1793453088736
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "podcastSeries_desc",
+      "uniqId": "61ff2d3f-9ac0-47f6-9d9f-77c57df41352",
+      "created": 1793453088736,
+      "modified": 1793453088736
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "seriesId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "title",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "hosts",
+        "type": "ary-str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "durationSeconds",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 7,
+        "key": "explicit",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "startSeconds",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "podcastSeries",
+        "fields": [
+          2,
+          3,
+          4
+        ],
+        "childIds": [
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "name": "episodes",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "childIds": [
+          3
+        ]
+      },
+      {
+        "id": 3,
+        "name": "chapters",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          3,
+          8
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "design_series",
+      "rune": 1,
+      "seriesId": "SERIES-01-001",
+      "title": "Design Series",
+      "hosts": [
+        "Avery Morgan",
+        "Riley Chen"
+      ],
+      "branches": [
+        {
+          "stave": "opening_episode",
+          "rune": 2,
+          "id": "EPISODE-01-002",
+          "title": "Opening Episode",
+          "durationSeconds": 1800,
+          "explicit": false,
+          "branches": [
+            {
+              "stave": "introduction",
+              "rune": 3,
+              "title": "Introduction",
+              "startSeconds": 0
+            },
+            {
+              "stave": "main_discussion",
+              "rune": 3,
+              "title": "Main Discussion",
+              "startSeconds": 300
+            },
+            {
+              "stave": "listener_questions",
+              "rune": 3,
+              "title": "Listener Questions",
+              "startSeconds": 600
+            }
+          ]
+        },
+        {
+          "stave": "interview_episode",
+          "rune": 2,
+          "id": "EPISODE-01-006",
+          "title": "Interview Episode",
+          "durationSeconds": 1800,
+          "explicit": false,
+          "branches": [
+            {
+              "stave": "introduction",
+              "rune": 3,
+              "title": "Introduction",
+              "startSeconds": 0
+            },
+            {
+              "stave": "main_discussion",
+              "rune": 3,
+              "title": "Main Discussion",
+              "startSeconds": 300
+            }
+          ]
+        },
+        {
+          "stave": "field_episode",
+          "rune": 2,
+          "id": "EPISODE-01-009",
+          "title": "Field Episode",
+          "durationSeconds": 1800,
+          "explicit": false,
+          "branches": [
+            {
+              "stave": "introduction",
+              "rune": 3,
+              "title": "Introduction",
+              "startSeconds": 0
+            },
+            {
+              "stave": "main_discussion",
+              "rune": 3,
+              "title": "Main Discussion",
+              "startSeconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "science_series",
+      "rune": 1,
+      "seriesId": "SERIES-02-012",
+      "title": "Science Series",
+      "hosts": [
+        "Avery Morgan",
+        "Riley Chen"
+      ],
+      "branches": [
+        {
+          "stave": "opening_episode",
+          "rune": 2,
+          "id": "EPISODE-02-013",
+          "title": "Opening Episode",
+          "durationSeconds": 1800,
+          "explicit": false,
+          "branches": [
+            {
+              "stave": "introduction",
+              "rune": 3,
+              "title": "Introduction",
+              "startSeconds": 0
+            },
+            {
+              "stave": "main_discussion",
+              "rune": 3,
+              "title": "Main Discussion",
+              "startSeconds": 300
+            }
+          ]
+        },
+        {
+          "stave": "interview_episode",
+          "rune": 2,
+          "id": "EPISODE-02-016",
+          "title": "Interview Episode",
+          "durationSeconds": 1800,
+          "explicit": false,
+          "branches": [
+            {
+              "stave": "introduction",
+              "rune": 3,
+              "title": "Introduction",
+              "startSeconds": 0
+            },
+            {
+              "stave": "main_discussion",
+              "rune": 3,
+              "title": "Main Discussion",
+              "startSeconds": 300
+            },
+            {
+              "stave": "listener_questions",
+              "rune": 3,
+              "title": "Listener Questions",
+              "startSeconds": 600
+            },
+            {
+              "stave": "closing_remarks",
+              "rune": 3,
+              "title": "Closing Remarks",
+              "startSeconds": 900
+            }
+          ]
+        },
+        {
+          "stave": "field_episode",
+          "rune": 2,
+          "id": "EPISODE-02-021",
+          "title": "Field Episode",
+          "durationSeconds": 1800,
+          "explicit": false,
+          "branches": [
+            {
+              "stave": "introduction",
+              "rune": 3,
+              "title": "Introduction",
+              "startSeconds": 0
+            },
+            {
+              "stave": "main_discussion",
+              "rune": 3,
+              "title": "Main Discussion",
+              "startSeconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "community_series",
+      "rune": 1,
+      "seriesId": "SERIES-03-024",
+      "title": "Community Series",
+      "hosts": [
+        "Avery Morgan",
+        "Riley Chen"
+      ],
+      "branches": [
+        {
+          "stave": "opening_episode",
+          "rune": 2,
+          "id": "EPISODE-03-025",
+          "title": "Opening Episode",
+          "durationSeconds": 1800,
+          "explicit": false,
+          "branches": [
+            {
+              "stave": "introduction",
+              "rune": 3,
+              "title": "Introduction",
+              "startSeconds": 0
+            },
+            {
+              "stave": "main_discussion",
+              "rune": 3,
+              "title": "Main Discussion",
+              "startSeconds": 300
+            },
+            {
+              "stave": "listener_questions",
+              "rune": 3,
+              "title": "Listener Questions",
+              "startSeconds": 600
+            },
+            {
+              "stave": "closing_remarks",
+              "rune": 3,
+              "title": "Closing Remarks",
+              "startSeconds": 900
+            }
+          ]
+        },
+        {
+          "stave": "interview_episode",
+          "rune": 2,
+          "id": "EPISODE-03-030",
+          "title": "Interview Episode",
+          "durationSeconds": 1800,
+          "explicit": false,
+          "branches": [
+            {
+              "stave": "introduction",
+              "rune": 3,
+              "title": "Introduction",
+              "startSeconds": 0
+            },
+            {
+              "stave": "main_discussion",
+              "rune": 3,
+              "title": "Main Discussion",
+              "startSeconds": 300
+            },
+            {
+              "stave": "listener_questions",
+              "rune": 3,
+              "title": "Listener Questions",
+              "startSeconds": 600
+            },
+            {
+              "stave": "closing_remarks",
+              "rune": 3,
+              "title": "Closing Remarks",
+              "startSeconds": 900
+            }
+          ]
+        },
+        {
+          "stave": "field_episode",
+          "rune": 2,
+          "id": "EPISODE-03-035",
+          "title": "Field Episode",
+          "durationSeconds": 1800,
+          "explicit": false,
+          "branches": [
+            {
+              "stave": "introduction",
+              "rune": 3,
+              "title": "Introduction",
+              "startSeconds": 0
+            },
+            {
+              "stave": "main_discussion",
+              "rune": 3,
+              "title": "Main Discussion",
+              "startSeconds": 300
+            },
+            {
+              "stave": "listener_questions",
+              "rune": 3,
+              "title": "Listener Questions",
+              "startSeconds": 600
+            },
+            {
+              "stave": "closing_remarks",
+              "rune": 3,
+              "title": "Closing Remarks",
+              "startSeconds": 900
+            }
+          ]
+        },
+        {
+          "stave": "roundup_episode",
+          "rune": 2,
+          "id": "EPISODE-03-040",
+          "title": "Roundup Episode",
+          "durationSeconds": 1800,
+          "explicit": false,
+          "branches": [
+            {
+              "stave": "introduction",
+              "rune": 3,
+              "title": "Introduction",
+              "startSeconds": 0
+            },
+            {
+              "stave": "main_discussion",
+              "rune": 3,
+              "title": "Main Discussion",
+              "startSeconds": 300
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

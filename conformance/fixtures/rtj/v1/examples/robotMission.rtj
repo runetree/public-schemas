@@ -1,0 +1,581 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "robotMission.rtj",
+    "uniqId": "f7e9653e-70dc-46a6-8c74-39383943211d",
+    "created": 1793452749773,
+    "modified": 1793452749773
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "robotMission_desc",
+      "uniqId": "8908d079-23cb-4055-99f9-bd34a2988b68",
+      "created": 1793452749773,
+      "modified": 1793452749773
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "missionId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "robotId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "autonomous",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "sequence",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 6,
+        "key": "position",
+        "type": "obj-num",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "type",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "durationSeconds",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 9,
+        "key": "constraints",
+        "type": "obj-num",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "robotMission",
+        "fields": [
+          2,
+          3,
+          4,
+          9
+        ],
+        "childIds": [
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "name": "waypoints",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          5,
+          6
+        ],
+        "childIds": [
+          3
+        ]
+      },
+      {
+        "id": 3,
+        "name": "action",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          7,
+          8
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "inspection_mission",
+      "rune": 1,
+      "missionId": "MISSION-01-001",
+      "robotId": "ROBOT-1",
+      "autonomous": true,
+      "constraints": {
+        "maximumSpeedMps": 1.5,
+        "minimumBatteryPercent": 25,
+        "safetyRadiusMeters": 2
+      },
+      "branches": [
+        {
+          "stave": "start_waypoint",
+          "rune": 2,
+          "sequence": 1,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "branches": [
+            {
+              "stave": "initial_action",
+              "rune": 3,
+              "type": "Initial Action",
+              "durationSeconds": 10
+            },
+            {
+              "stave": "primary_action",
+              "rune": 3,
+              "type": "Primary Action",
+              "durationSeconds": 15
+            },
+            {
+              "stave": "followup_action",
+              "rune": 3,
+              "type": "Followup Action",
+              "durationSeconds": 20
+            },
+            {
+              "stave": "final_action",
+              "rune": 3,
+              "type": "Final Action",
+              "durationSeconds": 25
+            }
+          ]
+        },
+        {
+          "stave": "approach_waypoint",
+          "rune": 2,
+          "sequence": 2,
+          "position": {
+            "x": 10,
+            "y": 0,
+            "z": 0
+          },
+          "branches": [
+            {
+              "stave": "initial_action",
+              "rune": 3,
+              "type": "Initial Action",
+              "durationSeconds": 10
+            },
+            {
+              "stave": "primary_action",
+              "rune": 3,
+              "type": "Primary Action",
+              "durationSeconds": 15
+            },
+            {
+              "stave": "followup_action",
+              "rune": 3,
+              "type": "Followup Action",
+              "durationSeconds": 20
+            },
+            {
+              "stave": "final_action",
+              "rune": 3,
+              "type": "Final Action",
+              "durationSeconds": 25
+            }
+          ]
+        },
+        {
+          "stave": "target_waypoint",
+          "rune": 2,
+          "sequence": 3,
+          "position": {
+            "x": 20,
+            "y": 0,
+            "z": 0
+          },
+          "branches": [
+            {
+              "stave": "initial_action",
+              "rune": 3,
+              "type": "Initial Action",
+              "durationSeconds": 10
+            },
+            {
+              "stave": "primary_action",
+              "rune": 3,
+              "type": "Primary Action",
+              "durationSeconds": 15
+            },
+            {
+              "stave": "followup_action",
+              "rune": 3,
+              "type": "Followup Action",
+              "durationSeconds": 20
+            },
+            {
+              "stave": "final_action",
+              "rune": 3,
+              "type": "Final Action",
+              "durationSeconds": 25
+            }
+          ]
+        },
+        {
+          "stave": "return_waypoint",
+          "rune": 2,
+          "sequence": 4,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "branches": [
+            {
+              "stave": "initial_action",
+              "rune": 3,
+              "type": "Initial Action",
+              "durationSeconds": 10
+            },
+            {
+              "stave": "primary_action",
+              "rune": 3,
+              "type": "Primary Action",
+              "durationSeconds": 15
+            },
+            {
+              "stave": "followup_action",
+              "rune": 3,
+              "type": "Followup Action",
+              "durationSeconds": 20
+            },
+            {
+              "stave": "final_action",
+              "rune": 3,
+              "type": "Final Action",
+              "durationSeconds": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "delivery_mission",
+      "rune": 1,
+      "missionId": "MISSION-02-022",
+      "robotId": "ROBOT-2",
+      "autonomous": true,
+      "constraints": {
+        "maximumSpeedMps": 1.5,
+        "minimumBatteryPercent": 25,
+        "safetyRadiusMeters": 2
+      },
+      "branches": [
+        {
+          "stave": "start_waypoint",
+          "rune": 2,
+          "sequence": 1,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "branches": [
+            {
+              "stave": "initial_action",
+              "rune": 3,
+              "type": "Initial Action",
+              "durationSeconds": 10
+            },
+            {
+              "stave": "primary_action",
+              "rune": 3,
+              "type": "Primary Action",
+              "durationSeconds": 15
+            },
+            {
+              "stave": "followup_action",
+              "rune": 3,
+              "type": "Followup Action",
+              "durationSeconds": 20
+            },
+            {
+              "stave": "final_action",
+              "rune": 3,
+              "type": "Final Action",
+              "durationSeconds": 25
+            }
+          ]
+        },
+        {
+          "stave": "approach_waypoint",
+          "rune": 2,
+          "sequence": 2,
+          "position": {
+            "x": 10,
+            "y": 0,
+            "z": 0
+          },
+          "branches": [
+            {
+              "stave": "initial_action",
+              "rune": 3,
+              "type": "Initial Action",
+              "durationSeconds": 10
+            },
+            {
+              "stave": "primary_action",
+              "rune": 3,
+              "type": "Primary Action",
+              "durationSeconds": 15
+            },
+            {
+              "stave": "followup_action",
+              "rune": 3,
+              "type": "Followup Action",
+              "durationSeconds": 20
+            }
+          ]
+        },
+        {
+          "stave": "target_waypoint",
+          "rune": 2,
+          "sequence": 3,
+          "position": {
+            "x": 20,
+            "y": 0,
+            "z": 0
+          },
+          "branches": [
+            {
+              "stave": "initial_action",
+              "rune": 3,
+              "type": "Initial Action",
+              "durationSeconds": 10
+            },
+            {
+              "stave": "primary_action",
+              "rune": 3,
+              "type": "Primary Action",
+              "durationSeconds": 15
+            },
+            {
+              "stave": "followup_action",
+              "rune": 3,
+              "type": "Followup Action",
+              "durationSeconds": 20
+            },
+            {
+              "stave": "final_action",
+              "rune": 3,
+              "type": "Final Action",
+              "durationSeconds": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "survey_mission",
+      "rune": 1,
+      "missionId": "MISSION-03-037",
+      "robotId": "ROBOT-3",
+      "autonomous": true,
+      "constraints": {
+        "maximumSpeedMps": 1.5,
+        "minimumBatteryPercent": 25,
+        "safetyRadiusMeters": 2
+      },
+      "branches": [
+        {
+          "stave": "start_waypoint",
+          "rune": 2,
+          "sequence": 1,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "branches": [
+            {
+              "stave": "initial_action",
+              "rune": 3,
+              "type": "Initial Action",
+              "durationSeconds": 10
+            },
+            {
+              "stave": "primary_action",
+              "rune": 3,
+              "type": "Primary Action",
+              "durationSeconds": 15
+            },
+            {
+              "stave": "followup_action",
+              "rune": 3,
+              "type": "Followup Action",
+              "durationSeconds": 20
+            }
+          ]
+        },
+        {
+          "stave": "approach_waypoint",
+          "rune": 2,
+          "sequence": 2,
+          "position": {
+            "x": 10,
+            "y": 0,
+            "z": 0
+          },
+          "branches": [
+            {
+              "stave": "initial_action",
+              "rune": 3,
+              "type": "Initial Action",
+              "durationSeconds": 10
+            },
+            {
+              "stave": "primary_action",
+              "rune": 3,
+              "type": "Primary Action",
+              "durationSeconds": 15
+            },
+            {
+              "stave": "followup_action",
+              "rune": 3,
+              "type": "Followup Action",
+              "durationSeconds": 20
+            },
+            {
+              "stave": "final_action",
+              "rune": 3,
+              "type": "Final Action",
+              "durationSeconds": 25
+            }
+          ]
+        },
+        {
+          "stave": "target_waypoint",
+          "rune": 2,
+          "sequence": 3,
+          "position": {
+            "x": 20,
+            "y": 0,
+            "z": 0
+          },
+          "branches": [
+            {
+              "stave": "initial_action",
+              "rune": 3,
+              "type": "Initial Action",
+              "durationSeconds": 10
+            },
+            {
+              "stave": "primary_action",
+              "rune": 3,
+              "type": "Primary Action",
+              "durationSeconds": 15
+            },
+            {
+              "stave": "followup_action",
+              "rune": 3,
+              "type": "Followup Action",
+              "durationSeconds": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "return_mission",
+      "rune": 1,
+      "missionId": "MISSION-04-051",
+      "robotId": "ROBOT-4",
+      "autonomous": true,
+      "constraints": {
+        "maximumSpeedMps": 1.5,
+        "minimumBatteryPercent": 25,
+        "safetyRadiusMeters": 2
+      },
+      "branches": [
+        {
+          "stave": "start_waypoint",
+          "rune": 2,
+          "sequence": 1,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "branches": [
+            {
+              "stave": "initial_action",
+              "rune": 3,
+              "type": "Initial Action",
+              "durationSeconds": 10
+            },
+            {
+              "stave": "primary_action",
+              "rune": 3,
+              "type": "Primary Action",
+              "durationSeconds": 15
+            },
+            {
+              "stave": "followup_action",
+              "rune": 3,
+              "type": "Followup Action",
+              "durationSeconds": 20
+            }
+          ]
+        },
+        {
+          "stave": "approach_waypoint",
+          "rune": 2,
+          "sequence": 2,
+          "position": {
+            "x": 10,
+            "y": 0,
+            "z": 0
+          },
+          "branches": [
+            {
+              "stave": "initial_action",
+              "rune": 3,
+              "type": "Initial Action",
+              "durationSeconds": 10
+            },
+            {
+              "stave": "primary_action",
+              "rune": 3,
+              "type": "Primary Action",
+              "durationSeconds": 15
+            },
+            {
+              "stave": "followup_action",
+              "rune": 3,
+              "type": "Followup Action",
+              "durationSeconds": 20
+            },
+            {
+              "stave": "final_action",
+              "rune": 3,
+              "type": "Final Action",
+              "durationSeconds": 25
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

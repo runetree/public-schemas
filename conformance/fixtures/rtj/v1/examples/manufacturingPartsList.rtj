@@ -1,0 +1,320 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "manufacturingPartsList.rtj",
+    "uniqId": "efc6d406-076d-45a0-8317-c15b0935128a",
+    "created": 1793452749728,
+    "modified": 1793452749728
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "manufacturingPartsList_desc",
+      "uniqId": "21feda78-653a-4511-b10d-78d0ac33d6a8",
+      "created": 1793452749727,
+      "modified": 1793452749727
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "assemblyId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "revision",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 5,
+        "key": "partNumber",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "quantity",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 7,
+        "key": "material",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "dimensions",
+        "type": "obj-num",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "supplier",
+        "type": "obj-str",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "inspectionRequired",
+        "type": "bool",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "manufacturingPartsList",
+        "fields": [
+          2,
+          3,
+          4
+        ],
+        "childIds": [
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "name": "parts",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "base_assembly",
+      "rune": 1,
+      "assemblyId": "ASM-01-001",
+      "name": "Base Assembly",
+      "revision": 2,
+      "branches": [
+        {
+          "stave": "housing_part",
+          "rune": 2,
+          "partNumber": "PART-HOUSING_PART",
+          "name": "Housing Part",
+          "quantity": 1,
+          "material": "aluminum",
+          "dimensions": {
+            "lengthMm": 120,
+            "widthMm": 60,
+            "heightMm": 20
+          },
+          "supplier": {
+            "name": "Cedarworks Components",
+            "contact": "orders@components.example"
+          },
+          "inspectionRequired": true
+        },
+        {
+          "stave": "fastener_part",
+          "rune": 2,
+          "partNumber": "PART-FASTENER_PART",
+          "name": "Fastener Part",
+          "quantity": 8,
+          "material": "stainless steel",
+          "dimensions": {
+            "lengthMm": 120,
+            "widthMm": 60,
+            "heightMm": 20
+          },
+          "supplier": {
+            "name": "Cedarworks Components",
+            "contact": "orders@components.example"
+          },
+          "inspectionRequired": true
+        },
+        {
+          "stave": "bracket_part",
+          "rune": 2,
+          "partNumber": "PART-BRACKET_PART",
+          "name": "Bracket Part",
+          "quantity": 2,
+          "material": "steel",
+          "dimensions": {
+            "lengthMm": 120,
+            "widthMm": 60,
+            "heightMm": 20
+          },
+          "supplier": {
+            "name": "Cedarworks Components",
+            "contact": "orders@components.example"
+          },
+          "inspectionRequired": true
+        }
+      ]
+    },
+    {
+      "stave": "drive_assembly",
+      "rune": 1,
+      "assemblyId": "ASM-02-005",
+      "name": "Drive Assembly",
+      "revision": 2,
+      "branches": [
+        {
+          "stave": "housing_part",
+          "rune": 2,
+          "partNumber": "PART-HOUSING_PART",
+          "name": "Housing Part",
+          "quantity": 1,
+          "material": "aluminum",
+          "dimensions": {
+            "lengthMm": 120,
+            "widthMm": 60,
+            "heightMm": 20
+          },
+          "supplier": {
+            "name": "Cedarworks Components",
+            "contact": "orders@components.example"
+          },
+          "inspectionRequired": true
+        },
+        {
+          "stave": "fastener_part",
+          "rune": 2,
+          "partNumber": "PART-FASTENER_PART",
+          "name": "Fastener Part",
+          "quantity": 8,
+          "material": "stainless steel",
+          "dimensions": {
+            "lengthMm": 120,
+            "widthMm": 60,
+            "heightMm": 20
+          },
+          "supplier": {
+            "name": "Cedarworks Components",
+            "contact": "orders@components.example"
+          },
+          "inspectionRequired": true
+        },
+        {
+          "stave": "bracket_part",
+          "rune": 2,
+          "partNumber": "PART-BRACKET_PART",
+          "name": "Bracket Part",
+          "quantity": 2,
+          "material": "steel",
+          "dimensions": {
+            "lengthMm": 120,
+            "widthMm": 60,
+            "heightMm": 20
+          },
+          "supplier": {
+            "name": "Cedarworks Components",
+            "contact": "orders@components.example"
+          },
+          "inspectionRequired": true
+        },
+        {
+          "stave": "cover_part",
+          "rune": 2,
+          "partNumber": "PART-COVER_PART",
+          "name": "Cover Part",
+          "quantity": 1,
+          "material": "polycarbonate",
+          "dimensions": {
+            "lengthMm": 120,
+            "widthMm": 60,
+            "heightMm": 20
+          },
+          "supplier": {
+            "name": "Cedarworks Components",
+            "contact": "orders@components.example"
+          },
+          "inspectionRequired": true
+        }
+      ]
+    },
+    {
+      "stave": "control_assembly",
+      "rune": 1,
+      "assemblyId": "ASM-03-010",
+      "name": "Control Assembly",
+      "revision": 2,
+      "branches": [
+        {
+          "stave": "housing_part",
+          "rune": 2,
+          "partNumber": "PART-HOUSING_PART",
+          "name": "Housing Part",
+          "quantity": 1,
+          "material": "aluminum",
+          "dimensions": {
+            "lengthMm": 120,
+            "widthMm": 60,
+            "heightMm": 20
+          },
+          "supplier": {
+            "name": "Cedarworks Components",
+            "contact": "orders@components.example"
+          },
+          "inspectionRequired": true
+        },
+        {
+          "stave": "fastener_part",
+          "rune": 2,
+          "partNumber": "PART-FASTENER_PART",
+          "name": "Fastener Part",
+          "quantity": 8,
+          "material": "stainless steel",
+          "dimensions": {
+            "lengthMm": 120,
+            "widthMm": 60,
+            "heightMm": 20
+          },
+          "supplier": {
+            "name": "Cedarworks Components",
+            "contact": "orders@components.example"
+          },
+          "inspectionRequired": true
+        },
+        {
+          "stave": "bracket_part",
+          "rune": 2,
+          "partNumber": "PART-BRACKET_PART",
+          "name": "Bracket Part",
+          "quantity": 2,
+          "material": "steel",
+          "dimensions": {
+            "lengthMm": 120,
+            "widthMm": 60,
+            "heightMm": 20
+          },
+          "supplier": {
+            "name": "Cedarworks Components",
+            "contact": "orders@components.example"
+          },
+          "inspectionRequired": true
+        }
+      ]
+    }
+  ]
+}

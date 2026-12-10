@@ -1,0 +1,540 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "salesCrm.rtj",
+    "uniqId": "7f14d3d9-205e-49b7-a5a3-ed7b3f0e7448",
+    "created": 1793454519088,
+    "modified": 1793454519088
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "sales_crm_description",
+      "uniqId": "7cf4cbd9-c6e2-4b2e-a19d-d6a7348db20f",
+      "created": 1793454519088,
+      "modified": 1793454519088
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "companyName",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "industry",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "website",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "accountOwner",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "accountStatus",
+        "type": "str",
+        "required": true,
+        "constraint": {
+          "enum": [
+            "Prospect",
+            "Customer"
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "key": "fullName",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "jobTitle",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "email",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "phone",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 11,
+        "key": "primaryContact",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 12,
+        "key": "channel",
+        "type": "str",
+        "required": true,
+        "constraint": {
+          "enum": [
+            "Email",
+            "Phone",
+            "Meeting"
+          ]
+        }
+      },
+      {
+        "id": 13,
+        "key": "activityDate",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 14,
+        "key": "subject",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 15,
+        "key": "outcome",
+        "type": "str",
+        "required": true,
+        "constraint": {
+          "enum": [
+            "Awaiting reply",
+            "Connected",
+            "Meeting booked"
+          ]
+        }
+      },
+      {
+        "id": 16,
+        "key": "nextFollowUp",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 17,
+        "key": "notes",
+        "type": "str",
+        "required": true,
+        "constraint": {
+          "maxLength": 300
+        }
+      },
+      {
+        "id": 18,
+        "key": "opportunityName",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 19,
+        "key": "stage",
+        "type": "str",
+        "required": true,
+        "constraint": {
+          "enum": [
+            "Discovery",
+            "Proposal",
+            "Negotiation",
+            "Closed won"
+          ]
+        }
+      },
+      {
+        "id": 20,
+        "key": "amount",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "minimum": 0,
+          "multipleOf": 0.01
+        }
+      },
+      {
+        "id": 21,
+        "key": "currency",
+        "type": "str",
+        "required": true,
+        "constraint": {
+          "const": "USD"
+        }
+      },
+      {
+        "id": 22,
+        "key": "expectedClose",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 23,
+        "key": "probability",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "minimum": 0,
+          "maximum": 100,
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 24,
+        "key": "contactEmail",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 25,
+        "key": "contractNumber",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 26,
+        "key": "contractStatus",
+        "type": "str",
+        "required": true,
+        "constraint": {
+          "enum": [
+            "Draft",
+            "Sent",
+            "Signed"
+          ]
+        }
+      },
+      {
+        "id": 27,
+        "key": "startDate",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 28,
+        "key": "endDate",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 29,
+        "key": "annualValue",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "minimum": 0,
+          "multipleOf": 0.01
+        }
+      },
+      {
+        "id": 30,
+        "key": "paymentTerms",
+        "type": "str",
+        "required": true,
+        "constraint": {
+          "enum": [
+            "Net 30",
+            "Net 45"
+          ]
+        }
+      },
+      {
+        "id": 31,
+        "key": "autoRenew",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 32,
+        "key": "signedBy",
+        "type": "str",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "account",
+        "fields": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "childIds": [
+          2,
+          4
+        ]
+      },
+      {
+        "id": 2,
+        "name": "contact",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "childIds": [
+          3
+        ]
+      },
+      {
+        "id": 3,
+        "name": "outreach",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      {
+        "id": 4,
+        "name": "opportunity",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "childIds": [
+          5
+        ]
+      },
+      {
+        "id": 5,
+        "name": "contract",
+        "parentIds": [
+          4
+        ],
+        "fields": [
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "northstar",
+      "rune": 1,
+      "companyName": "Northstar Studio",
+      "industry": "Design services",
+      "website": "https://northstar.example",
+      "accountOwner": "Jordan Lee",
+      "accountStatus": "Customer",
+      "branches": [
+        {
+          "stave": "avery",
+          "rune": 2,
+          "fullName": "Avery Morgan",
+          "jobTitle": "Operations Director",
+          "email": "avery@northstar.example",
+          "phone": "+1-202-555-0101",
+          "primaryContact": true,
+          "branches": [
+            {
+              "stave": "discovery_call",
+              "rune": 3,
+              "channel": "Phone",
+              "activityDate": "2026-10-05",
+              "subject": "Team workflow discovery",
+              "outcome": "Connected",
+              "nextFollowUp": "2026-10-08",
+              "notes": "Needs shared pipeline visibility for a twelve-person team."
+            },
+            {
+              "stave": "proposal_review",
+              "rune": 3,
+              "channel": "Meeting",
+              "activityDate": "2026-10-12",
+              "subject": "Review annual proposal",
+              "outcome": "Connected",
+              "nextFollowUp": "2026-11-06",
+              "notes": "Agreement signed. Follow up on onboarding progress."
+            }
+          ]
+        },
+        {
+          "stave": "riley",
+          "rune": 2,
+          "fullName": "Riley Chen",
+          "jobTitle": "Finance Manager",
+          "email": "riley@northstar.example",
+          "phone": "+1-202-555-0102",
+          "primaryContact": false
+        },
+        {
+          "stave": "team_subscription",
+          "rune": 4,
+          "opportunityName": "Annual team subscription",
+          "stage": "Closed won",
+          "amount": 14400,
+          "currency": "USD",
+          "expectedClose": "2026-10-20",
+          "probability": 100,
+          "contactEmail": "avery@northstar.example",
+          "branches": [
+            {
+              "stave": "agreement_1001",
+              "rune": 5,
+              "contractNumber": "SC-2026-1001",
+              "contractStatus": "Signed",
+              "startDate": "2026-11-01",
+              "endDate": "2027-10-31",
+              "annualValue": 14400,
+              "paymentTerms": "Net 30",
+              "autoRenew": true,
+              "signedBy": "Avery Morgan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "cedarworks",
+      "rune": 1,
+      "companyName": "Cedarworks Supply",
+      "industry": "Wholesale",
+      "website": "https://cedarworks.example",
+      "accountOwner": "Sam Rivera",
+      "accountStatus": "Prospect",
+      "branches": [
+        {
+          "stave": "morgan",
+          "rune": 2,
+          "fullName": "Morgan Ellis",
+          "jobTitle": "Sales Manager",
+          "email": "morgan@cedarworks.example",
+          "phone": "+1-202-555-0103",
+          "primaryContact": true,
+          "branches": [
+            {
+              "stave": "intro_email",
+              "rune": 3,
+              "channel": "Email",
+              "activityDate": "2026-10-23",
+              "subject": "Introduction and product overview",
+              "outcome": "Meeting booked",
+              "nextFollowUp": "2026-11-03",
+              "notes": "Interested in replacing a spreadsheet-based outreach tracker."
+            },
+            {
+              "stave": "pricing_email",
+              "rune": 3,
+              "channel": "Email",
+              "activityDate": "2026-10-29",
+              "subject": "Updated pricing and draft agreement",
+              "outcome": "Awaiting reply",
+              "nextFollowUp": "2026-11-05",
+              "notes": "Sent proposal for eight seats. Confirm billing contact on follow-up."
+            }
+          ]
+        },
+        {
+          "stave": "sales_workspace",
+          "rune": 4,
+          "opportunityName": "Sales workspace rollout",
+          "stage": "Negotiation",
+          "amount": 9600,
+          "currency": "USD",
+          "expectedClose": "2026-11-15",
+          "probability": 70,
+          "contactEmail": "morgan@cedarworks.example",
+          "branches": [
+            {
+              "stave": "agreement_1002",
+              "rune": 5,
+              "contractNumber": "SC-2026-1002",
+              "contractStatus": "Sent",
+              "startDate": "2026-12-01",
+              "endDate": "2027-11-30",
+              "annualValue": 9600,
+              "paymentTerms": "Net 45",
+              "autoRenew": false,
+              "signedBy": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "harborlabs",
+      "rune": 1,
+      "companyName": "Harbor Labs",
+      "industry": "Software",
+      "website": "https://harborlabs.example",
+      "accountOwner": "Jordan Lee",
+      "accountStatus": "Prospect",
+      "branches": [
+        {
+          "stave": "quinn",
+          "rune": 2,
+          "fullName": "Quinn Patel",
+          "jobTitle": "Founder",
+          "email": "quinn@harborlabs.example",
+          "phone": "+1-202-555-0104",
+          "primaryContact": true,
+          "branches": [
+            {
+              "stave": "first_contact",
+              "rune": 3,
+              "channel": "Email",
+              "activityDate": "2026-10-30",
+              "subject": "Follow-up from product demo",
+              "outcome": "Awaiting reply",
+              "nextFollowUp": "2026-11-04",
+              "notes": "Asked about a small pilot before making an annual commitment."
+            }
+          ]
+        },
+        {
+          "stave": "pilot",
+          "rune": 4,
+          "opportunityName": "Pilot workspace",
+          "stage": "Discovery",
+          "amount": 2400,
+          "currency": "USD",
+          "expectedClose": "2026-12-10",
+          "probability": 25,
+          "contactEmail": "quinn@harborlabs.example"
+        }
+      ]
+    }
+  ]
+}

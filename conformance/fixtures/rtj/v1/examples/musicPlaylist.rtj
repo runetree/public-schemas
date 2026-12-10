@@ -1,0 +1,639 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "musicPlaylist.rtj",
+    "uniqId": "57d27583-5269-4de0-bdc5-11df6c097ed8",
+    "created": 1793453088721,
+    "modified": 1793453088721
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "musicPlaylist_desc",
+      "uniqId": "d0b6ed35-b388-427f-841f-2a9338579a84",
+      "created": 1793453088721,
+      "modified": 1793453088721
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "playlistId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "public",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "owner",
+        "type": "obj-str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "title",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "artists",
+        "type": "ary-str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "durationSeconds",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 10,
+        "key": "releaseYear",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "musicPlaylist",
+        "fields": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "childIds": [
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "name": "tracks",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "childIds": [
+          3
+        ]
+      },
+      {
+        "id": 3,
+        "name": "album",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          7,
+          10
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "morning_mix",
+      "rune": 1,
+      "playlistId": "PLAYLIST-01-001",
+      "name": "Morning Mix",
+      "public": true,
+      "owner": {
+        "name": "Quinn Patel",
+        "handle": "quinn_listens"
+      },
+      "branches": [
+        {
+          "stave": "opening_track",
+          "rune": 2,
+          "id": "TRACK-01-002",
+          "title": "Opening Track",
+          "artists": [
+            "The Harbor Ensemble"
+          ],
+          "durationSeconds": 180,
+          "branches": [
+            {
+              "stave": "original_album",
+              "rune": 3,
+              "title": "Original Album",
+              "releaseYear": 2020
+            },
+            {
+              "stave": "reissue_album",
+              "rune": 3,
+              "title": "Reissue Album",
+              "releaseYear": 2021
+            }
+          ]
+        },
+        {
+          "stave": "feature_track",
+          "rune": 2,
+          "id": "TRACK-01-005",
+          "title": "Feature Track",
+          "artists": [
+            "The Harbor Ensemble"
+          ],
+          "durationSeconds": 210,
+          "branches": [
+            {
+              "stave": "original_album",
+              "rune": 3,
+              "title": "Original Album",
+              "releaseYear": 2020
+            },
+            {
+              "stave": "reissue_album",
+              "rune": 3,
+              "title": "Reissue Album",
+              "releaseYear": 2021
+            },
+            {
+              "stave": "compilation_album",
+              "rune": 3,
+              "title": "Compilation Album",
+              "releaseYear": 2022
+            }
+          ]
+        },
+        {
+          "stave": "interlude_track",
+          "rune": 2,
+          "id": "TRACK-01-009",
+          "title": "Interlude Track",
+          "artists": [
+            "The Harbor Ensemble"
+          ],
+          "durationSeconds": 240,
+          "branches": [
+            {
+              "stave": "original_album",
+              "rune": 3,
+              "title": "Original Album",
+              "releaseYear": 2020
+            },
+            {
+              "stave": "reissue_album",
+              "rune": 3,
+              "title": "Reissue Album",
+              "releaseYear": 2021
+            },
+            {
+              "stave": "compilation_album",
+              "rune": 3,
+              "title": "Compilation Album",
+              "releaseYear": 2022
+            }
+          ]
+        },
+        {
+          "stave": "closing_track",
+          "rune": 2,
+          "id": "TRACK-01-013",
+          "title": "Closing Track",
+          "artists": [
+            "The Harbor Ensemble"
+          ],
+          "durationSeconds": 270,
+          "branches": [
+            {
+              "stave": "original_album",
+              "rune": 3,
+              "title": "Original Album",
+              "releaseYear": 2020
+            },
+            {
+              "stave": "reissue_album",
+              "rune": 3,
+              "title": "Reissue Album",
+              "releaseYear": 2021
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "evening_mix",
+      "rune": 1,
+      "playlistId": "PLAYLIST-02-016",
+      "name": "Evening Mix",
+      "public": true,
+      "owner": {
+        "name": "Quinn Patel",
+        "handle": "quinn_listens"
+      },
+      "branches": [
+        {
+          "stave": "opening_track",
+          "rune": 2,
+          "id": "TRACK-02-017",
+          "title": "Opening Track",
+          "artists": [
+            "The Harbor Ensemble"
+          ],
+          "durationSeconds": 180,
+          "branches": [
+            {
+              "stave": "original_album",
+              "rune": 3,
+              "title": "Original Album",
+              "releaseYear": 2020
+            },
+            {
+              "stave": "reissue_album",
+              "rune": 3,
+              "title": "Reissue Album",
+              "releaseYear": 2021
+            },
+            {
+              "stave": "compilation_album",
+              "rune": 3,
+              "title": "Compilation Album",
+              "releaseYear": 2022
+            }
+          ]
+        },
+        {
+          "stave": "feature_track",
+          "rune": 2,
+          "id": "TRACK-02-021",
+          "title": "Feature Track",
+          "artists": [
+            "The Harbor Ensemble"
+          ],
+          "durationSeconds": 210,
+          "branches": [
+            {
+              "stave": "original_album",
+              "rune": 3,
+              "title": "Original Album",
+              "releaseYear": 2020
+            },
+            {
+              "stave": "reissue_album",
+              "rune": 3,
+              "title": "Reissue Album",
+              "releaseYear": 2021
+            }
+          ]
+        },
+        {
+          "stave": "interlude_track",
+          "rune": 2,
+          "id": "TRACK-02-024",
+          "title": "Interlude Track",
+          "artists": [
+            "The Harbor Ensemble"
+          ],
+          "durationSeconds": 240,
+          "branches": [
+            {
+              "stave": "original_album",
+              "rune": 3,
+              "title": "Original Album",
+              "releaseYear": 2020
+            },
+            {
+              "stave": "reissue_album",
+              "rune": 3,
+              "title": "Reissue Album",
+              "releaseYear": 2021
+            },
+            {
+              "stave": "compilation_album",
+              "rune": 3,
+              "title": "Compilation Album",
+              "releaseYear": 2022
+            },
+            {
+              "stave": "live_album",
+              "rune": 3,
+              "title": "Live Album",
+              "releaseYear": 2023
+            }
+          ]
+        },
+        {
+          "stave": "closing_track",
+          "rune": 2,
+          "id": "TRACK-02-029",
+          "title": "Closing Track",
+          "artists": [
+            "The Harbor Ensemble"
+          ],
+          "durationSeconds": 270,
+          "branches": [
+            {
+              "stave": "original_album",
+              "rune": 3,
+              "title": "Original Album",
+              "releaseYear": 2020
+            },
+            {
+              "stave": "reissue_album",
+              "rune": 3,
+              "title": "Reissue Album",
+              "releaseYear": 2021
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "weekend_mix",
+      "rune": 1,
+      "playlistId": "PLAYLIST-03-032",
+      "name": "Weekend Mix",
+      "public": true,
+      "owner": {
+        "name": "Quinn Patel",
+        "handle": "quinn_listens"
+      },
+      "branches": [
+        {
+          "stave": "opening_track",
+          "rune": 2,
+          "id": "TRACK-03-033",
+          "title": "Opening Track",
+          "artists": [
+            "The Harbor Ensemble"
+          ],
+          "durationSeconds": 180,
+          "branches": [
+            {
+              "stave": "original_album",
+              "rune": 3,
+              "title": "Original Album",
+              "releaseYear": 2020
+            },
+            {
+              "stave": "reissue_album",
+              "rune": 3,
+              "title": "Reissue Album",
+              "releaseYear": 2021
+            },
+            {
+              "stave": "compilation_album",
+              "rune": 3,
+              "title": "Compilation Album",
+              "releaseYear": 2022
+            }
+          ]
+        },
+        {
+          "stave": "feature_track",
+          "rune": 2,
+          "id": "TRACK-03-037",
+          "title": "Feature Track",
+          "artists": [
+            "The Harbor Ensemble"
+          ],
+          "durationSeconds": 210,
+          "branches": [
+            {
+              "stave": "original_album",
+              "rune": 3,
+              "title": "Original Album",
+              "releaseYear": 2020
+            },
+            {
+              "stave": "reissue_album",
+              "rune": 3,
+              "title": "Reissue Album",
+              "releaseYear": 2021
+            },
+            {
+              "stave": "compilation_album",
+              "rune": 3,
+              "title": "Compilation Album",
+              "releaseYear": 2022
+            }
+          ]
+        },
+        {
+          "stave": "interlude_track",
+          "rune": 2,
+          "id": "TRACK-03-041",
+          "title": "Interlude Track",
+          "artists": [
+            "The Harbor Ensemble"
+          ],
+          "durationSeconds": 240,
+          "branches": [
+            {
+              "stave": "original_album",
+              "rune": 3,
+              "title": "Original Album",
+              "releaseYear": 2020
+            },
+            {
+              "stave": "reissue_album",
+              "rune": 3,
+              "title": "Reissue Album",
+              "releaseYear": 2021
+            },
+            {
+              "stave": "compilation_album",
+              "rune": 3,
+              "title": "Compilation Album",
+              "releaseYear": 2022
+            }
+          ]
+        },
+        {
+          "stave": "closing_track",
+          "rune": 2,
+          "id": "TRACK-03-045",
+          "title": "Closing Track",
+          "artists": [
+            "The Harbor Ensemble"
+          ],
+          "durationSeconds": 270,
+          "branches": [
+            {
+              "stave": "original_album",
+              "rune": 3,
+              "title": "Original Album",
+              "releaseYear": 2020
+            },
+            {
+              "stave": "reissue_album",
+              "rune": 3,
+              "title": "Reissue Album",
+              "releaseYear": 2021
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "focus_mix",
+      "rune": 1,
+      "playlistId": "PLAYLIST-04-048",
+      "name": "Focus Mix",
+      "public": true,
+      "owner": {
+        "name": "Quinn Patel",
+        "handle": "quinn_listens"
+      },
+      "branches": [
+        {
+          "stave": "opening_track",
+          "rune": 2,
+          "id": "TRACK-04-049",
+          "title": "Opening Track",
+          "artists": [
+            "The Harbor Ensemble"
+          ],
+          "durationSeconds": 180,
+          "branches": [
+            {
+              "stave": "original_album",
+              "rune": 3,
+              "title": "Original Album",
+              "releaseYear": 2020
+            },
+            {
+              "stave": "reissue_album",
+              "rune": 3,
+              "title": "Reissue Album",
+              "releaseYear": 2021
+            },
+            {
+              "stave": "compilation_album",
+              "rune": 3,
+              "title": "Compilation Album",
+              "releaseYear": 2022
+            },
+            {
+              "stave": "live_album",
+              "rune": 3,
+              "title": "Live Album",
+              "releaseYear": 2023
+            }
+          ]
+        },
+        {
+          "stave": "feature_track",
+          "rune": 2,
+          "id": "TRACK-04-054",
+          "title": "Feature Track",
+          "artists": [
+            "The Harbor Ensemble"
+          ],
+          "durationSeconds": 210,
+          "branches": [
+            {
+              "stave": "original_album",
+              "rune": 3,
+              "title": "Original Album",
+              "releaseYear": 2020
+            },
+            {
+              "stave": "reissue_album",
+              "rune": 3,
+              "title": "Reissue Album",
+              "releaseYear": 2021
+            },
+            {
+              "stave": "compilation_album",
+              "rune": 3,
+              "title": "Compilation Album",
+              "releaseYear": 2022
+            }
+          ]
+        },
+        {
+          "stave": "interlude_track",
+          "rune": 2,
+          "id": "TRACK-04-058",
+          "title": "Interlude Track",
+          "artists": [
+            "The Harbor Ensemble"
+          ],
+          "durationSeconds": 240,
+          "branches": [
+            {
+              "stave": "original_album",
+              "rune": 3,
+              "title": "Original Album",
+              "releaseYear": 2020
+            },
+            {
+              "stave": "reissue_album",
+              "rune": 3,
+              "title": "Reissue Album",
+              "releaseYear": 2021
+            },
+            {
+              "stave": "compilation_album",
+              "rune": 3,
+              "title": "Compilation Album",
+              "releaseYear": 2022
+            }
+          ]
+        },
+        {
+          "stave": "closing_track",
+          "rune": 2,
+          "id": "TRACK-04-062",
+          "title": "Closing Track",
+          "artists": [
+            "The Harbor Ensemble"
+          ],
+          "durationSeconds": 270,
+          "branches": [
+            {
+              "stave": "original_album",
+              "rune": 3,
+              "title": "Original Album",
+              "releaseYear": 2020
+            },
+            {
+              "stave": "reissue_album",
+              "rune": 3,
+              "title": "Reissue Album",
+              "releaseYear": 2021
+            },
+            {
+              "stave": "compilation_album",
+              "rune": 3,
+              "title": "Compilation Album",
+              "releaseYear": 2022
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

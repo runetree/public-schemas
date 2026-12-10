@@ -1,0 +1,414 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "geologicalSurvey.rtj",
+    "uniqId": "ebc883c0-44e8-4454-8e28-6db6e1479b63",
+    "created": 1793453521527,
+    "modified": 1793453521527
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "geologicalSurvey_desc",
+      "uniqId": "674c450f-a103-449e-8593-d1fc7ced7d2a",
+      "created": 1793453521527,
+      "modified": 1793453521527
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "surveyId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "latitude",
+        "type": "numb",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "longitude",
+        "type": "numb",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "depthMeters",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 8,
+        "key": "fromMeters",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 9,
+        "key": "toMeters",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 10,
+        "key": "material",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 11,
+        "key": "waterDetected",
+        "type": "bool",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "geologicalSurvey",
+        "fields": [
+          2
+        ],
+        "childIds": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": 2,
+        "name": "site",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "id": 3,
+        "name": "boreholes",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          6,
+          7
+        ],
+        "childIds": [
+          4
+        ]
+      },
+      {
+        "id": 4,
+        "name": "layers",
+        "parentIds": [
+          3
+        ],
+        "fields": [
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "north_survey",
+      "rune": 1,
+      "surveyId": "SURVEY-01-001",
+      "branches": [
+        {
+          "stave": "main_site",
+          "rune": 2,
+          "name": "Main Site",
+          "latitude": 44.25,
+          "longitude": -70.1
+        },
+        {
+          "stave": "comparison_site",
+          "rune": 2,
+          "name": "Comparison Site",
+          "latitude": 44.26,
+          "longitude": -70.11
+        },
+        {
+          "stave": "reference_site",
+          "rune": 2,
+          "name": "Reference Site",
+          "latitude": 44.27,
+          "longitude": -70.11999999999999
+        },
+        {
+          "stave": "primary_borehole",
+          "rune": 3,
+          "id": "BORE-01-005",
+          "depthMeters": 40,
+          "branches": [
+            {
+              "stave": "surface_layer",
+              "rune": 4,
+              "fromMeters": 0,
+              "toMeters": 10,
+              "material": "topsoil",
+              "waterDetected": false
+            },
+            {
+              "stave": "upper_layer",
+              "rune": 4,
+              "fromMeters": 10,
+              "toMeters": 20,
+              "material": "sand",
+              "waterDetected": false
+            },
+            {
+              "stave": "lower_layer",
+              "rune": 4,
+              "fromMeters": 20,
+              "toMeters": 30,
+              "material": "clay",
+              "waterDetected": true
+            },
+            {
+              "stave": "base_layer",
+              "rune": 4,
+              "fromMeters": 30,
+              "toMeters": 40,
+              "material": "bedrock",
+              "waterDetected": false
+            }
+          ]
+        },
+        {
+          "stave": "comparison_borehole",
+          "rune": 3,
+          "id": "BORE-01-010",
+          "depthMeters": 40,
+          "branches": [
+            {
+              "stave": "surface_layer",
+              "rune": 4,
+              "fromMeters": 0,
+              "toMeters": 10,
+              "material": "topsoil",
+              "waterDetected": false
+            },
+            {
+              "stave": "upper_layer",
+              "rune": 4,
+              "fromMeters": 10,
+              "toMeters": 20,
+              "material": "sand",
+              "waterDetected": false
+            },
+            {
+              "stave": "lower_layer",
+              "rune": 4,
+              "fromMeters": 20,
+              "toMeters": 30,
+              "material": "clay",
+              "waterDetected": true
+            },
+            {
+              "stave": "base_layer",
+              "rune": 4,
+              "fromMeters": 30,
+              "toMeters": 40,
+              "material": "bedrock",
+              "waterDetected": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "south_survey",
+      "rune": 1,
+      "surveyId": "SURVEY-02-015",
+      "branches": [
+        {
+          "stave": "main_site",
+          "rune": 2,
+          "name": "Main Site",
+          "latitude": 44.25,
+          "longitude": -70.1
+        },
+        {
+          "stave": "comparison_site",
+          "rune": 2,
+          "name": "Comparison Site",
+          "latitude": 44.26,
+          "longitude": -70.11
+        },
+        {
+          "stave": "primary_borehole",
+          "rune": 3,
+          "id": "BORE-02-018",
+          "depthMeters": 40,
+          "branches": [
+            {
+              "stave": "surface_layer",
+              "rune": 4,
+              "fromMeters": 0,
+              "toMeters": 10,
+              "material": "topsoil",
+              "waterDetected": false
+            },
+            {
+              "stave": "upper_layer",
+              "rune": 4,
+              "fromMeters": 10,
+              "toMeters": 20,
+              "material": "sand",
+              "waterDetected": false
+            }
+          ]
+        },
+        {
+          "stave": "comparison_borehole",
+          "rune": 3,
+          "id": "BORE-02-021",
+          "depthMeters": 40,
+          "branches": [
+            {
+              "stave": "surface_layer",
+              "rune": 4,
+              "fromMeters": 0,
+              "toMeters": 10,
+              "material": "topsoil",
+              "waterDetected": false
+            },
+            {
+              "stave": "upper_layer",
+              "rune": 4,
+              "fromMeters": 10,
+              "toMeters": 20,
+              "material": "sand",
+              "waterDetected": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "central_survey",
+      "rune": 1,
+      "surveyId": "SURVEY-03-024",
+      "branches": [
+        {
+          "stave": "main_site",
+          "rune": 2,
+          "name": "Main Site",
+          "latitude": 44.25,
+          "longitude": -70.1
+        },
+        {
+          "stave": "comparison_site",
+          "rune": 2,
+          "name": "Comparison Site",
+          "latitude": 44.26,
+          "longitude": -70.11
+        },
+        {
+          "stave": "primary_borehole",
+          "rune": 3,
+          "id": "BORE-03-027",
+          "depthMeters": 40,
+          "branches": [
+            {
+              "stave": "surface_layer",
+              "rune": 4,
+              "fromMeters": 0,
+              "toMeters": 10,
+              "material": "topsoil",
+              "waterDetected": false
+            },
+            {
+              "stave": "upper_layer",
+              "rune": 4,
+              "fromMeters": 10,
+              "toMeters": 20,
+              "material": "sand",
+              "waterDetected": false
+            },
+            {
+              "stave": "lower_layer",
+              "rune": 4,
+              "fromMeters": 20,
+              "toMeters": 30,
+              "material": "clay",
+              "waterDetected": true
+            }
+          ]
+        },
+        {
+          "stave": "comparison_borehole",
+          "rune": 3,
+          "id": "BORE-03-031",
+          "depthMeters": 40,
+          "branches": [
+            {
+              "stave": "surface_layer",
+              "rune": 4,
+              "fromMeters": 0,
+              "toMeters": 10,
+              "material": "topsoil",
+              "waterDetected": false
+            },
+            {
+              "stave": "upper_layer",
+              "rune": 4,
+              "fromMeters": 10,
+              "toMeters": 20,
+              "material": "sand",
+              "waterDetected": false
+            },
+            {
+              "stave": "lower_layer",
+              "rune": 4,
+              "fromMeters": 20,
+              "toMeters": 30,
+              "material": "clay",
+              "waterDetected": true
+            },
+            {
+              "stave": "base_layer",
+              "rune": 4,
+              "fromMeters": 30,
+              "toMeters": 40,
+              "material": "bedrock",
+              "waterDetected": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

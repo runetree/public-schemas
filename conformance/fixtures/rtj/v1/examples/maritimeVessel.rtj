@@ -1,0 +1,271 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "maritimeVessel.rtj",
+    "uniqId": "643131fa-649a-40e6-9b46-7f5b6b43ea56",
+    "created": 1793452749787,
+    "modified": 1793452749787
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "maritimeVessel_desc",
+      "uniqId": "29e97cf3-9d75-4ad3-9172-50c6248c2085",
+      "created": 1793452749787,
+      "modified": 1793452749787
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "vesselId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "lengthMeters",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 5,
+        "key": "grossTonnage",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 6,
+        "key": "iceClassed",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "purpose",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "capacityCubicMeters",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 10,
+        "key": "type",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 11,
+        "key": "expiresOn",
+        "type": "str",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "maritimeVessel",
+        "fields": [
+          2,
+          3
+        ],
+        "childIds": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "id": 2,
+        "name": "specifications",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "id": 3,
+        "name": "compartments",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "id": 4,
+        "name": "certificates",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          10,
+          11
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "harbor_vessel",
+      "rune": 1,
+      "vesselId": "VESSEL-01-001",
+      "name": "MV Harbor Light",
+      "branches": [
+        {
+          "stave": "design_specification",
+          "rune": 2,
+          "lengthMeters": 85,
+          "grossTonnage": 2500,
+          "iceClassed": false
+        },
+        {
+          "stave": "operating_specification",
+          "rune": 2,
+          "lengthMeters": 85,
+          "grossTonnage": 2500,
+          "iceClassed": false
+        },
+        {
+          "stave": "forward_compartment",
+          "rune": 3,
+          "id": "COMPARTMENT-01-004",
+          "purpose": "Forward Compartment",
+          "capacityCubicMeters": 200
+        },
+        {
+          "stave": "aft_compartment",
+          "rune": 3,
+          "id": "COMPARTMENT-01-005",
+          "purpose": "Aft Compartment",
+          "capacityCubicMeters": 250
+        },
+        {
+          "stave": "registration_certificate",
+          "rune": 4,
+          "type": "Registration Certificate",
+          "expiresOn": "2027-10-31"
+        },
+        {
+          "stave": "safety_certificate",
+          "rune": 4,
+          "type": "Safety Certificate",
+          "expiresOn": "2027-10-31"
+        },
+        {
+          "stave": "inspection_certificate",
+          "rune": 4,
+          "type": "Inspection Certificate",
+          "expiresOn": "2027-10-31"
+        }
+      ]
+    },
+    {
+      "stave": "coastal_vessel",
+      "rune": 1,
+      "vesselId": "VESSEL-02-009",
+      "name": "MV Coastal Star",
+      "branches": [
+        {
+          "stave": "design_specification",
+          "rune": 2,
+          "lengthMeters": 85,
+          "grossTonnage": 2500,
+          "iceClassed": false
+        },
+        {
+          "stave": "operating_specification",
+          "rune": 2,
+          "lengthMeters": 85,
+          "grossTonnage": 2500,
+          "iceClassed": false
+        },
+        {
+          "stave": "survey_specification",
+          "rune": 2,
+          "lengthMeters": 85,
+          "grossTonnage": 2500,
+          "iceClassed": false
+        },
+        {
+          "stave": "forward_compartment",
+          "rune": 3,
+          "id": "COMPARTMENT-02-013",
+          "purpose": "Forward Compartment",
+          "capacityCubicMeters": 200
+        },
+        {
+          "stave": "aft_compartment",
+          "rune": 3,
+          "id": "COMPARTMENT-02-014",
+          "purpose": "Aft Compartment",
+          "capacityCubicMeters": 250
+        },
+        {
+          "stave": "port_compartment",
+          "rune": 3,
+          "id": "COMPARTMENT-02-015",
+          "purpose": "Port Compartment",
+          "capacityCubicMeters": 300
+        },
+        {
+          "stave": "starboard_compartment",
+          "rune": 3,
+          "id": "COMPARTMENT-02-016",
+          "purpose": "Starboard Compartment",
+          "capacityCubicMeters": 350
+        },
+        {
+          "stave": "registration_certificate",
+          "rune": 4,
+          "type": "Registration Certificate",
+          "expiresOn": "2027-10-31"
+        },
+        {
+          "stave": "safety_certificate",
+          "rune": 4,
+          "type": "Safety Certificate",
+          "expiresOn": "2027-10-31"
+        },
+        {
+          "stave": "inspection_certificate",
+          "rune": 4,
+          "type": "Inspection Certificate",
+          "expiresOn": "2027-10-31"
+        }
+      ]
+    }
+  ]
+}

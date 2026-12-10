@@ -1,0 +1,171 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "digitalCertificate.rtj",
+    "uniqId": "1d517358-c289-4027-a958-98445166156e",
+    "created": 1793453521553,
+    "modified": 1793453521553
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "digitalCertificate_desc",
+      "uniqId": "f6e7c2b0-e8f7-47d0-928f-e5e187eb9a53",
+      "created": 1793453521553,
+      "modified": 1793453521553
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "certificateId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "subject",
+        "type": "obj-str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "issuer",
+        "type": "obj-str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "validity",
+        "type": "obj-str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "algorithm",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "sizeBits",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 8,
+        "key": "revoked",
+        "type": "bool",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "digitalCertificate",
+        "fields": [
+          2,
+          3,
+          4,
+          5,
+          8
+        ],
+        "childIds": [
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "name": "publicKey",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          6,
+          7
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "service_certificate",
+      "rune": 1,
+      "certificateId": "CERT-01-001",
+      "subject": {
+        "commonName": "service-certificate.example",
+        "organization": "Example Services"
+      },
+      "issuer": {
+        "commonName": "Example Demonstration CA",
+        "organization": "Example Trust Lab"
+      },
+      "validity": {
+        "notBefore": "2026-01-01T00:00:00Z",
+        "notAfter": "2027-01-01T00:00:00Z"
+      },
+      "revoked": false,
+      "branches": [
+        {
+          "stave": "primary_key",
+          "rune": 2,
+          "algorithm": "RSA",
+          "sizeBits": 3072
+        },
+        {
+          "stave": "renewal_key",
+          "rune": 2,
+          "algorithm": "RSA",
+          "sizeBits": 3072
+        },
+        {
+          "stave": "backup_key",
+          "rune": 2,
+          "algorithm": "RSA",
+          "sizeBits": 3072
+        }
+      ]
+    },
+    {
+      "stave": "signing_certificate",
+      "rune": 1,
+      "certificateId": "CERT-02-005",
+      "subject": {
+        "commonName": "signing-certificate.example",
+        "organization": "Example Services"
+      },
+      "issuer": {
+        "commonName": "Example Demonstration CA",
+        "organization": "Example Trust Lab"
+      },
+      "validity": {
+        "notBefore": "2026-01-01T00:00:00Z",
+        "notAfter": "2027-01-01T00:00:00Z"
+      },
+      "revoked": false,
+      "branches": [
+        {
+          "stave": "signing_key",
+          "rune": 2,
+          "algorithm": "RSA",
+          "sizeBits": 3072
+        },
+        {
+          "stave": "rotation_key",
+          "rune": 2,
+          "algorithm": "RSA",
+          "sizeBits": 3072
+        },
+        {
+          "stave": "recovery_key",
+          "rune": 2,
+          "algorithm": "RSA",
+          "sizeBits": 3072
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "carbonEmissionsInventory.rtj",
+    "uniqId": "f215cec6-c5ec-4da5-b0b4-3856671c05bb",
+    "created": 1793452749789,
+    "modified": 1793452749789
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "carbonEmissionsInventory_desc",
+      "uniqId": "97ed280a-7c22-4e29-b383-78c0117326d3",
+      "created": 1793452749789,
+      "modified": 1793452749789
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "inventoryId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "reportingYear",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 4,
+        "key": "organization",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "category",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "amount",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 8,
+        "key": "unit",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "emissionsTonnesCO2e",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 10,
+        "key": "verified",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 11,
+        "key": "methodology",
+        "type": "obj-str",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "carbonEmissionsInventory",
+        "fields": [
+          2,
+          3,
+          4,
+          11
+        ],
+        "childIds": [
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "name": "sources",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          5,
+          6,
+          9,
+          10
+        ],
+        "childIds": [
+          3
+        ]
+      },
+      {
+        "id": 3,
+        "name": "activity",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          7,
+          8
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "operations_inventory",
+      "rune": 1,
+      "inventoryId": "GHG-01-001",
+      "reportingYear": 2025,
+      "organization": "Operations Inventory Cooperative",
+      "methodology": {
+        "standard": "GHG Protocol",
+        "boundary": "Operational control",
+        "factorSource": "Illustrative regional electricity factor"
+      },
+      "branches": [
+        {
+          "stave": "facility_source",
+          "rune": 2,
+          "id": "SOURCE-01-002",
+          "category": "Facility Source",
+          "emissionsTonnesCO2e": 2,
+          "verified": true,
+          "branches": [
+            {
+              "stave": "baseline_activity",
+              "rune": 3,
+              "amount": 1000,
+              "unit": "kWh"
+            },
+            {
+              "stave": "current_activity",
+              "rune": 3,
+              "amount": 1200,
+              "unit": "kWh"
+            }
+          ]
+        },
+        {
+          "stave": "transport_source",
+          "rune": 2,
+          "id": "SOURCE-01-005",
+          "category": "Transport Source",
+          "emissionsTonnesCO2e": 3,
+          "verified": true,
+          "branches": [
+            {
+              "stave": "baseline_activity",
+              "rune": 3,
+              "amount": 1000,
+              "unit": "kWh"
+            },
+            {
+              "stave": "current_activity",
+              "rune": 3,
+              "amount": 1200,
+              "unit": "kWh"
+            },
+            {
+              "stave": "adjusted_activity",
+              "rune": 3,
+              "amount": 1400,
+              "unit": "kWh"
+            },
+            {
+              "stave": "forecast_activity",
+              "rune": 3,
+              "amount": 1600,
+              "unit": "kWh"
+            }
+          ]
+        },
+        {
+          "stave": "purchased_energy",
+          "rune": 2,
+          "id": "SOURCE-01-010",
+          "category": "Purchased Energy",
+          "emissionsTonnesCO2e": 4,
+          "verified": true,
+          "branches": [
+            {
+              "stave": "baseline_activity",
+              "rune": 3,
+              "amount": 1000,
+              "unit": "kWh"
+            },
+            {
+              "stave": "current_activity",
+              "rune": 3,
+              "amount": 1200,
+              "unit": "kWh"
+            },
+            {
+              "stave": "adjusted_activity",
+              "rune": 3,
+              "amount": 1400,
+              "unit": "kWh"
+            }
+          ]
+        },
+        {
+          "stave": "process_source",
+          "rune": 2,
+          "id": "SOURCE-01-014",
+          "category": "Process Source",
+          "emissionsTonnesCO2e": 5,
+          "verified": true,
+          "branches": [
+            {
+              "stave": "baseline_activity",
+              "rune": 3,
+              "amount": 1000,
+              "unit": "kWh"
+            },
+            {
+              "stave": "current_activity",
+              "rune": 3,
+              "amount": 1200,
+              "unit": "kWh"
+            },
+            {
+              "stave": "adjusted_activity",
+              "rune": 3,
+              "amount": 1400,
+              "unit": "kWh"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "supply_chain_inventory",
+      "rune": 1,
+      "inventoryId": "GHG-02-018",
+      "reportingYear": 2025,
+      "organization": "Supply Chain Inventory Cooperative",
+      "methodology": {
+        "standard": "GHG Protocol",
+        "boundary": "Operational control",
+        "factorSource": "Illustrative regional electricity factor"
+      },
+      "branches": [
+        {
+          "stave": "facility_source",
+          "rune": 2,
+          "id": "SOURCE-02-019",
+          "category": "Facility Source",
+          "emissionsTonnesCO2e": 2,
+          "verified": true,
+          "branches": [
+            {
+              "stave": "baseline_activity",
+              "rune": 3,
+              "amount": 1000,
+              "unit": "kWh"
+            },
+            {
+              "stave": "current_activity",
+              "rune": 3,
+              "amount": 1200,
+              "unit": "kWh"
+            }
+          ]
+        },
+        {
+          "stave": "transport_source",
+          "rune": 2,
+          "id": "SOURCE-02-022",
+          "category": "Transport Source",
+          "emissionsTonnesCO2e": 3,
+          "verified": true,
+          "branches": [
+            {
+              "stave": "baseline_activity",
+              "rune": 3,
+              "amount": 1000,
+              "unit": "kWh"
+            },
+            {
+              "stave": "current_activity",
+              "rune": 3,
+              "amount": 1200,
+              "unit": "kWh"
+            },
+            {
+              "stave": "adjusted_activity",
+              "rune": 3,
+              "amount": 1400,
+              "unit": "kWh"
+            },
+            {
+              "stave": "forecast_activity",
+              "rune": 3,
+              "amount": 1600,
+              "unit": "kWh"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

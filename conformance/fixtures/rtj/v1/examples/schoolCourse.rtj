@@ -1,0 +1,443 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "schoolCourse.rtj",
+    "uniqId": "67dc390f-24f2-43ce-996d-58c6b69be1ca",
+    "created": 1793453521510,
+    "modified": 1793453521510
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "schoolCourse_desc",
+      "uniqId": "096970a2-4797-4d4b-ba1d-363412fef183",
+      "created": 1793453521510,
+      "modified": 1793453521510
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "courseId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "title",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "credits",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 5,
+        "key": "instructor",
+        "type": "obj-str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "enrollmentActive",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "assignmentId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "score",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 11,
+        "key": "maximumScore",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "schoolCourse",
+        "fields": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "childIds": [
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "name": "students",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          6,
+          7,
+          8
+        ],
+        "childIds": [
+          3
+        ]
+      },
+      {
+        "id": 3,
+        "name": "grades",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          9,
+          10,
+          11
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "foundation_course",
+      "rune": 1,
+      "courseId": "COURSE-01-001",
+      "title": "Foundation Course",
+      "credits": 3,
+      "instructor": {
+        "name": "Dr. Riley Chen",
+        "email": "riley@school.example"
+      },
+      "branches": [
+        {
+          "stave": "learner_maple",
+          "rune": 2,
+          "id": "STUDENT-101",
+          "name": "Maple Brooks",
+          "enrollmentActive": true,
+          "branches": [
+            {
+              "stave": "initial_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-1",
+              "score": 85,
+              "maximumScore": 100
+            },
+            {
+              "stave": "project_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-2",
+              "score": 92,
+              "maximumScore": 100
+            },
+            {
+              "stave": "review_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-3",
+              "score": 88,
+              "maximumScore": 100
+            },
+            {
+              "stave": "final_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-4",
+              "score": 90,
+              "maximumScore": 100
+            }
+          ]
+        },
+        {
+          "stave": "learner_cedar",
+          "rune": 2,
+          "id": "STUDENT-102",
+          "name": "Cedar Reed",
+          "enrollmentActive": true,
+          "branches": [
+            {
+              "stave": "initial_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-1",
+              "score": 85,
+              "maximumScore": 100
+            },
+            {
+              "stave": "project_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-2",
+              "score": 92,
+              "maximumScore": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "advanced_course",
+      "rune": 1,
+      "courseId": "COURSE-02-010",
+      "title": "Advanced Course",
+      "credits": 3,
+      "instructor": {
+        "name": "Dr. Riley Chen",
+        "email": "riley@school.example"
+      },
+      "branches": [
+        {
+          "stave": "learner_maple",
+          "rune": 2,
+          "id": "STUDENT-101",
+          "name": "Maple Brooks",
+          "enrollmentActive": true,
+          "branches": [
+            {
+              "stave": "initial_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-1",
+              "score": 85,
+              "maximumScore": 100
+            },
+            {
+              "stave": "project_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-2",
+              "score": 92,
+              "maximumScore": 100
+            }
+          ]
+        },
+        {
+          "stave": "learner_cedar",
+          "rune": 2,
+          "id": "STUDENT-102",
+          "name": "Cedar Reed",
+          "enrollmentActive": true,
+          "branches": [
+            {
+              "stave": "initial_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-1",
+              "score": 85,
+              "maximumScore": 100
+            },
+            {
+              "stave": "project_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-2",
+              "score": 92,
+              "maximumScore": 100
+            },
+            {
+              "stave": "review_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-3",
+              "score": 88,
+              "maximumScore": 100
+            }
+          ]
+        },
+        {
+          "stave": "learner_birch",
+          "rune": 2,
+          "id": "STUDENT-103",
+          "name": "Birch Hayes",
+          "enrollmentActive": true,
+          "branches": [
+            {
+              "stave": "initial_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-1",
+              "score": 85,
+              "maximumScore": 100
+            },
+            {
+              "stave": "project_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-2",
+              "score": 92,
+              "maximumScore": 100
+            }
+          ]
+        },
+        {
+          "stave": "learner_willow",
+          "rune": 2,
+          "id": "STUDENT-104",
+          "name": "Willow Lane",
+          "enrollmentActive": true,
+          "branches": [
+            {
+              "stave": "initial_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-1",
+              "score": 85,
+              "maximumScore": 100
+            },
+            {
+              "stave": "project_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-2",
+              "score": 92,
+              "maximumScore": 100
+            },
+            {
+              "stave": "review_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-3",
+              "score": 88,
+              "maximumScore": 100
+            },
+            {
+              "stave": "final_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-4",
+              "score": 90,
+              "maximumScore": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "elective_course",
+      "rune": 1,
+      "courseId": "COURSE-03-026",
+      "title": "Elective Course",
+      "credits": 3,
+      "instructor": {
+        "name": "Dr. Riley Chen",
+        "email": "riley@school.example"
+      },
+      "branches": [
+        {
+          "stave": "learner_maple",
+          "rune": 2,
+          "id": "STUDENT-101",
+          "name": "Maple Brooks",
+          "enrollmentActive": true,
+          "branches": [
+            {
+              "stave": "initial_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-1",
+              "score": 85,
+              "maximumScore": 100
+            },
+            {
+              "stave": "project_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-2",
+              "score": 92,
+              "maximumScore": 100
+            }
+          ]
+        },
+        {
+          "stave": "learner_cedar",
+          "rune": 2,
+          "id": "STUDENT-102",
+          "name": "Cedar Reed",
+          "enrollmentActive": true,
+          "branches": [
+            {
+              "stave": "initial_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-1",
+              "score": 85,
+              "maximumScore": 100
+            },
+            {
+              "stave": "project_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-2",
+              "score": 92,
+              "maximumScore": 100
+            },
+            {
+              "stave": "review_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-3",
+              "score": 88,
+              "maximumScore": 100
+            },
+            {
+              "stave": "final_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-4",
+              "score": 90,
+              "maximumScore": 100
+            }
+          ]
+        },
+        {
+          "stave": "learner_birch",
+          "rune": 2,
+          "id": "STUDENT-103",
+          "name": "Birch Hayes",
+          "enrollmentActive": true,
+          "branches": [
+            {
+              "stave": "initial_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-1",
+              "score": 85,
+              "maximumScore": 100
+            },
+            {
+              "stave": "project_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-2",
+              "score": 92,
+              "maximumScore": 100
+            },
+            {
+              "stave": "review_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-3",
+              "score": 88,
+              "maximumScore": 100
+            },
+            {
+              "stave": "final_grade",
+              "rune": 3,
+              "assignmentId": "ASSIGNMENT-4",
+              "score": 90,
+              "maximumScore": 100
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

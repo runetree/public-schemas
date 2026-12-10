@@ -1,0 +1,659 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "trademarkRegistry.rtj",
+    "uniqId": "9ea83851-f5f7-4b76-a20f-a0df527c8116",
+    "created": 1793453521542,
+    "modified": 1793453521542
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "trademarkRegistry_desc",
+      "uniqId": "ab445e34-c95a-4101-8ae4-e4085479cd26",
+      "created": 1793453521542,
+      "modified": 1793453521542
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "registryId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "id",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "text",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 5,
+        "key": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "organization",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 7,
+        "key": "number",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 8,
+        "key": "description",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 9,
+        "key": "active",
+        "type": "bool",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "trademarkRegistry",
+        "fields": [
+          2
+        ],
+        "childIds": [
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "name": "marks",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          3,
+          4,
+          9
+        ],
+        "childIds": [
+          3,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "name": "owner",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          5,
+          6
+        ]
+      },
+      {
+        "id": 4,
+        "name": "classes",
+        "parentIds": [
+          2
+        ],
+        "fields": [
+          7,
+          8
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "domestic_registry",
+      "rune": 1,
+      "registryId": "REGISTRY-01-001",
+      "branches": [
+        {
+          "stave": "primary_mark",
+          "rune": 2,
+          "id": "MARK-01-002",
+          "text": "Cedarline Studio",
+          "active": true,
+          "branches": [
+            {
+              "stave": "primary_owner",
+              "rune": 3,
+              "name": "Cedarline Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "joint_owner",
+              "rune": 3,
+              "name": "Cedarline Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "successor_owner",
+              "rune": 3,
+              "name": "Cedarline Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "licensed_owner",
+              "rune": 3,
+              "name": "Cedarline Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "primary_class",
+              "rune": 4,
+              "number": 9,
+              "description": "Scientific and measuring apparatus"
+            },
+            {
+              "stave": "secondary_class",
+              "rune": 4,
+              "number": 35,
+              "description": "Business administration services"
+            }
+          ]
+        },
+        {
+          "stave": "alternate_mark",
+          "rune": 2,
+          "id": "MARK-01-009",
+          "text": "Cedarline Design",
+          "active": true,
+          "branches": [
+            {
+              "stave": "primary_owner",
+              "rune": 3,
+              "name": "Cedarline Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "joint_owner",
+              "rune": 3,
+              "name": "Cedarline Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "successor_owner",
+              "rune": 3,
+              "name": "Cedarline Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "licensed_owner",
+              "rune": 3,
+              "name": "Cedarline Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "primary_class",
+              "rune": 4,
+              "number": 9,
+              "description": "Scientific and measuring apparatus"
+            },
+            {
+              "stave": "secondary_class",
+              "rune": 4,
+              "number": 35,
+              "description": "Business administration services"
+            },
+            {
+              "stave": "related_class",
+              "rune": 4,
+              "number": 41,
+              "description": "Education and training services"
+            },
+            {
+              "stave": "additional_class",
+              "rune": 4,
+              "number": 42,
+              "description": "Software design services"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "regional_registry",
+      "rune": 1,
+      "registryId": "REGISTRY-02-018",
+      "branches": [
+        {
+          "stave": "primary_mark",
+          "rune": 2,
+          "id": "MARK-02-019",
+          "text": "Harborlight Studio",
+          "active": true,
+          "branches": [
+            {
+              "stave": "primary_owner",
+              "rune": 3,
+              "name": "Harborlight Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "joint_owner",
+              "rune": 3,
+              "name": "Harborlight Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "primary_class",
+              "rune": 4,
+              "number": 9,
+              "description": "Scientific and measuring apparatus"
+            },
+            {
+              "stave": "secondary_class",
+              "rune": 4,
+              "number": 35,
+              "description": "Business administration services"
+            }
+          ]
+        },
+        {
+          "stave": "alternate_mark",
+          "rune": 2,
+          "id": "MARK-02-024",
+          "text": "Harborlight Design",
+          "active": true,
+          "branches": [
+            {
+              "stave": "primary_owner",
+              "rune": 3,
+              "name": "Harborlight Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "joint_owner",
+              "rune": 3,
+              "name": "Harborlight Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "successor_owner",
+              "rune": 3,
+              "name": "Harborlight Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "licensed_owner",
+              "rune": 3,
+              "name": "Harborlight Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "primary_class",
+              "rune": 4,
+              "number": 9,
+              "description": "Scientific and measuring apparatus"
+            },
+            {
+              "stave": "secondary_class",
+              "rune": 4,
+              "number": 35,
+              "description": "Business administration services"
+            },
+            {
+              "stave": "related_class",
+              "rune": 4,
+              "number": 41,
+              "description": "Education and training services"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "international_registry",
+      "rune": 1,
+      "registryId": "REGISTRY-03-032",
+      "branches": [
+        {
+          "stave": "primary_mark",
+          "rune": 2,
+          "id": "MARK-03-033",
+          "text": "Meadowpath Studio",
+          "active": true,
+          "branches": [
+            {
+              "stave": "primary_owner",
+              "rune": 3,
+              "name": "Meadowpath Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "joint_owner",
+              "rune": 3,
+              "name": "Meadowpath Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "primary_class",
+              "rune": 4,
+              "number": 9,
+              "description": "Scientific and measuring apparatus"
+            },
+            {
+              "stave": "secondary_class",
+              "rune": 4,
+              "number": 35,
+              "description": "Business administration services"
+            },
+            {
+              "stave": "related_class",
+              "rune": 4,
+              "number": 41,
+              "description": "Education and training services"
+            }
+          ]
+        },
+        {
+          "stave": "alternate_mark",
+          "rune": 2,
+          "id": "MARK-03-039",
+          "text": "Meadowpath Design",
+          "active": true,
+          "branches": [
+            {
+              "stave": "primary_owner",
+              "rune": 3,
+              "name": "Meadowpath Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "joint_owner",
+              "rune": 3,
+              "name": "Meadowpath Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "primary_class",
+              "rune": 4,
+              "number": 9,
+              "description": "Scientific and measuring apparatus"
+            },
+            {
+              "stave": "secondary_class",
+              "rune": 4,
+              "number": 35,
+              "description": "Business administration services"
+            },
+            {
+              "stave": "related_class",
+              "rune": 4,
+              "number": 41,
+              "description": "Education and training services"
+            }
+          ]
+        },
+        {
+          "stave": "product_mark",
+          "rune": 2,
+          "id": "MARK-03-045",
+          "text": "Meadowpath Tools",
+          "active": true,
+          "branches": [
+            {
+              "stave": "primary_owner",
+              "rune": 3,
+              "name": "Meadowpath Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "joint_owner",
+              "rune": 3,
+              "name": "Meadowpath Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "successor_owner",
+              "rune": 3,
+              "name": "Meadowpath Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "licensed_owner",
+              "rune": 3,
+              "name": "Meadowpath Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "primary_class",
+              "rune": 4,
+              "number": 9,
+              "description": "Scientific and measuring apparatus"
+            },
+            {
+              "stave": "secondary_class",
+              "rune": 4,
+              "number": 35,
+              "description": "Business administration services"
+            },
+            {
+              "stave": "related_class",
+              "rune": 4,
+              "number": 41,
+              "description": "Education and training services"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stave": "archived_registry",
+      "rune": 1,
+      "registryId": "REGISTRY-04-053",
+      "branches": [
+        {
+          "stave": "primary_mark",
+          "rune": 2,
+          "id": "MARK-04-054",
+          "text": "Orchardworks Studio",
+          "active": true,
+          "branches": [
+            {
+              "stave": "primary_owner",
+              "rune": 3,
+              "name": "Orchardworks Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "joint_owner",
+              "rune": 3,
+              "name": "Orchardworks Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "successor_owner",
+              "rune": 3,
+              "name": "Orchardworks Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "licensed_owner",
+              "rune": 3,
+              "name": "Orchardworks Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "primary_class",
+              "rune": 4,
+              "number": 9,
+              "description": "Scientific and measuring apparatus"
+            },
+            {
+              "stave": "secondary_class",
+              "rune": 4,
+              "number": 35,
+              "description": "Business administration services"
+            },
+            {
+              "stave": "related_class",
+              "rune": 4,
+              "number": 41,
+              "description": "Education and training services"
+            }
+          ]
+        },
+        {
+          "stave": "alternate_mark",
+          "rune": 2,
+          "id": "MARK-04-062",
+          "text": "Orchardworks Design",
+          "active": true,
+          "branches": [
+            {
+              "stave": "primary_owner",
+              "rune": 3,
+              "name": "Orchardworks Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "joint_owner",
+              "rune": 3,
+              "name": "Orchardworks Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "successor_owner",
+              "rune": 3,
+              "name": "Orchardworks Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "licensed_owner",
+              "rune": 3,
+              "name": "Orchardworks Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "primary_class",
+              "rune": 4,
+              "number": 9,
+              "description": "Scientific and measuring apparatus"
+            },
+            {
+              "stave": "secondary_class",
+              "rune": 4,
+              "number": 35,
+              "description": "Business administration services"
+            },
+            {
+              "stave": "related_class",
+              "rune": 4,
+              "number": 41,
+              "description": "Education and training services"
+            },
+            {
+              "stave": "additional_class",
+              "rune": 4,
+              "number": 42,
+              "description": "Software design services"
+            }
+          ]
+        },
+        {
+          "stave": "product_mark",
+          "rune": 2,
+          "id": "MARK-04-071",
+          "text": "Orchardworks Tools",
+          "active": true,
+          "branches": [
+            {
+              "stave": "primary_owner",
+              "rune": 3,
+              "name": "Orchardworks Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "joint_owner",
+              "rune": 3,
+              "name": "Orchardworks Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "successor_owner",
+              "rune": 3,
+              "name": "Orchardworks Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "primary_class",
+              "rune": 4,
+              "number": 9,
+              "description": "Scientific and measuring apparatus"
+            },
+            {
+              "stave": "secondary_class",
+              "rune": 4,
+              "number": 35,
+              "description": "Business administration services"
+            }
+          ]
+        },
+        {
+          "stave": "service_mark",
+          "rune": 2,
+          "id": "MARK-04-077",
+          "text": "Orchardworks Services",
+          "active": true,
+          "branches": [
+            {
+              "stave": "primary_owner",
+              "rune": 3,
+              "name": "Orchardworks Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "joint_owner",
+              "rune": 3,
+              "name": "Orchardworks Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "successor_owner",
+              "rune": 3,
+              "name": "Orchardworks Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "licensed_owner",
+              "rune": 3,
+              "name": "Orchardworks Holdings Ltd",
+              "organization": true
+            },
+            {
+              "stave": "primary_class",
+              "rune": 4,
+              "number": 9,
+              "description": "Scientific and measuring apparatus"
+            },
+            {
+              "stave": "secondary_class",
+              "rune": 4,
+              "number": 35,
+              "description": "Business administration services"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

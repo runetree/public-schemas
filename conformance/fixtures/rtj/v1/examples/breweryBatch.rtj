@@ -1,0 +1,393 @@
+{
+  "$id": "https://schemas.runetree.dev/rtj/v1/runetree-schema.json",
+  "rtInfo": {
+    "name": "breweryBatch.rtj",
+    "uniqId": "65ac0732-3e9f-4b70-8489-75b4b909d90b",
+    "created": 1793452749782,
+    "modified": 1793452749782
+  },
+  "runeSet": {
+    "$id": "https://schemas.runetree.dev/rtj/v1/rune-set-schema.json",
+    "rtInfo": {
+      "name": "breweryBatch_desc",
+      "uniqId": "66198cae-0431-47fc-8f3a-ddd3c721de70",
+      "created": 1793452749782,
+      "modified": 1793452749782
+    },
+    "fields": [
+      {
+        "id": 2,
+        "key": "batchId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 3,
+        "key": "product",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 4,
+        "key": "volumeLiters",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 5,
+        "key": "name",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 6,
+        "key": "weightKg",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 7,
+        "key": "tankId",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 8,
+        "key": "temperatureC",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 9,
+        "key": "startedOn",
+        "type": "str",
+        "required": true
+      },
+      {
+        "id": 10,
+        "key": "complete",
+        "type": "bool",
+        "required": true
+      },
+      {
+        "id": 11,
+        "key": "day",
+        "type": "numb",
+        "required": true,
+        "constraint": {
+          "multipleOf": 1
+        }
+      },
+      {
+        "id": 12,
+        "key": "specificGravity",
+        "type": "numb",
+        "required": true
+      }
+    ],
+    "runes": [
+      {
+        "id": 1,
+        "name": "breweryBatch",
+        "fields": [
+          2,
+          3,
+          4
+        ],
+        "childIds": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "id": 2,
+        "name": "ingredients",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          5,
+          6
+        ]
+      },
+      {
+        "id": 3,
+        "name": "fermentation",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "id": 4,
+        "name": "qualityReadings",
+        "parentIds": [
+          1
+        ],
+        "fields": [
+          11,
+          12
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "data": [
+    {
+      "stave": "pilot_batch",
+      "rune": 1,
+      "batchId": "BATCH-01-001",
+      "product": "Pilot Batch Pale Ale",
+      "volumeLiters": 1000,
+      "branches": [
+        {
+          "stave": "base_malt",
+          "rune": 2,
+          "name": "Base Malt",
+          "weightKg": 180
+        },
+        {
+          "stave": "specialty_malt",
+          "rune": 2,
+          "name": "Specialty Malt",
+          "weightKg": 20
+        },
+        {
+          "stave": "aroma_hops",
+          "rune": 2,
+          "name": "Aroma Hops",
+          "weightKg": 2
+        },
+        {
+          "stave": "primary_fermentation",
+          "rune": 3,
+          "tankId": "FERM-01-005",
+          "temperatureC": 20,
+          "startedOn": "2026-10-05",
+          "complete": true
+        },
+        {
+          "stave": "secondary_fermentation",
+          "rune": 3,
+          "tankId": "FERM-01-006",
+          "temperatureC": 19,
+          "startedOn": "2026-10-06",
+          "complete": true
+        },
+        {
+          "stave": "conditioning",
+          "rune": 3,
+          "tankId": "FERM-01-007",
+          "temperatureC": 4,
+          "startedOn": "2026-10-07",
+          "complete": true
+        },
+        {
+          "stave": "maturation",
+          "rune": 3,
+          "tankId": "FERM-01-008",
+          "temperatureC": 4,
+          "startedOn": "2026-10-08",
+          "complete": true
+        },
+        {
+          "stave": "initial_reading",
+          "rune": 4,
+          "day": 0,
+          "specificGravity": 1.05
+        },
+        {
+          "stave": "progress_reading",
+          "rune": 4,
+          "day": 4,
+          "specificGravity": 1.03
+        },
+        {
+          "stave": "final_reading",
+          "rune": 4,
+          "day": 8,
+          "specificGravity": 1.014
+        },
+        {
+          "stave": "release_reading",
+          "rune": 4,
+          "day": 12,
+          "specificGravity": 1.01
+        }
+      ]
+    },
+    {
+      "stave": "production_batch",
+      "rune": 1,
+      "batchId": "BATCH-02-013",
+      "product": "Production Batch Pale Ale",
+      "volumeLiters": 1000,
+      "branches": [
+        {
+          "stave": "base_malt",
+          "rune": 2,
+          "name": "Base Malt",
+          "weightKg": 180
+        },
+        {
+          "stave": "specialty_malt",
+          "rune": 2,
+          "name": "Specialty Malt",
+          "weightKg": 20
+        },
+        {
+          "stave": "primary_fermentation",
+          "rune": 3,
+          "tankId": "FERM-02-016",
+          "temperatureC": 20,
+          "startedOn": "2026-10-05",
+          "complete": true
+        },
+        {
+          "stave": "secondary_fermentation",
+          "rune": 3,
+          "tankId": "FERM-02-017",
+          "temperatureC": 19,
+          "startedOn": "2026-10-06",
+          "complete": true
+        },
+        {
+          "stave": "conditioning",
+          "rune": 3,
+          "tankId": "FERM-02-018",
+          "temperatureC": 4,
+          "startedOn": "2026-10-07",
+          "complete": true
+        },
+        {
+          "stave": "initial_reading",
+          "rune": 4,
+          "day": 0,
+          "specificGravity": 1.05
+        },
+        {
+          "stave": "progress_reading",
+          "rune": 4,
+          "day": 4,
+          "specificGravity": 1.03
+        },
+        {
+          "stave": "final_reading",
+          "rune": 4,
+          "day": 8,
+          "specificGravity": 1.014
+        },
+        {
+          "stave": "release_reading",
+          "rune": 4,
+          "day": 12,
+          "specificGravity": 1.01
+        }
+      ]
+    },
+    {
+      "stave": "reserve_batch",
+      "rune": 1,
+      "batchId": "BATCH-03-023",
+      "product": "Reserve Batch Pale Ale",
+      "volumeLiters": 1000,
+      "branches": [
+        {
+          "stave": "base_malt",
+          "rune": 2,
+          "name": "Base Malt",
+          "weightKg": 180
+        },
+        {
+          "stave": "specialty_malt",
+          "rune": 2,
+          "name": "Specialty Malt",
+          "weightKg": 20
+        },
+        {
+          "stave": "aroma_hops",
+          "rune": 2,
+          "name": "Aroma Hops",
+          "weightKg": 2
+        },
+        {
+          "stave": "brewing_yeast",
+          "rune": 2,
+          "name": "Brewing Yeast",
+          "weightKg": 1
+        },
+        {
+          "stave": "primary_fermentation",
+          "rune": 3,
+          "tankId": "FERM-03-028",
+          "temperatureC": 20,
+          "startedOn": "2026-10-05",
+          "complete": true
+        },
+        {
+          "stave": "secondary_fermentation",
+          "rune": 3,
+          "tankId": "FERM-03-029",
+          "temperatureC": 19,
+          "startedOn": "2026-10-06",
+          "complete": true
+        },
+        {
+          "stave": "conditioning",
+          "rune": 3,
+          "tankId": "FERM-03-030",
+          "temperatureC": 4,
+          "startedOn": "2026-10-07",
+          "complete": true
+        },
+        {
+          "stave": "maturation",
+          "rune": 3,
+          "tankId": "FERM-03-031",
+          "temperatureC": 4,
+          "startedOn": "2026-10-08",
+          "complete": true
+        },
+        {
+          "stave": "initial_reading",
+          "rune": 4,
+          "day": 0,
+          "specificGravity": 1.05
+        },
+        {
+          "stave": "progress_reading",
+          "rune": 4,
+          "day": 4,
+          "specificGravity": 1.03
+        },
+        {
+          "stave": "final_reading",
+          "rune": 4,
+          "day": 8,
+          "specificGravity": 1.014
+        },
+        {
+          "stave": "release_reading",
+          "rune": 4,
+          "day": 12,
+          "specificGravity": 1.01
+        }
+      ]
+    }
+  ]
+}

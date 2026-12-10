@@ -1,10 +1,16 @@
 # RTJ v1 maintenance policy
 
-The [RTJ v1 file contract](specification.md) is frozen independently of implementation APIs and packaging. Its exact resource inventory is recorded in the contract manifest and FROZEN_SHA256SUMS.
+The current [RTJ v1 file contract](specification.md) is the editable local alpha `rtj-v1-2026-12-10`, pending freeze independently of implementation APIs and packaging. Its resource inventory is recorded in the contract manifest, revision record and CONTRACT_SHA256SUMS. There is no current freeze record or frozen inventory. Earlier prepared December 9 freeze wording does not establish a freeze or qualify an implementation.
 
-## Frozen content
+## Before the next freeze
 
-Do not rewrite frozen schemas, adopted semantic prose, assessment policy, release documents, the freeze record or their recorded inventories in place. Preserve their revision identities and hashes. Do not change a historical result's artifact or contract applicability.
+Coordinate schema, implementation, fixture and documentation corrections while alpha. Refresh the active schema/contract inventories explicitly and verify package mirrors; a checksum refresh is not an assessment. Preserve historical corpus releases, archives and reports with their original identities and hashes. Do not relabel an older or bounded assessment as qualification of new working-tree bytes.
+
+The next freeze remains a separate decision after alignment and final artifact assessment. Record exact archive, corpus manifest, contract hashes, executed coverage, environment and limitations. Freeze-tool validation and interruption-recovery concerns must be resolved before relying on the tooling. No corpus execution, freeze, commit or publication follows automatically from an integrity check.
+
+## After a future freeze
+
+Do not rewrite frozen schemas, adopted semantic prose, assessment policy, release documents, the freeze record or their recorded inventories in place. Preserve their revision identities and hashes. The freeze process records a frozen inventory; `scripts/update-contract.py` refuses to rewrite a recorded frozen contract. Do not change a historical result's artifact or contract applicability.
 
 Implementation fixes may restore compliance with the existing v1 requirements without changing those requirements. Application RuneSets retain their independent domain revisions. Processing limits remain declared implementation profiles; refusal outside a profile must not be relabeled as malformed RTJ.
 
