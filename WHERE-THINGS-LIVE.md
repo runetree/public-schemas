@@ -23,7 +23,7 @@ One page for people and agents: read this first. It says where each RTJ piece li
 | `scripts/` | `check-public.py`, `check-fixtures.py`, `update-contract.py`, `assemble-public.py`, `freeze_evidence.py`, `FREEZE-TOOLING.md` |
 | `test/` | Python tests (`python -m unittest discover -s test`) and Node tests (`node --test test/*.test.mjs`) |
 
-There is one fixture set until the freeze. It names the contract revision it targets instead of carrying a copy of the contract, and it is corrected in place. Fixture snapshots start at the freeze, which pins the fixture manifest hash its assessment used.
+There is one fixture set. It names the contract revision it targets (the adopted candidate `rtj-v1-2026-12-10`) instead of carrying a copy of the contract. The freeze record pins the fixture manifest hash its assessment used; later fixture changes produce a new manifest hash, never a change to the frozen contract.
 
 ## Words
 

@@ -12,7 +12,7 @@ This folder holds what an implementation needs to check itself against the RTJ v
 
 The fixtures do not carry a copy of the contract. Each requirement in `cases.json` names a live file of this repository (`spec/rtj/v1/…` or `rtj/v1/…`) and a heading or JSON pointer inside it. `manifest.json` and `cases.json` name the contract revision they target, and loading refuses them unless `rtj/v1/revision.json` names the same revision.
 
-There is one fixture set until the contract is frozen. Snapshots of fixtures start at the freeze, when the freeze tooling records exact hashes.
+There is one fixture set. It targets the adopted candidate `rtj-v1-2026-12-10`, which loading accepts for the frozen contract `rtj-v1-2026-12-12`. The freeze record pins the manifest hash its assessment used; later fixture changes produce a new manifest hash and so a new identified fixture set.
 
 ## Checks
 

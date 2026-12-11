@@ -1,14 +1,18 @@
 # RTJ v1 file contract
 
-Revision: `rtj-v1-2026-12-10`.
+Revision: `rtj-v1-2026-12-12`.
 
-Status: **editable local alpha; pending freeze**. The [contract manifest](../../../rtj/v1/contract.json) and [revision record](../../../rtj/v1/revision.json) identify the current bytes and assessment status. No current freeze record or frozen checksum inventory exists. The prepared `rtj-v1-2026-12-09` freeze claims were premature and have been reconciled to this pending state.
+Status: **frozen**. RTJ v1 is frozen as `rtj-v1-2026-12-12`, adopting the bytes of the alpha candidate `rtj-v1-2026-12-10`: the semantic rules, the assessment policy and the two schemas. The [contract manifest](../../../rtj/v1/contract.json) and [revision record](../../../rtj/v1/revision.json) identify the frozen bytes; the freeze record `rtj/v1/freeze.json` and the frozen inventory `rtj/v1/FROZEN_SHA256SUMS` record them with the assessment that qualified them. The prepared `rtj-v1-2026-12-09` freeze claims were premature and never took effect.
 
 ## Normative content
 
 The normative acceptance, interpretation, preservation, normalization and processing-profile rules are in [the semantic specification](candidate.md). The [assessment policy](conformance.md) describes the evidence needed for conformance claims. Schema validation establishes shape and declaration vocabulary; references, inheritance, placement, counts, field values and cross-keyword contradictions additionally require semantic validation. Reader, writer, schema-only and editing capabilities remain distinct.
 
-The two current schemas use the existing `/rtj/v1/` resource identities. Their `$comment` text identifies this editable alpha and pending freeze. The revision introduces no document format-version member and leaves the adopted binary64 Scale-to-Integer multipleOf policy unchanged. Current hashes are in the manifest, [schema inventory](../../../rtj/v1/SHA256SUMS) and [contract inventory](../../../rtj/v1/CONTRACT_SHA256SUMS).
+The two current schemas use the existing `/rtj/v1/` resource identities. Their `$comment` text identifies the frozen revision `rtj-v1-2026-12-12` and its adopted candidate. The revision introduces no document format-version member and leaves the adopted binary64 Scale-to-Integer multipleOf policy unchanged. Current hashes are in the manifest, [schema inventory](../../../rtj/v1/SHA256SUMS) and [contract inventory](../../../rtj/v1/CONTRACT_SHA256SUMS).
+
+## Freeze
+
+The freeze adopts candidate `rtj-v1-2026-12-10` without semantic changes. Compared with that candidate's alpha bytes, only lifecycle wording changed: this status, the schema `$comment` text, the candidate's status and revision paragraphs, and the maintenance policy.
 
 ## Changes from `rtj-v1-2026-12-08`
 
@@ -41,10 +45,10 @@ The earlier freeze `rtj-v1-2026-12-07` was reopened as the editable alpha `rtj-v
 
 ## Assessment and scope
 
-The current revision is **not assessed for a new freeze**. Focused working-tree checks and existing bounded regression reports apply only to their identified inputs and scope. They do not establish full artifact qualification, independent-language exchange, real-browser qualification or every runtime/platform profile. Exclusions and unexecuted checks are not passes. A package version or schema ID alone does not prove conformance or a format freeze.
+The freeze is assessed by one full neutral qualification run, recorded in the freeze record: every fixture case in `conformance/fixtures/rtj/v1/`, plus load, export and reload of every example, run against one exact implementation archive through the conformance suite and that implementation's adapter. The evidence applies to its identified archive, fixture manifest, contract hashes and environment, with the limitations recorded there. It does not establish independent-language exchange, real-browser qualification or every runtime/platform profile. Exclusions and unexecuted checks are not passes. A package version or schema ID alone does not prove conformance.
 
-Preserve historical artifacts and reports with their original hashes and applicability. Earlier fixture releases, some carrying the prepared December 9 freeze wording, were removed before the freeze; reports that named them keep their recorded hashes as history and do not change the active alpha manifest's status. A later assessment must identify the exact implementation archive, fixture manifest, contract hashes, environment, coverage and limitations. Qualification runs and a future freeze require separate explicit instructions.
+Preserve historical artifacts and reports with their original hashes and applicability. Earlier fixture releases, some carrying the prepared December 9 freeze wording, were removed before the freeze; reports that named them keep their recorded hashes as history. Every later assessment must identify the exact implementation archive, fixture manifest, contract hashes, environment, coverage and limitations. Qualification runs require separate explicit instructions.
 
 ## Maintenance
 
-Follow the [v1 maintenance policy](maintenance.md). While this revision is alpha, coordinated corrections may update the current resources and inventories without implying qualification. After a future freeze, preserve its original bytes and evidence and follow the frozen maintenance/versioning process. Local checksums detect drift; they are not signatures. Verifying or assembling resources performs no Git commit/tag/push, remote publication or package release.
+Follow the [v1 maintenance policy](maintenance.md). The frozen bytes, inventories, freeze record and evidence are preserved and never rewritten in place; corrections follow the errata and versioning rules there. Local checksums detect drift; they are not signatures. Verifying or assembling resources performs no Git commit/tag/push, remote publication or package release.

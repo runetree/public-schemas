@@ -2,21 +2,24 @@
   "manifestVersion": 1,
   "format": "RTJ",
   "formatVersion": 1,
-  "status": "alpha",
-  "revision": "rtj-v1-2026-12-10",
+  "status": "frozen",
+  "revision": "rtj-v1-2026-12-12",
+  "frozenOn": "2026-12-10",
   "schemaAuthority": "https://github.com/runetree/public-schemas",
   "semanticSpecification": "spec/rtj/v1/specification.md",
   "semanticRules": "spec/rtj/v1/candidate.md",
   "conformancePolicy": "spec/rtj/v1/conformance.md",
   "maintenancePolicy": "spec/rtj/v1/maintenance.md",
   "revisionRecord": "rtj/v1/revision.json",
+  "freezeRecord": "rtj/v1/freeze.json",
   "files": {
-    "rtj/v1/runetree-schema.json": "add705163fb8f82735dc062a713c3b7b43e8365c23d565494549ce2f2222131e",
-    "rtj/v1/rune-set-schema.json": "79ff87e212e0696808441ce28aed81b55fb511081f18505b3c65d2733b39e449",
-    "spec/rtj/v1/candidate.md": "ad86901b733be3dc7605d69b35b19520d5d9440071b73a0374d0ea2d61f398fe",
+    "rtj/v1/runetree-schema.json": "dcdd8a75c676ef0593df7ddaaed06cae6c8a73452bebfb0e876530b244f104e2",
+    "rtj/v1/rune-set-schema.json": "b4aa710c89dd5faa0ba15022ec2d21022cc950b49b1c9b9a2c461406cede5ab6",
+    "spec/rtj/v1/candidate.md": "d837954c16d5a9db7cefd2aa621738715eb2143e0c68a1020ec4488bc0ecc4ba",
     "spec/rtj/v1/conformance.md": "316deb0b407162bbc10c2473585df1bafd15c0e58f3495414043722760f6ebd5",
-    "spec/rtj/v1/specification.md": "55e688d92fb58db4b2885a3717d15e767d21bea9dd9c59b417a2c5e39c8f3250",
-    "spec/rtj/v1/maintenance.md": "707c1a7c5c6e592c0e029d23fc7bf4f0e8647329db8ecd34051b3f11c4987756",
-    "rtj/v1/revision.json": "dd514bc15186af862a8a8e8f829a102e16e78fb26eed1be48d9efb31524b4d64"
+    "spec/rtj/v1/specification.md": "45912965672575db06d7d91ff05a320cee78dce2312db34c68106a89a5d17469",
+    "spec/rtj/v1/maintenance.md": "63213cbc87cf2dd74a6a743b93bb29430af9d340947430e747857038493af4e4",
+    "rtj/v1/revision.json": "910963b27ecf91077bc6b2097429401576db46ffc77d0b1872b5d4f2312d8d02",
+    "rtj/v1/freeze.json": "39c04a5264f3f2828e244cc155463f2cda1106b60582a55529bf6e1518d4ad14"
   }
 }

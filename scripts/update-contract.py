@@ -23,7 +23,7 @@ def require(condition, message):
 
 ROOT = Path(__file__).resolve().parents[1]
 ALPHA_REVISION = "rtj-v1-2026-12-10"
-FROZEN_REVISION = "rtj-v1-2026-12-09"
+FROZEN_REVISION = "rtj-v1-2026-12-12"
 SCHEMAS = ["runetree-schema.json", "rune-set-schema.json"]
 CONTRACT_FILES = [*(f"rtj/v1/{name}" for name in SCHEMAS),
                   "spec/rtj/v1/candidate.md", "spec/rtj/v1/conformance.md",

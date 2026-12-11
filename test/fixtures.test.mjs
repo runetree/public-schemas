@@ -80,5 +80,7 @@ test('loading refuses fixtures that target another contract revision',async()=>{
  try{
   mkdirSync(path.join(contractRoot,'rtj/v1'),{recursive:true});writeFileSync(path.join(contractRoot,'rtj/v1/revision.json'),JSON.stringify({revision:'rtj-v1-other'}));
   await assert.rejects(loadCases(path.dirname(currentManifest),{contractRoot}),/Fixtures target rtj-v1-2026-12-10 but the contract is rtj-v1-other/);
+  writeFileSync(path.join(contractRoot,'rtj/v1/freeze.json'),JSON.stringify({adoptedCandidate:{revision:'rtj-v1-2026-12-09'}}));
+  await assert.rejects(loadCases(path.dirname(currentManifest),{contractRoot}),/but the contract is rtj-v1-other \(adopting rtj-v1-2026-12-09\)/);
  }finally{rmSync(contractRoot,{recursive:true,force:true});}
 });

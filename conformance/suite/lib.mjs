@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
-import {readFileSync,realpathSync} from 'node:fs';
+import {existsSync,readFileSync,realpathSync} from 'node:fs';
 import path from 'node:path';
 
 export const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -17,15 +17,17 @@ export function argumentsOf(argv=process.argv.slice(2)){
 /**
  * Load and verify cases.json from a fixture directory (conformance/fixtures/rtj/v1). Requirement sources are read
  * from the live contract files under contractRoot (default: the repository root four levels up), whose
- * rtj/v1/revision.json must name the cases' contractRevision. Returns those source texts as inputs (by requirement
+ * rtj/v1/revision.json must name the cases' contractRevision, or, once frozen, rtj/v1/freeze.json its adopted candidate. Returns those source texts as inputs (by requirement
  * source; implementations validate schema-layer cases against the JSON ones), the requirements, and verifyFile for
  * fixture bytes.
  */
 export async function loadCases(directory,{contractRoot}={}){
  const root=path.resolve(directory),contract=path.resolve(contractRoot??path.join(root,'../../../..')),manifest=await readJson(path.join(root,'cases.json'));
  assert.equal(manifest.version,1);
- const revision=await readJson(path.join(contract,'rtj/v1/revision.json'));
- assert.equal(manifest.contractRevision,revision.revision,'Fixtures target '+manifest.contractRevision+' but the contract is '+revision.revision);
+ const revision=await readJson(path.join(contract,'rtj/v1/revision.json')),freezeRecord=path.join(contract,'rtj/v1/freeze.json');
+ // A frozen contract keeps the revision of the candidate it adopted; fixtures written for that candidate still apply.
+ const adopted=existsSync(freezeRecord)?(await readJson(freezeRecord)).adoptedCandidate?.revision:undefined;
+ assert.ok([revision.revision,adopted].includes(manifest.contractRevision),'Fixtures target '+manifest.contractRevision+' but the contract is '+revision.revision+(adopted?' (adopting '+adopted+')':''));
  const within=(base,file)=>{assert.equal(typeof file,'string');assert.ok(!path.isAbsolute(file));const target=realpathSync(path.resolve(base,file));assert.ok(target.startsWith(realpathSync(base)+path.sep),'Path escapes its root: '+file);return target;};
  const verifyFile=(file,digest)=>{assert.match(digest,/^[a-f0-9]{64}$/);const bytes=readFileSync(within(root,file));assert.equal(sha256(bytes),digest,'Digest mismatch: '+file);return bytes;};
  const inputs=new Map();for(const r of manifest.requirements)if(!inputs.has(r.source))inputs.set(r.source,readFileSync(within(contract,r.source),'utf8'));

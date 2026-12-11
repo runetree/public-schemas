@@ -77,8 +77,12 @@ def inspect(root=ROOT):
     if len(cases["cases"]) != manifest["cases"]["count"]:
         raise ValueError("Case count mismatch")
     revision = json.loads(contained(root, "rtj/v1/revision.json").read_text(encoding="utf-8"))["revision"]
-    if not manifest["contractRevision"] == cases["contractRevision"] == revision:
-        raise ValueError("Fixtures target %s but the contract is %s" % (cases["contractRevision"], revision))
+    # A frozen contract keeps the revision of the candidate it adopted; fixtures written for that candidate still apply.
+    adopted = None
+    if (root / "rtj/v1/freeze.json").is_file():
+        adopted = json.loads(contained(root, "rtj/v1/freeze.json").read_text(encoding="utf-8"))["adoptedCandidate"]["revision"]
+    if manifest["contractRevision"] != cases["contractRevision"] or cases["contractRevision"] not in {revision, adopted}:
+        raise ValueError("Fixtures target %s but the contract is %s%s" % (cases["contractRevision"], revision, " (adopting %s)" % adopted if adopted else ""))
     requirement_ids, sources = set(), {}
     for requirement in cases["requirements"]:
         if requirement["id"] in requirement_ids:

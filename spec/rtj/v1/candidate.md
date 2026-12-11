@@ -2,7 +2,7 @@
 
 Revision: `rtj-v1-2026-12-10`.
 
-Status: editable local alpha contract. This is the normative semantic source for RTJ v1. The schema namespace remains `/rtj/v1/`; this revision does not introduce a document formatVersion member.
+Status: adopted candidate of the frozen RTJ v1 contract `rtj-v1-2026-12-12`. This is the normative semantic source for RTJ v1. The schema namespace remains `/rtj/v1/`; this revision does not introduce a document formatVersion member.
 
 ## Contract layers
 
@@ -251,4 +251,4 @@ Reader, writer, schema-only validator and editor are distinct capabilities. Path
 
 ## Revision and validation boundary
 
-The current alpha contract may be revised directly with coordinated schema, implementation, fixture and documentation updates. Identify the exact revision and hashes in assessments. JSON Schema checks static shape and declaration rules, including naming, metadata representation, version range, and type/constraint compatibility. Graph references, inheritance, placement/count execution, required record metadata, field-value validation and cross-keyword contradictions require semantic validation. Integrity checks are not conformance assessments, and publication requires an explicit separate action.
+The frozen contract is not revised in place; corrections follow the [maintenance policy](maintenance.md) as errata or a new format version. Identify the exact revision and hashes in assessments. JSON Schema checks static shape and declaration rules, including naming, metadata representation, version range, and type/constraint compatibility. Graph references, inheritance, placement/count execution, required record metadata, field-value validation and cross-keyword contradictions require semantic validation. Integrity checks are not conformance assessments, and publication requires an explicit separate action.

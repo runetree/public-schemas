@@ -106,6 +106,15 @@ class FixtureInventoryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             self.fixture(root)
+            (root / "rtj/v1/revision.json").write_text(json.dumps({"revision": "frozen-later"}))
+            (root / "rtj/v1/freeze.json").write_text(json.dumps({"adoptedCandidate": {"revision": "synthetic"}}))
+            self.assertEqual(MODULE.inspect(root)["contractRevision"], "frozen-later")
+            (root / "rtj/v1/freeze.json").write_text(json.dumps({"adoptedCandidate": {"revision": "other"}}))
+            with self.assertRaisesRegex(ValueError, "contract is frozen-later \\(adopting other\\)"):
+                MODULE.inspect(root)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.fixture(root)
             (root / "spec/rules.md").write_text("# Renamed\n")
             with self.assertRaisesRegex(ValueError, "locator not found: Rules"):
                 MODULE.inspect(root)
