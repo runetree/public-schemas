@@ -110,10 +110,10 @@ if frozen:
     require(assessment['contractFiles'] == {name: freeze['frozenFiles'][name] for name in freeze['adoptedCandidate']['files']}, 'Assessed bytes differ from the frozen bytes')
     validate_assessment(assessment, freeze["frozenFiles"], freeze["adoptedCandidate"]["files"])
     require(freeze["adoptedCandidate"]["files"] == assessment["contractFiles"], "Adopted digests differ")
-    corpus = assessment["corpus"]
-    require(corpus['fullRun'] is True and corpus['exclusionsCountAsPassed'] is False, 'Invalid contract record')
-    require(corpus['baselineFailures'] == 0 and corpus['exampleFailures'] == 0 and (corpus['auditFailures'] == 0), 'Invalid contract record')
-    require(record['assessment']['corpus'] == corpus and record['assessment']['artifact'] == assessment['artifact'], 'Invalid contract record')
+    run = assessment["run"]
+    require(run['fullRun'] is True and run['exclusionsCountAsPassed'] is False, 'Invalid contract record')
+    require(run['caseFailures'] == 0 and run['exampleFailures'] == 0 and (run['auditFailures'] == 0), 'Invalid contract record')
+    require(record['assessment']['run'] == run and record['assessment']['artifact'] == assessment['artifact'], 'Invalid contract record')
 else:
     require(record['status'] == 'local-alpha', 'Invalid contract record')
     require(record['assessment']['status'] == 'not-assessed' and record['assessment']['limitations'], 'Invalid contract record')

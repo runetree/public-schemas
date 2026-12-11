@@ -1,4 +1,4 @@
-"""Local verifier/assembly regressions only; never deploy or run a corpus."""
+"""Local verifier/assembly regressions only; never deploy or execute fixture cases."""
 import json
 import re
 from pathlib import Path

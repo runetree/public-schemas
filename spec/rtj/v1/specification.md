@@ -43,7 +43,7 @@ The earlier freeze `rtj-v1-2026-12-07` was reopened as the editable alpha `rtj-v
 
 The current revision is **not assessed for a new freeze**. Focused working-tree checks and existing bounded regression reports apply only to their identified inputs and scope. They do not establish full artifact qualification, independent-language exchange, real-browser qualification or every runtime/platform profile. Exclusions and unexecuted checks are not passes. A package version or schema ID alone does not prove conformance or a format freeze.
 
-Preserve historical artifacts, reports and corpus release snapshots with their original hashes and applicability. A retained snapshot may contain the prepared December 9 freeze wording; that wording does not change the active alpha manifest's status. A later assessment must identify the exact implementation archive, corpus manifest, contract hashes, environment, coverage and limitations. Corpus execution and a future freeze require separate explicit instructions.
+Preserve historical artifacts and reports with their original hashes and applicability. Earlier fixture releases, some carrying the prepared December 9 freeze wording, were removed before the freeze; reports that named them keep their recorded hashes as history and do not change the active alpha manifest's status. A later assessment must identify the exact implementation archive, fixture manifest, contract hashes, environment, coverage and limitations. Qualification runs and a future freeze require separate explicit instructions.
 
 ## Maintenance
 

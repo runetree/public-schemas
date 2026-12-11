@@ -1,10 +1,12 @@
 # RuneTree public schemas
 
+New here, or an agent? Read [WHERE-THINGS-LIVE.md](WHERE-THINGS-LIVE.md) first.
+
 This repository owns the **RTJ v1 editable local alpha `rtj-v1-2026-12-10`, pending freeze**. The [specification](spec/rtj/v1/specification.md) links the normative [semantics](spec/rtj/v1/candidate.md), [assessment policy](spec/rtj/v1/conformance.md), and [maintenance policy](spec/rtj/v1/maintenance.md). The adopted Scale-to-Integer multipleOf behavior is unchanged.
 
 Authoritative schemas remain at `rtj/v1/runetree-schema.json` and `rtj/v1/rune-set-schema.json`, with resource IDs under `https://schemas.runetree.dev/rtj/v1/`. Implementations bundle local reviewed copies; builds do not fetch schemas or depend on sibling checkouts.
 
-The [manifest](rtj/v1/contract.json), [revision record](rtj/v1/revision.json), [schema checksums](rtj/v1/SHA256SUMS) and [contract inventory](rtj/v1/CONTRACT_SHA256SUMS) identify the current bytes. Assessment remains `not-assessed` for a new freeze. No current freeze record or frozen inventory exists. Prepared December 9 freeze claims were premature; historical release snapshots and assessment reports retain their original bytes and applicability.
+The [manifest](rtj/v1/contract.json), [revision record](rtj/v1/revision.json), [schema checksums](rtj/v1/SHA256SUMS) and [contract inventory](rtj/v1/CONTRACT_SHA256SUMS) identify the current bytes. Assessment remains `not-assessed` for a new freeze. No current freeze record or frozen inventory exists. Prepared December 9 freeze claims were premature; historical assessment reports retain their original bytes and applicability.
 
 ## Local maintenance
 

@@ -26,14 +26,14 @@ class HardeningTests(unittest.TestCase):
             (root / name).write_bytes(data)
             return hashlib.sha256(data).hexdigest()
         artifact = dict(name="synthetic", version="0-test", path="archive", sha256=write("archive", b"fixture only"))
-        corpus = dict(release="synthetic", manifestPath="manifest", manifestSha256=write("manifest", dict(release="synthetic", cases=["a", "b"])),
+        run = dict(fixtures="synthetic", checksPath="checks", checksSha256=write("checks", dict(fixtures="synthetic", checks=["a", "b"])),
                       profile="synthetic", environment="unittest", scope="full", fullRun=True, exclusionsCountAsPassed=False,
-                      baselineFailures=0, exampleFailures=0, auditFailures=0, failed=0, refused=0, unsupported=0, excluded=0, unexecuted=0,
+                      caseFailures=0, exampleFailures=0, auditFailures=0, failed=0, refused=0, unsupported=0, excluded=0, unexecuted=0,
                       expected=2, completed=2, passed=2)
         hashes = {"contract": "a" * 64}
-        report = dict(artifact=artifact, contractFiles=hashes, corpus=copy.deepcopy(corpus), results=[dict(id=k, status="passed") for k in ["a", "b"]])
-        corpus.update(reportPath="report", reportSha256=write("report", report))
-        return dict(artifact=artifact, corpus=corpus, contractFiles=hashes, limitations=["Synthetic test only"]), hashes
+        report = dict(artifact=artifact, contractFiles=hashes, run=copy.deepcopy(run), results=[dict(id=k, status="passed") for k in ["a", "b"]])
+        run.update(reportPath="report", reportSha256=write("report", report))
+        return dict(artifact=artifact, run=run, contractFiles=hashes, limitations=["Synthetic test only"]), hashes
 
     def test_evidence_and_rejections(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -41,10 +41,10 @@ class HardeningTests(unittest.TestCase):
             assessment, hashes = self.fixture(root)
             validate_assessment(assessment, hashes, hashes, root)
             mutations = [lambda a: a.update(artifact={}), lambda a: a.update(limitations=[]),
-                         lambda a: a["corpus"].update(fullRun=False), lambda a: a["corpus"].update(scope="bounded"),
-                         lambda a: a["corpus"].update(completed=1), lambda a: a["corpus"].update(failed=True),
-                         lambda a: a["corpus"].update(excluded=1), lambda a: a["artifact"].update(sha256="0"*64),
-                         lambda a: a["corpus"].update(manifestSha256="0"*64), lambda a: a["corpus"].update(reportSha256="0"*64),
+                         lambda a: a["run"].update(fullRun=False), lambda a: a["run"].update(scope="bounded"),
+                         lambda a: a["run"].update(completed=1), lambda a: a["run"].update(failed=True),
+                         lambda a: a["run"].update(excluded=1), lambda a: a["artifact"].update(sha256="0"*64),
+                         lambda a: a["run"].update(checksSha256="0"*64), lambda a: a["run"].update(reportSha256="0"*64),
                          lambda a: a.update(contractFiles={})]
             for mutation in mutations:
                 value = copy.deepcopy(assessment)
@@ -52,13 +52,13 @@ class HardeningTests(unittest.TestCase):
                 with self.subTest(value=value), self.assertRaises(ValueError):
                     validate_assessment(value, hashes, hashes, root)
             for mutation in [lambda r: r["results"][1].update(id="a"), lambda r: r["results"][0].update(status="refused"),
-                             lambda r: r.update(artifact={}), lambda r: r["corpus"].update(scope="bounded")]:
+                             lambda r: r.update(artifact={}), lambda r: r["run"].update(scope="bounded")]:
                 value = copy.deepcopy(assessment)
                 report = json.loads((root / "report").read_bytes())
                 mutation(report)
                 data = json.dumps(report).encode()
                 (root / "changed").write_bytes(data)
-                value["corpus"].update(reportPath="changed", reportSha256=hashlib.sha256(data).hexdigest())
+                value["run"].update(reportPath="changed", reportSha256=hashlib.sha256(data).hexdigest())
                 with self.assertRaises(ValueError):
                     validate_assessment(value, hashes, hashes, root)
 

@@ -148,7 +148,7 @@ def refresh_alpha(updated_on=None):
         "status": "local-alpha", "revision": ALPHA_REVISION,
         "updatedOn": updated_on or previous["updatedOn"],
         "files": dict(hashes),
-        "assessment": {"status": "not-assessed", "limitations": ["No full artifact or corpus assessment of this revision."]},
+        "assessment": {"status": "not-assessed", "limitations": ["No full artifact qualification run of this revision."]},
         "publication": PUBLICATION,
     }
     record_bytes = encode(record)
@@ -173,16 +173,16 @@ def refresh_alpha(updated_on=None):
 
 def prepare_freeze(input_path):
     """INPUT: {"frozenOn", "adoptedCandidate": {"revision", "files"}, "assessment"}; the assessment must report a
-    zero-failure full corpus run against exactly the bytes being frozen."""
+    zero-failure full qualification run against exactly the bytes being frozen."""
     require_no_transaction()
     request = json.loads(Path(input_path).read_text(encoding="utf-8"))
     hashes = contract_hashes()
     adopted = request["adoptedCandidate"]
     require(adopted['revision'] == ALPHA_REVISION and set(adopted['files']) == set(ADOPTED_FILES), 'Unexpected adopted candidate')
     assessment = request["assessment"]
-    corpus = assessment["corpus"]
-    require(corpus['fullRun'] is True and corpus['exclusionsCountAsPassed'] is False, 'A full corpus run is required')
-    require(corpus['baselineFailures'] == 0 and corpus['exampleFailures'] == 0 and (corpus['auditFailures'] == 0), 'The freeze requires zero corpus failures')
+    run = assessment["run"]
+    require(run['fullRun'] is True and run['exclusionsCountAsPassed'] is False, 'A full qualification run is required')
+    require(run['caseFailures'] == 0 and run['exampleFailures'] == 0 and (run['auditFailures'] == 0), 'The freeze requires zero failures')
     require(assessment['contractFiles'] == {name: hashes[name] for name in ADOPTED_FILES}, 'The assessment ran against different contract bytes')
     validate_assessment(assessment, hashes, ADOPTED_FILES, Path(input_path).resolve().parent)
     require(adopted["files"] == {name: hashes[name] for name in ADOPTED_FILES}, "Adopted candidate digests differ")
@@ -203,7 +203,7 @@ def prepare_freeze(input_path):
         "status": "frozen", "revision": FROZEN_REVISION, "updatedOn": frozen_on,
         "files": dict(hashes),
         "assessment": {"status": "assessed", "freezeRecord": "rtj/v1/freeze.json",
-                       "artifact": assessment["artifact"], "corpus": corpus,
+                       "artifact": assessment["artifact"], "run": run,
                        "limitations": assessment["limitations"]},
         "publication": PUBLICATION,
     }

@@ -174,7 +174,7 @@ These are bounded checks, not arbitrary satisfiability solving. In particular, d
 
 #### Adopted cross-library multipleOf policy
 
-Scale-to-Integer is the established cross-library RTJ policy, adopted on 2026-11-15 and clarified on 2026-11-18. It is not an unresolved TypeScript-specific workaround. The `conformance-rtj` alignment record `docs/multipleof-cross-library-alignment.md` and its preserved `migration/original-live/rtj-specs/runetree-multipleof-policy-addendum.md` document the decision, rationale and historical TypeScript, C#, Go, Rust, Python and Java reader evidence. That historical evidence applies to its identified fixtures and artifacts; it does not qualify this revision or a new package. The complete normative procedure below is self-contained and takes precedence over historical formatter descriptions.
+Scale-to-Integer is the established cross-library RTJ policy, adopted on 2026-11-15 and clarified on 2026-11-18. It is not an unresolved TypeScript-specific workaround. The alignment record `conformance/notes/multipleof-cross-library-alignment.md` and the policy addendum beside it, `conformance/notes/runetree-multipleof-policy-addendum.md`, document the decision, rationale and historical TypeScript, C#, Go, Rust, Python and Java reader evidence. That historical evidence applies to its identified fixtures and artifacts; it does not qualify this revision or a new package. The complete normative procedure below is self-contained and takes precedence over historical formatter descriptions.
 
 Parse numbers to finite binary64 using round-to-nearest, ties-to-even. Reject overflow; accept subnormals and underflow. Signed zeros compare equal and serialize as `0`. Bounds compare decoded rounded values.
 

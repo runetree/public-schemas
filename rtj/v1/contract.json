@@ -13,10 +13,10 @@
   "files": {
     "rtj/v1/runetree-schema.json": "add705163fb8f82735dc062a713c3b7b43e8365c23d565494549ce2f2222131e",
     "rtj/v1/rune-set-schema.json": "79ff87e212e0696808441ce28aed81b55fb511081f18505b3c65d2733b39e449",
-    "spec/rtj/v1/candidate.md": "5b03aa597f3e5dbc9f136f1a6df93672af095af78280e08ca9c6515ca89fa334",
-    "spec/rtj/v1/conformance.md": "283ef476927ff39be86b8cfcc5f4a5a6bf0b749c50329419edbefc8de9711d62",
-    "spec/rtj/v1/specification.md": "063ccd3f48a20ac811567b1beee94f6c37fe32e7de889d80ea873871d092a53b",
-    "spec/rtj/v1/maintenance.md": "1d41bb3f87fd12a6a802c88ef018592250ecd0dbee44924e73d55dd66790fe6a",
-    "rtj/v1/revision.json": "852046c08d5bca61cafe5f551c5c68f2459b6b264a4f3d66c898ca9ee4a29ef1"
+    "spec/rtj/v1/candidate.md": "ad86901b733be3dc7605d69b35b19520d5d9440071b73a0374d0ea2d61f398fe",
+    "spec/rtj/v1/conformance.md": "316deb0b407162bbc10c2473585df1bafd15c0e58f3495414043722760f6ebd5",
+    "spec/rtj/v1/specification.md": "55e688d92fb58db4b2885a3717d15e767d21bea9dd9c59b417a2c5e39c8f3250",
+    "spec/rtj/v1/maintenance.md": "707c1a7c5c6e592c0e029d23fc7bf4f0e8647329db8ecd34051b3f11c4987756",
+    "rtj/v1/revision.json": "dd514bc15186af862a8a8e8f829a102e16e78fb26eed1be48d9efb31524b4d64"
   }
 }
