@@ -98,7 +98,7 @@
       },
       {
         "id": 2,
-        "name": "books",
+        "name": "book",
         "parentIds": [
           1
         ],
