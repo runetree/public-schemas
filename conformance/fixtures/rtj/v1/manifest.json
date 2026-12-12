@@ -39,7 +39,7 @@
     {
       "id": "bookCatalog",
       "path": "examples/bookCatalog.rtj",
-      "sha256": "d7dbd8daada32fff875683c4e89660961f41e45c27b27aab9839b892dcfc25c5"
+      "sha256": "4424f2f6ebf2c796c3e5867edd0c65969d34fed95d984deee99bd8272f38a350"
     },
     {
       "id": "breweryBatch",
@@ -274,7 +274,7 @@
     "examples/aquacultureFacility.rtj": "6d1a826d242aee56e28e5e600a9e8943cf1ff5341e7b10da41efcbb53f26c6e3",
     "examples/auctionLot.rtj": "6daa6bbca2869d9c84028a056fadf824768c5cf92e53b8b40f9130fede4669f3",
     "examples/blogPost.rtj": "f0671a90081da3e128d7b292482772b341baa9bf0f2202fd79d4ebaf9bbda36a",
-    "examples/bookCatalog.rtj": "d7dbd8daada32fff875683c4e89660961f41e45c27b27aab9839b892dcfc25c5",
+    "examples/bookCatalog.rtj": "4424f2f6ebf2c796c3e5867edd0c65969d34fed95d984deee99bd8272f38a350",
     "examples/breweryBatch.rtj": "3d2c696bd02068abbdd4e35bf137beeef1bcf02edeb008715d7c5012f050899f",
     "examples/carbonEmissionsInventory.rtj": "856e942c7408e3c05546f0d90f71a623c94228ba648c87a697d5a2ba36065475",
     "examples/customsDeclaration.rtj": "370bde74b3903ecb9e4b094ca1621b62cb1ad611707d68ab36f0868138647e3d",

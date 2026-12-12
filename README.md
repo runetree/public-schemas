@@ -1,8 +1,11 @@
 # RuneTree public schemas
+This repository contains the authoritative public schemas, RuneSets,
+specification artifacts, conformance fixtures, and reference RTJ resources
+for the RuneTree format.
 
 New here, or an agent? Read [WHERE-THINGS-LIVE.md](WHERE-THINGS-LIVE.md) first.
 
-This repository owns the **frozen RTJ v1 contract `rtj-v1-2026-12-12`** (adopted candidate `rtj-v1-2026-12-10`). The [specification](spec/rtj/v1/specification.md) links the normative [semantics](spec/rtj/v1/candidate.md), [assessment policy](spec/rtj/v1/conformance.md), and [maintenance policy](spec/rtj/v1/maintenance.md). The adopted Scale-to-Integer multipleOf behavior is unchanged.
+This repository owns the **frozen RTJ v1 contract `rtj-v1-2026-12-12`**. The [specification](spec/rtj/v1/specification.md) links the normative [semantics](spec/rtj/v1/candidate.md), [assessment policy](spec/rtj/v1/conformance.md), and [maintenance policy](spec/rtj/v1/maintenance.md). The adopted Scale-to-Integer multipleOf behavior is unchanged.
 
 Authoritative schemas remain at `rtj/v1/runetree-schema.json` and `rtj/v1/rune-set-schema.json`, with resource IDs under `https://schemas.runetree.dev/rtj/v1/`. Implementations bundle local reviewed copies; builds do not fetch schemas or depend on sibling checkouts.
 
