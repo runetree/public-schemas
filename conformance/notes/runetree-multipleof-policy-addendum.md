@@ -20,7 +20,7 @@ The divisor declaration check is distinct from constraint evaluation: a positive
 
 ## Relationship to the format draft
 
-The [format draft](draft.rtj.spec.md#multipleof-evaluation) contains the same procedure. This revision specifies the digit-count threshold and halfway rounding explicitly without changing the adopted reader policy. Generic JSON Schema validation alone does not assess this Item-value rule.
+The [format draft (now the frozen contract)](../../spec/rtj/v1/candidate.md#adopted-cross-library-multipleof-policy) contains the same procedure. This revision specifies the digit-count threshold and halfway rounding explicitly without changing the adopted reader policy. Generic JSON Schema validation alone does not assess this Item-value rule.
 
 ## Rationale
 

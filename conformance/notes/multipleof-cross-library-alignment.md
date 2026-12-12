@@ -1,10 +1,10 @@
 # multipleOf Cross-Library Alignment Plan
 
-Status (2026-11-15): **TypeScript, C#, Go, Rust, Python, and Java implement the unified Scale-to-Integer `multipleOf` policy in their readers.** The six readers agree on the shared decimal cases and the subnormal regression. See [RuneTree multipleOf Policy Addendum](../specs/runetree-multipleof-policy-addendum.md).
+Status (2026-11-15): **TypeScript, C#, Go, Rust, Python, and Java implement the unified Scale-to-Integer `multipleOf` policy in their readers.** The six readers agree on the shared decimal cases and the subnormal regression. See [RuneTree multipleOf Policy Addendum](runetree-multipleof-policy-addendum.md).
 
 ## Current status (2026-11-18)
 
-The policy is incorporated into the November 18 format and conformance drafts and pinned baseline. The fractional-divisor supplemental expectation is now accept. Java writer and process-level assessment, formerly listed below as open, have since completed for the scoped candidate; see the [Java reader evidence](../../runetree-java-reader/journal/portable-reader-plan.md). Packaged C# also passed the prior 41-case baseline with zero skips. The November 15 tables below are historical results, not qualification of the new baseline.
+The policy is incorporated into the November 18 format and conformance drafts and pinned baseline. The fractional-divisor supplemental expectation is now accept. Java writer and process-level assessment, formerly listed below as open, have since completed for the scoped candidate; see the Java reader evidence (`runetree-java-reader/journal/portable-reader-plan.md`, private repository). Packaged C# also passed the prior 41-case baseline with zero skips. The November 15 tables below are historical results, not qualification of the new baseline.
 
 ## Policy Decision
 
@@ -27,7 +27,7 @@ The normative digit-count definition avoids differences between native language 
 
 ### Spec Language
 
-The adopted policy is incorporated into the [format draft](../specs/draft.rtj.spec.md#multipleof-evaluation) and matching [addendum](../specs/runetree-multipleof-policy-addendum.md). Those documents define digit counting, the 10^-6 threshold, binary64 products, halfway ties toward positive infinity, and scaled safe-integer guards.
+The adopted policy is incorporated into the [format draft (now the frozen contract)](../../spec/rtj/v1/candidate.md#adopted-cross-library-multipleof-policy) and matching [addendum](runetree-multipleof-policy-addendum.md). Those documents define digit counting, the 10^-6 threshold, binary64 products, halfway ties toward positive infinity, and scaled safe-integer guards.
 
 ### Divisor Validation (restrict/declaration path)
 
@@ -106,13 +106,13 @@ The full Rust suite now passes, including corpus tests and doctests. The boundar
 
 The Java numeric API matched TypeScript on 6,009 binary64 operand pairs on Temurin 18.0.2.1. These included both shared decimal fixtures (exact accepted, inexact rejected), `5e-324` with divisor `1` (accepted), and rounding and safe-integer boundary cases.
 
-The Java library reader also accepted the subnormal under an inherited `multipleOf: 1` constraint and rejected an inexact value through the same loading path. The shared baseline's 40 parse, schema, semantic, and processing cases passed. All 20 next-baseline cases passed with the scale-to-integer fractional-divisor expectation used by the other updated readers. The round-trip fixture's input loaded in document order. Normalized serialization and exchange remain outside this run. See the [Java executable plan](../../runetree-java-reader/journal/portable-reader-plan.md) for the process adapter.
+The Java library reader also accepted the subnormal under an inherited `multipleOf: 1` constraint and rejected an inexact value through the same loading path. The shared baseline's 40 parse, schema, semantic, and processing cases passed. All 20 next-baseline cases passed with the scale-to-integer fractional-divisor expectation used by the other updated readers. The round-trip fixture's input loaded in document order. Normalized serialization and exchange remain outside this run. See the Java executable plan (`runetree-java-reader/journal/portable-reader-plan.md`, private repository) for the process adapter.
 
 ## Reference
 
 - Unified `multipleOf` implementation in TS: `runetree-ts/src/core/constraints.ts` (`fractionalDigits`, `isMultipleOf`)
 - Rust implementation: `runetree-rust/src/multiple_of.rs` (`MultipleOf::divides`)
 - Python implementation: `runetree-py/src/runetree/_core/constraints.py` (`_is_multiple_of`)
-- Java implementation: [`NumericConstraints`](../../runetree-java/src/main/java/dev/runetree/rtj/NumericConstraints.java)
-- [RuneTree multipleOf Policy Addendum](../specs/runetree-multipleof-policy-addendum.md)
-- [Shared case manifest](../specs/conformance-baseline/cases.json)
+- Java implementation: `NumericConstraints` (`runetree-java/src/main/java/dev/runetree/rtj/NumericConstraints.java`, private repository)
+- [RuneTree multipleOf Policy Addendum](runetree-multipleof-policy-addendum.md)
+- Shared case manifest (`specs/conformance-baseline/cases.json`, an earlier baseline that is not published)

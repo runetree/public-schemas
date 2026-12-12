@@ -169,7 +169,7 @@
     {
       "id": "projectWorkspace",
       "path": "examples/projectWorkspace.rtj",
-      "sha256": "a4814a7eead45ff7d869d85930a232a5c9050260c83df24cc0a86e063367fd9d"
+      "sha256": "619f5315d8dc944b8cb0f63041236ee2f495d32c57b17f7a94f7f4ad56425a1a"
     },
     {
       "id": "railwayNetwork",
@@ -204,7 +204,7 @@
     {
       "id": "runeStructures",
       "path": "examples/runeStructures.rtj",
-      "sha256": "5d92e6b90437b6a97eb98765dc2bbd223bd6ded8c3f6b48506118a670704ecbb"
+      "sha256": "334da92bb3e804c862d0874474d0eb5f5aede4646e02ef094beea3019c286236"
     },
     {
       "id": "salesCrm",
@@ -239,7 +239,7 @@
     {
       "id": "studioPlanning",
       "path": "examples/studioPlanning.rtj",
-      "sha256": "4f361fcd14d12f7d14d56cc57bb4bb2471858026444a23807c1088d143d351bc"
+      "sha256": "1d4b9213aa1d0f31c5b8f609010d81ef6c08d52bf22c256e113cc0cce0867cfa"
     },
     {
       "id": "trademarkRegistry",
@@ -300,21 +300,21 @@
     "examples/patentApplication.rtj": "ba31296347ca3d16c9ababf2386d70fa6d618db402cad736ce04be138718158d",
     "examples/podcastSeries.rtj": "c4d492afbb72ae3518ec122826dd6b62fb7e7b5189d68a81a445c0173a169191",
     "examples/productRecall.rtj": "80b4546b93fe50e8feff6ff6acb13f7a0b32fca44cce6f99b3756e0d9f57ba37",
-    "examples/projectWorkspace.rtj": "a4814a7eead45ff7d869d85930a232a5c9050260c83df24cc0a86e063367fd9d",
+    "examples/projectWorkspace.rtj": "619f5315d8dc944b8cb0f63041236ee2f495d32c57b17f7a94f7f4ad56425a1a",
     "examples/railwayNetwork.rtj": "0558ca711b6589510e18a9de0097e503590f9fb698a4b140801998df46620e20",
     "examples/realEstateListing.rtj": "5bf6b410af99b0a520ff7671a7b861222b42a264c030e406f61b7e3d81c887af",
     "examples/recipeBook.rtj": "08327692257e483f383a332e0005f1026000b4fd07ddb2bc18d1d9343b6f680e",
     "examples/renewableEnergyInstallation.rtj": "40eae3fbd38a23f9f8149aff743c6c1b7e34964affe6b7a015d7540ead856944",
     "examples/restaurantMenu.rtj": "d6b5727af36b5e932f4b350c276347e7e8714314e4bb49e69402e1ec8fdb9444",
     "examples/robotMission.rtj": "ca1bc112ace96f93debea891ed596df8f9fba612c5d58da6cd7078d3e5efaebc",
-    "examples/runeStructures.rtj": "5d92e6b90437b6a97eb98765dc2bbd223bd6ded8c3f6b48506118a670704ecbb",
+    "examples/runeStructures.rtj": "334da92bb3e804c862d0874474d0eb5f5aede4646e02ef094beea3019c286236",
     "examples/salesCrm.rtj": "df92fcd883d330f50d0dc44b8994fab8e43a11a267dd2e15b3d77702f553a28e",
     "examples/schoolCourse.rtj": "c46638cf356d5c3a604c2294536139dceec472934ee353c608a01dd6c6250bfd",
     "examples/sensorCapture.rtj": "9778e1313f681d09fa2ae57f3e187b0deff9779aae8c0b93c8708306437dd681",
     "examples/shipment.rtj": "ef5ca6fcc38306cc654e56d513a593a1ccb60313e8b6d48f04c8592c52b58cbb",
     "examples/softwareDependencyGraph.rtj": "b267120a3a1c697f566325ecb5b72cba363930d56c45ff4bc941f4657065f1bc",
     "examples/spaceMission.rtj": "86191adfc46c250d37cce8ada69dacbc8796af6740aaf187e126ec51938b0d85",
-    "examples/studioPlanning.rtj": "4f361fcd14d12f7d14d56cc57bb4bb2471858026444a23807c1088d143d351bc",
+    "examples/studioPlanning.rtj": "1d4b9213aa1d0f31c5b8f609010d81ef6c08d52bf22c256e113cc0cce0867cfa",
     "examples/trademarkRegistry.rtj": "82c7213b90098a5c41e5e4b85cc69b65db8b23f3c99f6fbb62baca81ecb3949a",
     "examples/translationProject.rtj": "27736c6298016fa87008d10049ae1e2dbb331c388cf6eddfb06df9416e447d91",
     "examples/waterUtilitySystem.rtj": "577f8b270a25919f25ce09c50e3947b64ddb24d8872b1e8be865bcbfb9b3defe",
